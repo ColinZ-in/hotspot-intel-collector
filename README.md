@@ -9,7 +9,7 @@ Muse 侧只读取本仓库产出的 `data/latest.json` 做原因/影响/观点/�
 
 ```
 GitHub Actions (cron 每30分钟, 分钟错开为 :07/:37)
-  └─ collector/collect.py  并发抓取 91 个公开源 → 去重 → data/latest.json + data/YYYY-MM-DD.json
+  └─ collector/collect.py  并发抓取 114 个公开源 → 去重 → data/latest.json + data/YYYY-MM-DD.json
         └─ github-actions[bot] 有变更才提交
               └─ Muse 摄取任务读 raw latest.json → 有新增才做分析 → 写入两个空间
 ```
@@ -23,6 +23,10 @@ GitHub Actions (cron 每30分钟, 分钟错开为 :07/:37)
 - **扩源版本地全量实测（2026-12-04 17:51）**：**91 源中 86 成功**，去重后 **1777 条**，
   全程 **28 秒**，`latest.json` **1.23 MB**。失败的 5 源均为官网公开接口、仅本地出口被拦/超时，
   已纳入并标注「待 GitHub 验证」，等下一轮 Actions 确认（失败会如实出现在 `source_status`）。
+- **第二批本地全量实测（2026-12-04 18:06）**：**114 源中 108 成功**，去重后 **2224 条**，
+  全程 **30 秒**，`latest.json` **1.57 MB**。新增研报与公告层（见下）；港交所披露易本地返回
+  405、其余 5 个待验证源仍被本地出口拦/超时，均已纳入等 GitHub 环境确认。
+  注意：91 源版本起各源在 GitHub 环境的真实状态，要等对应轮次 Actions 跑完才落定。
 
 ### 已验证源（86，本地跑通）
 
@@ -45,9 +49,17 @@ CoinGecko Trending、DeFiLlama、恐慌贪婪指数
 B站热门、Google Trends（US/JP/TW/HK/GB/DE）、Stocktwits Trending、ApeWisdom、
 Bluesky Trending、Mastodon Trending、维基百科中文热文
 
-事件日历：ForexFactory 本周经济日历 JSON
+事件日历：ForexFactory 本周经济日历 JSON、Nasdaq 财报日历 API
 
-### 待 GitHub 验证（5，已纳入、本地被拦/超时）
+研报与公告（第二批新增）：东方财富研报 API（个股/行业，带机构/研究员/评级/目标价，
+为机构立场事实）、东方财富 A股公告、上交所公告、巨潮资讯公告、深交所公告、
+SEC EDGAR 全文检索（近 7 日 Form 4）、MarketBeat RSS；
+Google News RSS 聚合查询 13 组（A股/港股/美股/黄金原油/AI科技/券商研报，
+及高盛、摩根大通、摩根士丹利、UBS、BlackRock 官网 site: 查询与英文评级/财报查询）
+——Google News 为聚合口径、非原站直供，链接为 Google 跳转链接；
+研报付费墙全文不抓取，只取公开元数据与摘要。
+
+### 待 GitHub 验证（6，已纳入、本地被拦/超时/405）
 
 | 源 | 本地结果 | 说明 |
 |---|---|---|
@@ -56,6 +68,7 @@ Bluesky Trending、Mastodon Trending、维基百科中文热文
 | 美国劳工统计局 BLS | 403 | 官方 feed bls.gov/feed/bls_latest.rss |
 | FRED Blog | 超时 | 圣路易斯联储官方博客 feed |
 | 虎嗅 | 超时 | 官方 feed huxiu.com/rss/0.xml |
+| 港交所披露易公告 | 405 | 官方 titleSearchServlet POST 接口，本地被拒，待 GitHub 环境验证 |
 
 ### 已排除（死链/停更/伪 feed，不留在可用清单）
 
@@ -63,6 +76,11 @@ AP RSS（不可用）、Korea Herald（空 feed）、Korea Times（404）、RTHK
 Kitco（返回网页）、36氪 feed（已下线）、UDN（条目全空）、ESPN（空响应）、
 WHO（内容陈旧）、GitHub Trending 第三方 API（全部不可用）、GDELT（超时且需预设检索式）、
 抖音热榜（需签名）、B站排行榜（风控 -352）、新华社 RSS（404）、美国财政部/BIS RSS（404）等。
+第二批新增排除：RSSHub 公共实例（本地 403/断连、此前有路由 404 记录，不稳定中转不纳入）、
+投行官网直供 feed（高盛/摩根士丹利/摩根大通/BlackRock/Schwab 常见 feed 路径全 404、
+Fidelity/UBS 403 或返回网页——这些官网无公开 RSS，观点层改由 Google News site: 查询覆盖）、
+StockAnalysis RSS（404）、LSE RNS（未找到公开 feed，Investegate 返回网页冒充 feed）、
+发现报告 fxbaogao（Next.js 应用、未找到公开列表接口）、同花顺研报页（404）/慧博（登录制）。
 逐项原因见 SOURCE-MATRIX.md 文末。
 
 ## 数据格式
@@ -74,7 +92,9 @@ WHO（内容陈旧）、GitHub Trending 第三方 API（全部不可用）、GDE
 - `source_status`：每源 `ok / count / error / seconds`
 - `items[]`：`id`（URL+标题哈希）、`title`、`summary`、`url`（规范化）、`link`（原始）、
   `published`（UTC ISO）、`source`、`source_key`、`region`（全球/中国/美国/港台日韩/欧洲/其他）、
-  `category`；热榜类条目另带 `rank` / `heat`（接口给的热度值）
+  `category`；热榜类条目另带 `rank` / `heat`（接口给的热度值）；
+  研报/公告类条目另带 `subtype`（研报/公告/财报日历），研报条目的 summary 含
+  机构/研究员/评级/目标价（接口给的才写，均为机构立场、非已证实事实）
 - 去重：规范化 URL（去 utm 等跟踪参数）与标题的组合哈希
 
 Muse 侧消费地址：
@@ -91,7 +111,9 @@ Muse 侧消费地址：
   不适合卡点报告（如 09:27 开盘），卡点任务仍留 Muse。
 - 需要登录态 / 人机验证 / 真实浏览器的源不搬，继续由 Muse 低频兜底：
   雪球（登录）、抖音（实时浏览器/签名）、Reuters（DataDome 拦截）、X（云端 403）等。
-- 无公开 RSS/API 的板块（A股公告与龙虎榜、港交所披露易、券商研报全文、中国政策官方层）
-  维持 Muse 侧抓取，逐项缺口见 SOURCE-MATRIX.md。
+- 板块缺口现状（第二批后）：A股公告与研报元数据已接入（东财/巨潮/上深交易所）；
+  港交所披露易已纳入待 GitHub 验证；仍无公开可跑源的只剩龙虎榜/两融（AKShare 非标准库）、
+  券商研报**全文**（付费墙，只取公开元数据）、中国政策官方层、CME——维持 Muse 侧处理，
+  逐项缺口见 SOURCE-MATRIX.md。
 - GitHub 机房为境外 IP，个别国内源可能不通；已逐源实测，状态以 `source_status` 为准。
 - Actions 定时任务在仓库 60 天无活动后会被停用；机器人自身的数据提交即算活动。

@@ -6,7 +6,8 @@
 死链/停更/返回网页冒充 feed 的源一律进文末「已排除」表，不留在可用清单里。
 
 本地全量实测（2026-12-04 17:51）：**91 源中 86 成功、去重后 1777 条、28 秒、latest.json 1.23 MB**。
-（GitHub 首跑旧版 15 源曾 15/15；本版各源在 GitHub 环境的真实状态待下一轮 Actions 后确认。）
+第二批（RSS 转换 + 研报/公告接口，2026-12-04 18:06）：**114 源中 108 成功、去重后 2224 条、30 秒、latest.json 1.57 MB**。
+（GitHub 首跑旧版 15 源曾 15/15；91 源版起各源在 GitHub 环境的真实状态待对应轮次 Actions 后确认。）
 
 图例：✅已纳入并本地跑通 ｜ ⏳已纳入待 GitHub 验证 ｜ ❌缺口（无公开可跑源，需 Muse 侧抓取/登录）
 
@@ -18,8 +19,12 @@
 | IT之家 | RSS | ithome.com/rss/ | ✅ 25 条 | ✅ | 中国 | 科技/产业新闻含 A股公司 |
 | 人民网 | RSS | people.com.cn/rss/politics.xml | ✅ 25 条 | ✅ | 中国 | 政策与社会 |
 | 百度热搜/微博热搜/今日头条/知乎热榜/贴吧热议 | API | 见热榜节 | ✅ | ✅ | 中国 | A股话题热度侧写 |
-| 巨潮资讯/上交所/深交所公告 | — | 无公开 RSS，接口需 POST/签名 | 未纳入 | ❌ | 中国 | **缺口：Muse 侧抓取** |
-| 龙虎榜/两融/北向 | — | AKShare 需非标准库依赖且上游为东财接口 | 未纳入 | ❌ | 中国 | **缺口：Muse 侧（AKShare）** |
+| 东方财富公告 API | API | np-anotice-stock.eastmoney.com/api/security/ann | ✅ 30 条 | ✅ | 中国 | A股全市场公告（ann_type=A），带个股/栏目 |
+| 巨潮资讯公告 API | API(POST) | cninfo.com.cn/new/hisAnnouncement/query | ✅ 30 条（首测超时、复测跑通） | ✅ | 中国 | AKShare 同款官方接口 |
+| 上交所公告 API | API | query.sse.com.cn/security/stock/queryCompanyBulletin.do | ✅ 25 条 | ✅ | 中国 | 近 7 日沪市公告，链接为官方 PDF |
+| 深交所公告 API | API(POST) | szse.cn/api/disc/announcement/annList | ✅ 30 条（首测超时、复测跑通） | ✅ | 中国 | AKShare 同款官方接口 |
+| Google News A股 | RSS | news.google.com/rss/search?q=A股 | ✅ 20 条 | ✅ | 中国 | Google 聚合口径、非原站直供 |
+| 龙虎榜/两融/北向 | — | AKShare 需非标准库依赖且上游为东财接口 | 未纳入 | ❌ | 中国 | **缺口：Muse 侧（AKShare）**（公告缺口第二批已补上） |
 
 ### 股市 · 美股
 | 源 | 类型 | 地址 | 实测 | 纳入 | 地区 | 备注 |
@@ -28,6 +33,9 @@
 | CNBC Top News | RSS | search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114 | ✅ 25 | ✅ | 美国 | 官方 RSS（平替原 CNBC 网页层） |
 | Bloomberg Markets | RSS | feeds.bloomberg.com/markets/news.rss | ✅ 20 | ✅ | 美国 | 标题层 |
 | SEC EDGAR 当前备案 | Atom | sec.gov/cgi-bin/browse-edgar?...output=atom | ✅ 25 | ✅ | 美国 | 公司公告/观察池触发 |
+| SEC EDGAR 全文检索 (Form 4) | API | efts.sec.gov/LATEST/search-index | ✅ 6（近 7 日窗口） | ✅ | 美国 | 检索口径补充：内部人申报，链接为 Archives 原文 |
+| MarketBeat | RSS | marketbeat.com/feed/ | ✅ 20 | ✅ | 美国 | 官方新闻 feed（含评级类文章）；/rss/ 路径为 Cloudflare 页，已弃 |
+| Google News 美股/财报英文 | RSS | news.google.com/rss/search（earnings 查询） | ✅ 20 | ✅ | 美国 | Google 聚合口径 |
 | Investing.com News | RSS | investing.com/rss/news.rss | ✅ 10 | ✅ | 全球 | |
 | Stocktwits Trending | API | api.stocktwits.com/api/2/trending/symbols.json | ✅ 30 | ✅ | 美国 | 公开接口（非登录态），带关注数 |
 | ApeWisdom | API | apewisdom.io/api/v1.0/filter/all-stocks/page/1 | ✅ 30 | ✅ | 美国 | Reddit 提及量，标注二手口径 |
@@ -45,7 +53,7 @@
 | 自由时报 LTN | RSS | news.ltn.com.tw/rss/all.xml | ✅ 25 | ✅ | 港台日韩 | |
 | 中央社 CNA 产经/政治 | RSS | feeds.feedburner.com/rsscna/finance、rss.cna.com.tw/rsscna/rss/politics.xml | ✅ 各 20 | ✅ | 港台日韩 | CNA 官网 RSS 服务页公布的官方 feed |
 | Yahoo! Japan Topics | RSS | news.yahoo.co.jp/rss/topics/top-picks.xml | ✅ 8 | ✅ | 港台日韩 | |
-| 港交所披露易 | — | 无公开 RSS/API（查询需 POST 表单） | 未纳入 | ❌ | 港台日韩 | **缺口：Muse 侧抓取**（新闻层已由 SCMP/HKFP 覆盖） |
+| 港交所披露易公告 | API(POST) | www1.hkexnews.hk/search/titleSearchServlet.do | 本地 405（官方接口被拒） | ⏳ | 港台日韩 | 已纳入待 GitHub 验证；新闻层另由 SCMP/HKFP 覆盖 |
 | 台交所/日交所/KRX 公告 | — | 无公开 RSS | 未纳入 | ❌ | 港台日韩 | **缺口：Muse 侧** |
 
 ### 股市 · 欧洲
@@ -89,15 +97,20 @@
 | 日本银行 BoJ | RSS | 见港台日韩节 | ✅ | ✅ | 港台日韩 | |
 | FRED Blog | RSS | fredblog.stlouisfed.org/feed/ | 本地超时 | ⏳ | 美国 | 圣路易斯联储官方博客，待 GitHub 验证 |
 | BLS 新闻稿 | RSS | bls.gov/feed/bls_latest.rss | 本地 403 | ⏳ | 美国 | 官方 feed，待 GitHub 验证 |
-| 券商/投行研报全文 | — | 付费墙，无公开 RSS | 未纳入 | ❌ | 全球 | **缺口：只读公开摘要（Muse 侧），不绕墙** |
-| 13F/机构持仓明细 | — | SEC 站内检索，无条目化 feed | 未纳入 | ❌ | 美国 | **缺口：Muse 侧按季处理** |
+| 东方财富研报 API（个股） | API | reportapi.eastmoney.com/report/list?qType=0 | ✅ 30 | ✅ | 中国 | 带机构/研究员/评级/目标价（机构立场事实）+PDF 编号链接 |
+| 东方财富研报 API（行业） | API | reportapi.eastmoney.com/report/list?qType=1 | ✅ 30 | ✅ | 中国 | 行业/策略研报，同上口径 |
+| Google News 券商研报（中文） | RSS | news.google.com/rss/search?q=券商+研报+评级+目标价 | ✅ 20 | ✅ | 中国 | Google 聚合口径 |
+| Google News 英文评级 | RSS | news.google.com/rss/search?q=analyst+rating+price+target… | ✅ 20 | ✅ | 美国 | Google 聚合口径，覆盖 TipRanks/MarketBeat 类评级新闻 |
+| 投行观点（高盛/摩根大通/摩根士丹利/UBS/BlackRock） | RSS | Google News site: 查询 ×5 | ✅ 各 15 | ✅ | 美国/欧洲 | 官网无公开 RSS（见排除表），改由 GN site: 查询覆盖其公开 Insights |
+| 券商/投行研报**全文** | — | 付费墙 | 不抓取 | ❌ | 全球 | **只取公开元数据与摘要，不绕墙不订阅**（用户既定规则）；评级/目标价记为机构立场、预测注明机构/分析师/日期 |
+| 13F/机构持仓明细 | API | SEC EDGAR 全文检索已部分条目化（Form 4） | ✅ 部分 | ✅ | 美国 | 13F 仍为 Muse 侧按季处理 |
 
 ### 观察池 / 预测日志 / 事件日历 / 市场趋势
 | 板块 | 可用源 | 实测 | 纳入 | 备注 |
 |---|---|---|---|---|
 | 观察池触发 | SEC EDGAR 备案流、CoinGecko/DeFiLlama 异动、恐慌贪婪 | ✅ | ✅ | 个股行情本身需行情 API，Muse 侧 |
 | 预测日志 | —（非外部数据源，由分析侧生成结算） | — | ❌ | Muse 侧 |
-| 事件日历 | ForexFactory 本周日历 JSON（nfs.faireconomy.media/ff_calendar_thisweek.json）✅ 21 条未来事件；央行 feed 群 | ✅ | ✅ | 带影响等级/预期/前值 |
+| 事件日历 | ForexFactory 本周日历 JSON（nfs.faireconomy.media/ff_calendar_thisweek.json）✅ 21 条未来事件；央行 feed 群；Nasdaq 财报日历 API（api.nasdaq.com/api/calendar/earnings）✅ 13 条（当日+次日，带 EPS 预期/分析师数） | ✅ | ✅ | 带影响等级/预期/前值 |
 | 市场趋势 | Google Trends 六地区、热榜群、Stocktwits/ApeWisdom 情绪 | ✅ | ✅ | |
 
 ## 二、全球热点与科技金融趋势空间
@@ -126,6 +139,7 @@
 | arXiv cs.AI/cs.LG/cs.CL/q-fin | ✅ 各 15–20 | ✅ | 论文层 |
 | Guardian Tech、BBC Tech、IT之家、少数派 | ✅ | ✅ | |
 | 虎嗅 | 本地超时 | ⏳ | 待 GitHub 验证 |
+| Google News AI科技（中文聚合） | ✅ 20 | ✅ | 第二批：Google 聚合口径补充 |
 
 ### 社区情绪 / 热榜趋势
 | 源 | 类型 | 实测 | 纳入 | 地区 | 备注 |
@@ -181,3 +195,9 @@
 | Reddit RSS | reddit.com/r/popular/top/.rss | 404（且正文此前实测被拦） |
 | Focus Taiwan（CNA 英文） | focustaiwan.tw/rss | 404，英文站无公开 RSS；以 CNA 中文 feed 替代 |
 | NHK World 英文 RSS | www3.nhk.or.jp/nhkworld/en/topstories/rss.xml | 404；以 NHK 日文 feed 替代 |
+| RSSHub 公共实例 | rsshub.app（东财研报/财联社/华尔街见闻/雪球/知乎日报/36氪等 8 路由） | 本地全部 403 或断连，且此前有 X 路由 404 记录；第三方公共实例不稳定，不纳入（第二批实测） |
+| 投行官网直供 feed | goldmansachs.com / morganstanley.com / jpmorgan.com / blackrock.com / schwab.com 的 /feed、/insights/feed 等；fidelity.com、ubs.com 同类路径 | 前者全 404 且官网页面无 RSS link 标签，后者 403/返回网页——官网无公开 RSS；改由 Google News site: 查询覆盖（第二批实测） |
+| StockAnalysis RSS | stockanalysis.com/feed/ 与 /rss/ | 均 404，无公开 RSS/API（评级页维持 Muse 侧网页层） |
+| LSE RNS 监管公告 | londonstockexchange.com/news/rss 等；investegate.co.uk/Rss.aspx | LSE 路径 404、未找到公开 feed；Investegate 返回 HTML 首页冒充 feed，排除 |
+| 发现报告 fxbaogao | fxbaogao.com / api.fxbaogao.com 猜测接口 | 站点为 Next.js 应用、猜测接口 404，未找到公开列表接口；研报层由东财 API 覆盖 |
+| 同花顺研报页 | data.10jqka.com.cn/financial/yypp/ | 404；慧博 hibor 为登录制——国内研报聚合以东财 API 为准 |

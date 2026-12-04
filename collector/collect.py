@@ -6,8 +6,14 @@ source_status and never abort the run. Output: data/latest.json plus a
 per-day archive data/YYYY-MM-DD.json (Beijing date).
 
 Sources: official public RSS/Atom feeds and public JSON APIs only.
-No credentials, no login, no RSSHub-style relays. See README.md and
-SOURCE-MATRIX.md for per-source test results (2026-12-04).
+No credentials, no login. Batch 2 (2026-12-04) adds Google News RSS
+(official Google aggregation queries, labelled as such), Eastmoney
+research-report/announcement APIs, SSE/CNINFO/SZSE/HKEX announcement
+endpoints, SEC EDGAR full-text search and the Nasdaq earnings calendar.
+RSSHub public instance was tested and excluded (403/404, unreliable).
+Research-report items carry institution/analyst/rating/target-price as
+institution-stance facts (not verified facts); paywalled full texts are
+never fetched, only public metadata. See SOURCE-MATRIX.md.
 """
 import concurrent.futures
 import hashlib
@@ -108,6 +114,21 @@ SOURCES = [
     ("oilprice", "OilPrice", "https://oilprice.com/rss/main", "rss", "全球", "大宗商品", UA, 15),
     ("mining_com", "Mining.com", "https://www.mining.com/feed/", "rss", "全球", "大宗商品", BROWSER_UA, 25),
     ("eia", "US EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml", "rss", "美国", "大宗商品", UA, 15),
+    # ---- batch 2: Google News RSS (official Google aggregation, NOT original-site feeds) ----
+    ("gn_ashares", "Google News A股", "https://news.google.com/rss/search?q=" + quote("A股") + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "中国", "金融市场", BROWSER_UA, 20),
+    ("gn_hkshares", "Google News 港股", "https://news.google.com/rss/search?q=" + quote("港股 恒生") + "&hl=zh-CN&gl=HK&ceid=HK:zh-Hant", "rss", "港台日韩", "金融市场", BROWSER_UA, 20),
+    ("gn_usshares", "Google News 美股", "https://news.google.com/rss/search?q=" + quote("美股 纳斯达克") + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "美国", "金融市场", BROWSER_UA, 20),
+    ("gn_commodities", "Google News 黄金原油", "https://news.google.com/rss/search?q=" + quote("黄金 原油 价格") + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "全球", "大宗商品", BROWSER_UA, 20),
+    ("gn_ai", "Google News AI科技", "https://news.google.com/rss/search?q=" + quote("人工智能 AI 科技") + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "中国", "科技", BROWSER_UA, 20),
+    ("gn_research_cn", "Google News 券商研报", "https://news.google.com/rss/search?q=" + quote("券商 研报 评级 目标价") + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "中国", "研报", BROWSER_UA, 20),
+    ("gn_goldman", "Google News 高盛Insights", "https://news.google.com/rss/search?q=" + quote("site:goldmansachs.com") + "&hl=en-US&gl=US&ceid=US:en", "rss", "美国", "研报", BROWSER_UA, 15),
+    ("gn_jpmorgan", "Google News 摩根大通", "https://news.google.com/rss/search?q=" + quote("site:jpmorgan.com") + "&hl=en-US&gl=US&ceid=US:en", "rss", "美国", "研报", BROWSER_UA, 15),
+    ("gn_morganstanley", "Google News 摩根士丹利", "https://news.google.com/rss/search?q=" + quote("site:morganstanley.com") + "&hl=en-US&gl=US&ceid=US:en", "rss", "美国", "研报", BROWSER_UA, 15),
+    ("gn_ubs", "Google News UBS", "https://news.google.com/rss/search?q=" + quote("site:ubs.com insights") + "&hl=en-US&gl=US&ceid=US:en", "rss", "欧洲", "研报", BROWSER_UA, 15),
+    ("gn_blackrock", "Google News BlackRock", "https://news.google.com/rss/search?q=" + quote("site:blackrock.com insights") + "&hl=en-US&gl=US&ceid=US:en", "rss", "美国", "研报", BROWSER_UA, 15),
+    ("gn_ratings_en", "Google News Analyst Ratings", "https://news.google.com/rss/search?q=" + quote("analyst rating price target upgrade downgrade") + "&hl=en-US&gl=US&ceid=US:en", "rss", "美国", "研报", BROWSER_UA, 20),
+    ("gn_earnings_en", "Google News Earnings", "https://news.google.com/rss/search?q=" + quote("earnings results stock") + "&hl=en-US&gl=US&ceid=US:en", "rss", "美国", "金融市场", BROWSER_UA, 20),
+    ("marketbeat", "MarketBeat", "https://www.marketbeat.com/feed/", "rss", "美国", "金融市场", BROWSER_UA, 20),
 ]
 
 NS = {
@@ -130,6 +151,19 @@ def fetch(url, ua, headers=None, timeout=TIMEOUT):
 
 def fetch_json(url, ua=UA, headers=None, timeout=TIMEOUT):
     return json.loads(fetch(url, ua, headers=headers, timeout=timeout).decode("utf-8", "replace"))
+
+
+def fetch_post(url, data, ua=BROWSER_UA, headers=None, timeout=TIMEOUT):
+    h = {"User-Agent": ua}
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, data=data, headers=h, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def fetch_json_post(url, data, ua=BROWSER_UA, headers=None, timeout=TIMEOUT):
+    return json.loads(fetch_post(url, data, ua, headers=headers, timeout=timeout).decode("utf-8", "replace"))
 
 
 def clean(text):
@@ -236,7 +270,7 @@ def collect_feed(src):
 
 # ---------------- custom API collectors ----------------
 
-def mk(key, name, region, category, title, link, summary="", published="", rank=None, heat=None):
+def mk(key, name, region, category, title, link, summary="", published="", rank=None, heat=None, subtype=None):
     it = {"title": clean(title), "link": link, "summary": clean(summary)[:500],
           "published": published, "source": name, "source_key": key,
           "region": region, "category": category}
@@ -244,6 +278,8 @@ def mk(key, name, region, category, title, link, summary="", published="", rank=
         it["rank"] = rank
     if heat is not None:
         it["heat"] = heat
+    if subtype is not None:
+        it["subtype"] = subtype
     return it
 
 
@@ -595,10 +631,256 @@ def collect_wikimedia():
         return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
 
 
+# ---------------- batch 2: research reports & announcements ----------------
+
+EM_HEADERS = {"Referer": "https://data.eastmoney.com/report/"}
+
+
+def collect_em_reports(qtype):
+    key = "em_report_stock" if qtype == 0 else "em_report_industry"
+    name = "东方财富研报(个股)" if qtype == 0 else "东方财富研报(行业)"
+    t0 = time.time()
+    try:
+        now = datetime.now(timezone.utc)
+        from urllib.parse import urlencode as _ue
+        q = _ue({"cb": "", "pageSize": 30,
+                 "beginTime": (now - timedelta(days=30)).strftime("%Y-%m-%d"),
+                 "endTime": (now + timedelta(days=1)).strftime("%Y-%m-%d"),
+                 "pageNo": 1, "fields": "", "qType": qtype, "orgCode": "", "code": "",
+                 "rcode": "", "p": 1, "pageNum": 1, "pageNumber": 1})
+        d = fetch_json(f"https://reportapi.eastmoney.com/report/list?{q}", BROWSER_UA, headers=EM_HEADERS)
+        out = []
+        for e in d.get("data", [])[:30]:
+            parts = []
+            if e.get("orgSName"):
+                parts.append(f"机构 {e['orgSName']}")
+            if e.get("researcher"):
+                parts.append(f"研究员 {e['researcher']}")
+            if e.get("emRatingName"):
+                parts.append(f"评级 {e['emRatingName']}（机构立场）")
+            if e.get("indvAimPriceT"):
+                parts.append(f"目标价 {e['indvAimPriceT']}")
+            if e.get("stockName"):
+                parts.append(f"个股 {e['stockName']}（{e.get('stockCode', '')}）")
+            if e.get("industryName"):
+                parts.append(f"行业 {e['industryName']}")
+            title = e.get("title", "")
+            if e.get("stockName") and e["stockName"] not in title:
+                title = f"{e['stockName']}：{title}"
+            out.append(mk(key, name, "中国", "研报", title,
+                          f"https://pdf.dfcfw.com/pdf/H3_{e.get('infoCode', '')}_1.pdf",
+                          "｜".join(parts), parse_date(e.get("publishDate", "")), subtype="研报"))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_em_ann():
+    key, name, t0 = "em_ann", "东方财富公告(A股)", time.time()
+    try:
+        from urllib.parse import urlencode as _ue
+        q = _ue({"sr": -1, "page_size": 30, "page_index": 1, "ann_type": "A",
+                 "client_source": "web", "stock_list": "", "f_node": 0, "s_node": 0})
+        d = fetch_json(f"https://np-anotice-stock.eastmoney.com/api/security/ann?{q}",
+                       BROWSER_UA, headers={"Referer": "https://data.eastmoney.com/notices/"})
+        out = []
+        for e in d.get("data", {}).get("list", [])[:30]:
+            codes = e.get("codes") or [{}]
+            code = codes[0].get("stock_code", "")
+            cols = e.get("columns") or [{}]
+            summary = f"{codes[0].get('short_name', '')}（{code}）"
+            if cols[0].get("column_name"):
+                summary += f"｜{cols[0]['column_name']}"
+            out.append(mk(key, name, "中国", "公司公告", e.get("title_ch") or e.get("title", ""),
+                          f"https://data.eastmoney.com/notices/detail/{code}/{e.get('art_code', '')}.html",
+                          summary, parse_date(e.get("notice_date", "")), subtype="公告"))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_sse_ann():
+    key, name, t0 = "sse_ann", "上交所公告", time.time()
+    try:
+        from urllib.parse import urlencode as _ue
+        now = datetime.now(timezone.utc)
+        q = _ue({"isPagination": "true", "securityType": "0101,120100,020100,020200,120200",
+                 "pageHelp.pageSize": 25, "pageHelp.pageNo": 1, "pageHelp.beginPage": 1,
+                 "pageHelp.endPage": 1,
+                 "beginDate": (now - timedelta(days=7)).strftime("%Y-%m-%d"),
+                 "endDate": now.strftime("%Y-%m-%d")})
+        d = fetch_json(f"https://query.sse.com.cn/security/stock/queryCompanyBulletin.do?{q}",
+                       BROWSER_UA, headers={"Referer": "https://www.sse.com.cn/disclosure/listedinfo/announcement/"})
+        out = []
+        for e in d.get("pageHelp", {}).get("data", [])[:25]:
+            url = e.get("URL", "")
+            if url and not url.startswith("http"):
+                url = "https://www.sse.com.cn" + url
+            title = e.get("TITLE", "")
+            if e.get("SECURITY_NAME") and e["SECURITY_NAME"] not in title:
+                title = f"{e['SECURITY_NAME']}：{title}"
+            out.append(mk(key, name, "中国", "公司公告", title, url,
+                          f"{e.get('SECURITY_CODE', '')}｜{e.get('BULLETIN_TYPE', '')}",
+                          parse_date(e.get("ADDDATE", "")), subtype="公告"))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_cninfo():
+    # Official CNINFO POST API (used by AKShare). Timed out from local egress
+    # 2026-12-04; kept as an official public endpoint pending GitHub-env check.
+    key, name, t0 = "cninfo_ann", "巨潮资讯公告", time.time()
+    try:
+        from urllib.parse import urlencode as _ue
+        form = _ue({"pageNum": 1, "pageSize": 30, "column": "szse", "tabName": "fulltext",
+                    "plate": "", "stock": "", "searchkey": "", "secid": "", "category": "",
+                    "trade": "", "seDate": "", "sortName": "", "sortType": "",
+                    "isHLtitle": "true"}).encode()
+        d = fetch_json_post("https://www.cninfo.com.cn/new/hisAnnouncement/query", form,
+                            headers={"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                                     "Referer": "https://www.cninfo.com.cn/new/commonUrl?url=disclosure/list/notice",
+                                     "Origin": "https://www.cninfo.com.cn",
+                                     "X-Requested-With": "XMLHttpRequest"}, timeout=20)
+        out = []
+        for e in d.get("announcements", [])[:30]:
+            adj = e.get("adjunctUrl", "")
+            link = f"https://static.cninfo.com.cn/{adj}" if adj else "https://www.cninfo.com.cn/"
+            out.append(mk(key, name, "中国", "公司公告", e.get("announcementTitle", ""), link,
+                          f"{e.get('secName', '')}（{e.get('secCode', '')}）",
+                          ts_to_iso((e.get("announcementTime") or 0) / 1000), subtype="公告"))
+        if not out:
+            raise ValueError("cninfo returned no announcements")
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_szse_ann():
+    # Official SZSE POST API (used by AKShare). Timed out from local egress
+    # 2026-12-04; defensive parsing - unexpected shapes fail loudly.
+    key, name, t0 = "szse_ann", "深交所公告", time.time()
+    try:
+        payload = json.dumps({"seDate": ["", ""], "channelCode": ["listedNotice_disc"],
+                              "pageSize": 30, "pageNum": 1}).encode()
+        d = fetch_json_post("https://www.szse.cn/api/disc/announcement/annList?random=0.5", payload,
+                            headers={"Content-Type": "application/json",
+                                     "Referer": "https://www.szse.cn/disclosure/listed/notice/index.html"},
+                            timeout=20)
+        rows = d.get("data") if isinstance(d, dict) else None
+        if not isinstance(rows, list):
+            raise ValueError("unexpected SZSE response structure")
+        out = []
+        for e in rows[:30]:
+            title = e.get("annTitle") or e.get("title") or ""
+            attach = e.get("attachPath") or e.get("annPath") or ""
+            link = ("https://disc.static.szse.cn" + attach) if attach.startswith("/") else (
+                attach or "https://www.szse.cn/disclosure/listed/notice/index.html")
+            out.append(mk(key, name, "中国", "公司公告", title, link,
+                          f"{e.get('secName', '')}（{e.get('secCode', '')}）",
+                          parse_date(e.get("publishTime", "")), subtype="公告"))
+        if not out:
+            raise ValueError("SZSE returned no announcements")
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_hkex_ann():
+    # HKEXnews title-search servlet (official POST). Timed out from local
+    # egress 2026-12-04; kept pending GitHub-env verification.
+    key, name, t0 = "hkex_ann", "港交所披露易公告", time.time()
+    try:
+        from urllib.parse import urlencode as _ue
+        now = datetime.now(timezone.utc)
+        form = _ue({"lang": "EN", "category": "0", "market": "SEHK", "searchType": "1",
+                    "documentType": "-1", "t1code": "-2", "t2Gcode": "-2", "t2code": "-2",
+                    "fromDate": (now - timedelta(days=3)).strftime("%Y%m%d"),
+                    "toDate": now.strftime("%Y%m%d"),
+                    "rowRange": "30", "currRow": "0", "MB-Daterange": "0",
+                    "stockId": "", "title": ""}).encode()
+        raw = fetch_post("https://www1.hkexnews.hk/search/titleSearchServlet.do", form,
+                         headers={"Content-Type": "application/x-www-form-urlencoded",
+                                  "Referer": "https://www1.hkexnews.hk/search/titlesearch.xhtml"},
+                         timeout=20)
+        d = json.loads(raw.decode("utf-8", "replace"))
+        rows = json.loads(d["result"]) if isinstance(d.get("result"), str) else d.get("result", [])
+        out = []
+        for e in rows[:30]:
+            link = e.get("FILE_LINK", "")
+            if link and not link.startswith("http"):
+                link = "https://www1.hkexnews.hk" + link
+            out.append(mk(key, name, "港台日韩", "公司公告", e.get("TITLE", ""),
+                          link or "https://www1.hkexnews.hk/search/titlesearch.xhtml",
+                          f"{e.get('STOCK_NAME', '')}（{e.get('STOCK_CODE', '')}）",
+                          parse_date(e.get("DATE_TIME", "")), subtype="公告"))
+        if not out:
+            raise ValueError("HKEX returned no announcements")
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_edgar_fts():
+    # SEC EDGAR full-text search (efts) - supplementary to the Atom filing
+    # stream: recent Form 4 (insider) filings from the last 7 days.
+    key, name, t0 = "edgar_fts", "SEC EDGAR 全文检索(Form 4)", time.time()
+    try:
+        from urllib.parse import urlencode as _ue
+        now = datetime.now(timezone.utc)
+        q = _ue({"q": '"insider"', "forms": "4", "dateRange": "custom",
+                 "startdt": (now - timedelta(days=7)).strftime("%Y-%m-%d"),
+                 "enddt": now.strftime("%Y-%m-%d")})
+        d = fetch_json(f"https://efts.sec.gov/LATEST/search-index?{q}", SEC_UA)
+        out = []
+        for h in d.get("hits", {}).get("hits", [])[:20]:
+            src = h.get("_source", {})
+            names = src.get("display_names") or [""]
+            adsh, _, fname = (h.get("_id") or "").partition(":")
+            ciks = src.get("ciks") or ["0"]
+            try:
+                cik = str(int(ciks[0]))
+            except Exception:
+                cik = "0"
+            link = (f"https://www.sec.gov/Archives/edgar/data/{cik}/"
+                    f"{adsh.replace('-', '')}/{fname}") if adsh and fname else "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent"
+            out.append(mk(key, name, "美国", "公司公告",
+                          f"{names[0]} — Form {src.get('form', '')}", link,
+                          "EDGAR 全文检索口径：近7日 Form 4 内部人申报",
+                          parse_date(src.get("file_date", "")), subtype="公告"))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_nasdaq_calendar():
+    key, name, t0 = "nasdaq_earnings_cal", "Nasdaq 财报日历", time.time()
+    try:
+        out = []
+        now = datetime.now(timezone.utc)
+        for delta in (0, 1):
+            day = (now + timedelta(days=delta)).strftime("%Y-%m-%d")
+            d = fetch_json(f"https://api.nasdaq.com/api/calendar/earnings?date={day}",
+                           BROWSER_UA, headers={"Accept": "application/json", "Accept-Language": "en-US"})
+            for r in (d.get("data", {}).get("rows") or [])[:20]:
+                out.append(mk(key, name, "美国", "事件日历",
+                              f"{r.get('symbol', '')} {r.get('name', '')} 财报（{r.get('fiscalQuarterEnding', '')}）",
+                              f"https://www.nasdaq.com/market-activity/earnings?date={day}",
+                              f"EPS预期 {r.get('epsForecast', '')}｜分析师数 {r.get('noOfEsts', '')}｜"
+                              f"去年同期EPS {r.get('lastYearEPS', '')}｜市值 {r.get('marketCap', '')}｜时段 {r.get('time', '')}",
+                              parse_date(day), subtype="财报日历"))
+        return status(key, name, t0, out[:30])
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
 CUSTOM = [collect_hn, collect_baidu, collect_weibo, collect_tieba, collect_toutiao,
           collect_zhihu, lambda: collect_bilibili("popular"),
           collect_stocktwits, collect_apewisdom, collect_coingecko, collect_defillama,
-          collect_ff_calendar, collect_fng, collect_bluesky, collect_mastodon, collect_wikimedia]
+          collect_ff_calendar, collect_fng, collect_bluesky, collect_mastodon, collect_wikimedia,
+          lambda: collect_em_reports(0), lambda: collect_em_reports(1),
+          collect_em_ann, collect_sse_ann, collect_cninfo, collect_szse_ann,
+          collect_hkex_ann, collect_edgar_fts, collect_nasdaq_calendar]
 CUSTOM += [lambda g=g, r=r: collect_gtrends(g, r) for g, r in GT_GEOS]
 
 
