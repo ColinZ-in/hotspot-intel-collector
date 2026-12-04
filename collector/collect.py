@@ -4,6 +4,10 @@
 Stdlib only. Each source fails independently; failures are recorded in
 source_status and never abort the run. Output: data/latest.json plus a
 per-day archive data/YYYY-MM-DD.json (Beijing date).
+
+Sources: official public RSS/Atom feeds and public JSON APIs only.
+No credentials, no login, no RSSHub-style relays. See README.md and
+SOURCE-MATRIX.md for per-source test results (2026-12-04).
 """
 import concurrent.futures
 import hashlib
@@ -13,36 +17,97 @@ import re
 import sys
 import time
 import urllib.request
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode, quote
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
-UA = "hotspot-intel-collector/0.1 (public pilot collector)"
+UA = "hotspot-intel-collector/0.2 (public collector)"
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 # SEC EDGAR fair-access policy requires a declared UA with a contact.
-SEC_UA = "hotspot-intel-collector/0.1 admin@example.com"
+SEC_UA = "hotspot-intel-collector/0.2 admin@example.com"
 TIMEOUT = 25
-MAX_PER_SOURCE = 30
 
+# key, name, url, kind, region, category, ua, limit
 SOURCES = [
-    # key, name, url, kind, region, category, ua
-    ("coindesk", "CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/", "rss", "美国", "加密货币", UA),
-    ("marketwatch", "MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories", "rss", "美国", "金融市场", UA),
-    ("bbc", "BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml", "rss", "全球", "国际新闻", UA),
-    ("sec_edgar", "SEC EDGAR", "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=&company=&dateb=&owner=include&count=40&output=atom", "atom", "美国", "公司公告", SEC_UA),
-    ("cointelegraph", "Cointelegraph", "https://cointelegraph.com/rss", "rss", "全球", "加密货币", UA),
-    ("dw", "Deutsche Welle", "https://rss.dw.com/rdf/rss-en-all", "rss", "欧洲", "国际新闻", UA),
-    ("guardian", "The Guardian", "https://www.theguardian.com/world/rss", "rss", "欧洲", "国际新闻", UA),
-    ("aljazeera", "Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "rss", "全球", "国际新闻", UA),
-    ("techcrunch", "TechCrunch", "https://techcrunch.com/feed/", "rss", "美国", "科技", UA),
-    ("theverge", "The Verge", "https://www.theverge.com/rss/index.xml", "atom", "美国", "科技", UA),
-    ("ars", "Ars Technica", "https://feeds.arstechnica.com/arstechnica/index", "rss", "美国", "科技", UA),
-    ("arxiv", "arXiv cs.AI", "https://rss.arxiv.org/rss/cs.AI", "rss", "全球", "科技/论文", UA),
-    ("yonhap", "Yonhap News", "https://en.yna.co.kr/RSS/news.xml", "rss", "港台日韩", "国际新闻", UA),
-    ("nhk", "NHK World", "https://www3.nhk.or.jp/rss/news/cat0.xml", "rss", "港台日韩", "国际新闻", UA),
+    # ---- existing verified (2026-12-04 first run: 15/15 on GitHub) ----
+    ("coindesk", "CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/", "rss", "美国", "加密货币", UA, 25),
+    ("marketwatch", "MarketWatch", "https://feeds.content.dowjones.io/public/rss/mw_topstories", "rss", "美国", "金融市场", UA, 10),
+    ("bbc", "BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml", "rss", "全球", "国际新闻", UA, 25),
+    ("sec_edgar", "SEC EDGAR", "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=&company=&dateb=&owner=include&count=40&output=atom", "atom", "美国", "公司公告", SEC_UA, 25),
+    ("cointelegraph", "Cointelegraph", "https://cointelegraph.com/rss", "rss", "全球", "加密货币", UA, 25),
+    ("dw", "Deutsche Welle", "https://rss.dw.com/rdf/rss-en-all", "rss", "欧洲", "国际新闻", UA, 25),
+    ("guardian", "The Guardian", "https://www.theguardian.com/world/rss", "rss", "欧洲", "国际新闻", UA, 25),
+    ("aljazeera", "Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml", "rss", "全球", "国际新闻", UA, 25),
+    ("techcrunch", "TechCrunch", "https://techcrunch.com/feed/", "rss", "美国", "科技", UA, 20),
+    ("theverge", "The Verge", "https://www.theverge.com/rss/index.xml", "atom", "美国", "科技", UA, 10),
+    ("ars", "Ars Technica", "https://feeds.arstechnica.com/arstechnica/index", "rss", "美国", "科技", UA, 20),
+    ("arxiv", "arXiv cs.AI", "https://rss.arxiv.org/rss/cs.AI", "rss", "全球", "科技/论文", UA, 20),
+    ("yonhap", "Yonhap News (EN)", "https://en.yna.co.kr/RSS/news.xml", "rss", "港台日韩", "国际新闻", UA, 25),
+    ("nhk", "NHK (JP)", "https://www3.nhk.or.jp/rss/news/cat0.xml", "rss", "港台日韩", "国际新闻", UA, 10),
+    # ---- news / international (verified locally 2026-12-04) ----
+    ("npr", "NPR", "https://feeds.npr.org/1001/rss.xml", "rss", "美国", "国际新闻", UA, 10),
+    ("cnbc", "CNBC Top News", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114", "rss", "美国", "金融市场", UA, 25),
+    ("bloomberg", "Bloomberg Markets", "https://feeds.bloomberg.com/markets/news.rss", "rss", "美国", "金融市场", UA, 20),
+    ("nikkei", "Nikkei Asia", "https://asia.nikkei.com/rss/feed/nar", "rss", "港台日韩", "金融市场", UA, 25),
+    ("scmp", "South China Morning Post", "https://www.scmp.com/rss/91/feed", "rss", "港台日韩", "国际新闻", UA, 25),
+    ("japantimes", "The Japan Times", "https://www.japantimes.co.jp/feed/", "rss", "港台日韩", "国际新闻", UA, 25),
+    ("hkfp", "Hong Kong Free Press", "https://hongkongfp.com/feed/", "rss", "港台日韩", "国际新闻", UA, 25),
+    ("politico_eu", "Politico Europe", "https://www.politico.eu/feed/", "rss", "欧洲", "国际新闻", UA, 10),
+    ("guardian_business", "The Guardian Business", "https://www.theguardian.com/business/rss", "rss", "欧洲", "金融市场", UA, 20),
+    ("guardian_tech", "The Guardian Technology", "https://www.theguardian.com/technology/rss", "rss", "欧洲", "科技", UA, 20),
+    ("bbc_tech", "BBC Technology", "https://feeds.bbci.co.uk/news/technology/rss.xml", "rss", "全球", "科技", UA, 20),
+    ("bbc_business", "BBC Business", "https://feeds.bbci.co.uk/news/business/rss.xml", "rss", "全球", "金融市场", UA, 25),
+    ("dw_business", "DW Business", "https://rss.dw.com/rdf/rss-en-bus", "rss", "欧洲", "金融市场", UA, 20),
+    ("dw_europe", "DW Europe", "https://rss.dw.com/rdf/rss-en-eu", "rss", "欧洲", "国际新闻", UA, 20),
+    ("un_news", "UN News", "https://news.un.org/feed/subscribe/en/news/all/rss.xml", "rss", "全球", "国际新闻", UA, 25),
+    ("people_cn", "人民网", "http://www.people.com.cn/rss/politics.xml", "rss", "中国", "社会", UA, 25),
+    # ---- pending GitHub-env verification (official feed, blocked/timing out from local egress) ----
+    ("euronews", "Euronews", "https://www.euronews.com/rss", "rss", "欧洲", "国际新闻", UA, 20),
+    ("france24", "France 24", "https://www.france24.com/en/rss", "rss", "欧洲", "国际新闻", UA, 20),
+    ("bls", "US BLS", "https://www.bls.gov/feed/bls_latest.rss", "rss", "美国", "政策宏观", UA, 15),
+    ("fred_blog", "FRED Blog", "https://fredblog.stlouisfed.org/feed/", "rss", "美国", "政策宏观", UA, 10),
+    ("huxiu", "虎嗅", "https://www.huxiu.com/rss/0.xml", "rss", "中国", "科技", UA, 20),
+    # ---- tech / science ----
+    ("wired", "Wired", "https://www.wired.com/feed/rss", "rss", "美国", "科技", UA, 25),
+    ("mit_tr", "MIT Technology Review", "https://www.technologyreview.com/feed/", "rss", "美国", "科技", UA, 10),
+    ("nature", "Nature", "https://www.nature.com/nature.rss", "rss", "全球", "科学", UA, 20),
+    ("sciencedaily", "ScienceDaily", "https://www.sciencedaily.com/rss/all.xml", "rss", "全球", "科学", UA, 20),
+    ("physorg", "Phys.org", "https://phys.org/rss-feed/", "rss", "全球", "科学", UA, 20),
+    ("nasa", "NASA", "https://www.nasa.gov/feed/", "rss", "美国", "科学", UA, 10),
+    ("arxiv_lg", "arXiv cs.LG", "https://rss.arxiv.org/rss/cs.LG", "rss", "全球", "科技/论文", UA, 15),
+    ("arxiv_cl", "arXiv cs.CL", "https://rss.arxiv.org/rss/cs.CL", "rss", "全球", "科技/论文", UA, 15),
+    ("arxiv_qfin", "arXiv q-fin", "https://rss.arxiv.org/rss/q-fin", "rss", "全球", "金融市场", UA, 15),
+    ("producthunt", "Product Hunt", "https://www.producthunt.com/feed", "rss", "美国", "科技", UA, 20),
+    ("ithome", "IT之家", "https://www.ithome.com/rss/", "rss", "中国", "科技", UA, 25),
+    ("sspai", "少数派", "https://sspai.com/feed", "rss", "中国", "科技", UA, 10),
+    # ---- finance / crypto / policy ----
+    ("decrypt", "Decrypt", "https://decrypt.co/feed", "rss", "全球", "加密货币", UA, 25),
+    ("theblock", "The Block", "https://www.theblock.co/rss.xml", "rss", "全球", "加密货币", UA, 20),
+    ("bitcoin_magazine", "Bitcoin Magazine", "https://bitcoinmagazine.com/feed", "rss", "美国", "加密货币", UA, 10),
+    ("fed_press", "Federal Reserve Press", "https://www.federalreserve.gov/feeds/press_all.xml", "rss", "美国", "政策宏观", UA, 20),
+    ("fed_speeches", "Federal Reserve Speeches", "https://www.federalreserve.gov/feeds/speeches.xml", "rss", "美国", "政策宏观", UA, 15),
+    ("ecb_press", "ECB Press", "https://www.ecb.europa.eu/rss/press.xml", "rss", "欧洲", "政策宏观", UA, 15),
+    ("boe", "Bank of England", "https://www.bankofengland.co.uk/rss/news", "rss", "欧洲", "政策宏观", UA, 20),
+    ("boj", "Bank of Japan", "https://www.boj.or.jp/rss/whatsnew.xml", "rss", "港台日韩", "政策宏观", UA, 20),
+    ("whitehouse", "The White House", "https://www.whitehouse.gov/news/feed/", "rss", "美国", "政策宏观", UA, 25),
+    ("gov_uk", "GOV.UK News", "https://www.gov.uk/search/news-and-communications.atom", "atom", "欧洲", "政策宏观", UA, 20),
+    ("investing_news", "Investing.com News", "https://www.investing.com/rss/news.rss", "rss", "全球", "金融市场", UA, 10),
+    # ---- HK/TW/JP/KR ----
+    ("yahoo_jp", "Yahoo! Japan Topics", "https://news.yahoo.co.jp/rss/topics/top-picks.xml", "rss", "港台日韩", "社会", UA, 10),
+    ("yonhap_kr", "Yonhap News (KR)", "https://www.yna.co.kr/rss/news.xml", "rss", "港台日韩", "国际新闻", UA, 25),
+    ("yonhap_cn", "Yonhap News (CN)", "https://cn.yna.co.kr/RSS/news.xml", "rss", "港台日韩", "国际新闻", UA, 25),
+    ("ltn", "自由时报 LTN", "https://news.ltn.com.tw/rss/all.xml", "rss", "港台日韩", "社会", UA, 25),
+    ("cna_finance", "中央社 CNA 产经", "https://feeds.feedburner.com/rsscna/finance", "rss", "港台日韩", "金融市场", UA, 20),
+    ("cna_politics", "中央社 CNA 政治", "https://rss.cna.com.tw/rsscna/rss/politics.xml", "rss", "港台日韩", "政策宏观", UA, 20),
+    # ---- culture / sports / commodities ----
+    ("variety", "Variety", "https://variety.com/feed/", "rss", "美国", "文化娱乐", UA, 10),
+    ("bbc_sport", "BBC Sport", "https://feeds.bbci.co.uk/sport/rss.xml", "rss", "全球", "体育", UA, 25),
+    ("oilprice", "OilPrice", "https://oilprice.com/rss/main", "rss", "全球", "大宗商品", UA, 15),
+    ("mining_com", "Mining.com", "https://www.mining.com/feed/", "rss", "全球", "大宗商品", BROWSER_UA, 25),
+    ("eia", "US EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml", "rss", "美国", "大宗商品", UA, 15),
 ]
 
 NS = {
@@ -54,23 +119,30 @@ NS = {
 }
 
 
-def fetch(url, ua):
-    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "application/rss+xml, application/atom+xml, application/xml, */*"})
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+def fetch(url, ua, headers=None, timeout=TIMEOUT):
+    h = {"User-Agent": ua, "Accept": "application/rss+xml, application/atom+xml, application/json, application/xml, */*"}
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
+
+
+def fetch_json(url, ua=UA, headers=None, timeout=TIMEOUT):
+    return json.loads(fetch(url, ua, headers=headers, timeout=timeout).decode("utf-8", "replace"))
 
 
 def clean(text):
     if not text:
         return ""
-    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
+    text = html.unescape(re.sub(r"<[^>]+>", " ", str(text)))
     return re.sub(r"\s+", " ", text).strip()
 
 
 def parse_date(s):
     if not s:
         return ""
-    s = s.strip()
+    s = str(s).strip()
     try:
         dt = parsedate_to_datetime(s)
         if dt is not None:
@@ -88,9 +160,15 @@ def parse_date(s):
         return ""
 
 
+def ts_to_iso(ts):
+    try:
+        return datetime.fromtimestamp(float(ts), tz=timezone.utc).isoformat()
+    except Exception:
+        return ""
+
+
 def child_text(el, names):
     for name in names:
-        # namespaced
         if ":" in name:
             p, local = name.split(":", 1)
             found = el.find(f"{{{NS[p]}}}{local}")
@@ -108,11 +186,12 @@ def atom_link(el):
     return ""
 
 
+import xml.etree.ElementTree as ET
+
+
 def parse_feed(raw):
-    """Return list of raw item dicts from RSS 2.0 / RSS 1.0 (RDF) / Atom."""
     root = ET.fromstring(raw)
     items = []
-    # Atom
     entries = root.findall(f".//{{{NS['atom']}}}entry")
     for e in entries:
         items.append({
@@ -123,62 +202,404 @@ def parse_feed(raw):
         })
     if items:
         return items
-    # RSS 2.0 <item> and RSS 1.0 <item>
     for e in root.iter():
         if e.tag.endswith("}item") or e.tag == "item":
-            link = child_text(e, ["link", "rss1:link"])
             items.append({
                 "title": clean(child_text(e, ["title", "rss1:title"])),
-                "link": link,
+                "link": child_text(e, ["link", "rss1:link"]),
                 "summary": clean(child_text(e, ["description", "rss1:description"])),
                 "published": parse_date(child_text(e, ["pubDate", "dc:date"])),
             })
     return items
 
 
+def status(key, name, t0, out, err=""):
+    return key, {"name": name, "ok": not err, "count": len(out), "error": err, "seconds": round(time.time() - t0, 2)}, out
+
+
 def collect_feed(src):
-    key, name, url, kind, region, category, ua = src
+    key, name, url, kind, region, category, ua, limit = src
     t0 = time.time()
     try:
         raw = fetch(url, ua)
-        parsed = parse_feed(raw)[:MAX_PER_SOURCE]
+        parsed = parse_feed(raw)[:limit]
         out = []
         for it in parsed:
             if not it["title"] or not it["link"]:
                 continue
             it.update({"source": name, "source_key": key, "region": region, "category": category})
             out.append(it)
-        return key, {"name": name, "ok": True, "count": len(out), "error": "", "seconds": round(time.time() - t0, 2)}, out
+        return status(key, name, t0, out)
     except Exception as e:
-        return key, {"name": name, "ok": False, "count": 0, "error": f"{type(e).__name__}: {e}"[:300], "seconds": round(time.time() - t0, 2)}, []
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+# ---------------- custom API collectors ----------------
+
+def mk(key, name, region, category, title, link, summary="", published="", rank=None, heat=None):
+    it = {"title": clean(title), "link": link, "summary": clean(summary)[:500],
+          "published": published, "source": name, "source_key": key,
+          "region": region, "category": category}
+    if rank is not None:
+        it["rank"] = rank
+    if heat is not None:
+        it["heat"] = heat
+    return it
 
 
 def collect_hn():
-    key, name = "hackernews", "Hacker News"
-    t0 = time.time()
+    key, name, t0 = "hackernews", "Hacker News", time.time()
     try:
-        ids = json.loads(fetch("https://hacker-news.firebaseio.com/v0/topstories.json", UA))[:MAX_PER_SOURCE]
+        ids = fetch_json("https://hacker-news.firebaseio.com/v0/topstories.json")[:30]
 
         def get_item(i):
             try:
-                d = json.loads(fetch(f"https://hacker-news.firebaseio.com/v0/item/{i}.json", UA))
+                d = fetch_json(f"https://hacker-news.firebaseio.com/v0/item/{i}.json")
                 if not d or d.get("type") != "story":
                     return None
-                return {
-                    "title": clean(d.get("title", "")),
-                    "link": d.get("url") or f"https://news.ycombinator.com/item?id={i}",
-                    "summary": clean(d.get("text", ""))[:500],
-                    "published": datetime.fromtimestamp(d["time"], tz=timezone.utc).isoformat() if d.get("time") else "",
-                    "source": name, "source_key": key, "region": "全球", "category": "科技/社区",
-                }
+                return mk(key, name, "全球", "科技/社区", d.get("title", ""),
+                          d.get("url") or f"https://news.ycombinator.com/item?id={i}",
+                          d.get("text", ""), ts_to_iso(d.get("time")), heat=d.get("score"))
             except Exception:
                 return None
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
             out = [x for x in ex.map(get_item, ids) if x and x["title"]]
-        return key, {"name": name, "ok": True, "count": len(out), "error": "", "seconds": round(time.time() - t0, 2)}, out
+        return status(key, name, t0, out)
     except Exception as e:
-        return key, {"name": name, "ok": False, "count": 0, "error": f"{type(e).__name__}: {e}"[:300], "seconds": round(time.time() - t0, 2)}, []
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_baidu():
+    key, name, t0 = "baidu_hot", "百度热搜", time.time()
+    try:
+        d = fetch_json("https://top.baidu.com/api/board?platform=wise&tab=realtime", BROWSER_UA)
+        entries = []
+
+        def find_words(o):
+            if isinstance(o, dict):
+                if o.get("word"):
+                    entries.append(o)
+                for v in o.values():
+                    find_words(v)
+            elif isinstance(o, list):
+                for v in o:
+                    find_words(v)
+
+        find_words(d.get("data", {}).get("cards", []))
+        out = []
+        for i, e in enumerate(entries[:50]):
+            out.append(mk(key, name, "中国", "热榜", e.get("word", ""), e.get("url", ""),
+                          e.get("desc", ""), "", rank=e.get("index") or i + 1, heat=e.get("hotScore")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_weibo():
+    # Official public ajax endpoint; often anti-bot (403) depending on egress IP.
+    key, name, t0 = "weibo_hot", "微博热搜", time.time()
+    try:
+        d = fetch_json("https://weibo.com/ajax/side/hotSearch", BROWSER_UA,
+                       headers={"Referer": "https://weibo.com/"})
+        realtime = d.get("data", {}).get("realtime", [])
+        out = []
+        for i, e in enumerate(realtime[:50]):
+            word = e.get("word", "")
+            if not word:
+                continue
+            out.append(mk(key, name, "中国", "热榜", word, "https://weibo.com/hot/search",
+                          e.get("note", ""), "", rank=i + 1, heat=e.get("num")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_tieba():
+    key, name, t0 = "tieba_hot", "百度贴吧热议", time.time()
+    try:
+        d = fetch_json("https://tieba.baidu.com/hottopic/browse/topicList", BROWSER_UA)
+
+        def find_topics(o):
+            if isinstance(o, list) and o and isinstance(o[0], dict) and "topic_name" in o[0]:
+                return o
+            if isinstance(o, dict):
+                for v in o.values():
+                    r = find_topics(v)
+                    if r is not None:
+                        return r
+            if isinstance(o, list):
+                for v in o:
+                    r = find_topics(v)
+                    if r is not None:
+                        return r
+            return None
+
+        topics = find_topics(d) or []
+        out = []
+        for i, e in enumerate(topics[:50]):
+            out.append(mk(key, name, "中国", "热榜", e.get("topic_name", ""),
+                          "https://tieba.baidu.com/hottopic/browse/topicList",
+                          e.get("topic_desc", "") or e.get("abstract", ""),
+                          ts_to_iso(e.get("create_time")), rank=e.get("idx_num") or i + 1,
+                          heat=e.get("discuss_num")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_toutiao():
+    key, name, t0 = "toutiao_hot", "今日头条热榜", time.time()
+    try:
+        d = fetch_json("https://www.toutiao.com/hot-event/hot-board/?origin=toutiao_pc", BROWSER_UA)
+        out = []
+        for i, e in enumerate(d.get("data", [])[:50]):
+            out.append(mk(key, name, "中国", "热榜", e.get("Title", ""), e.get("Url", ""),
+                          "", "", rank=i + 1, heat=e.get("HotValue")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_zhihu():
+    key, name, t0 = "zhihu_hot", "知乎热榜", time.time()
+    try:
+        d = fetch_json("https://api.zhihu.com/topstory/hot-lists/total?limit=50", BROWSER_UA)
+        out = []
+        for i, e in enumerate(d.get("data", [])[:50]):
+            t = e.get("target", {})
+            url = (t.get("url", "") or "").replace("api.zhihu.com/questions/", "www.zhihu.com/question/")
+            out.append(mk(key, name, "中国", "热榜", t.get("title", ""), url,
+                          e.get("detail_text", ""), ts_to_iso(t.get("created")),
+                          rank=i + 1, heat=e.get("detail_text", "")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_bilibili(kind):
+    key = f"bilibili_{kind}"
+    name = "B站热门" if kind == "popular" else "B站排行榜"
+    t0 = time.time()
+    url = ("https://api.bilibili.com/x/web-interface/popular?ps=50&pn=1" if kind == "popular"
+           else "https://api.bilibili.com/x/web-interface/ranking/v2?rid=0&type=all")
+    try:
+        d = fetch_json(url, BROWSER_UA, headers={"Referer": "https://www.bilibili.com/"})
+        if d.get("code") != 0:
+            raise ValueError(f"bilibili code={d.get('code')} {d.get('message', '')}")
+        out = []
+        for i, e in enumerate(d.get("data", {}).get("list", [])[:50]):
+            stat = e.get("stat", {}) or {}
+            out.append(mk(key, name, "中国", "热榜", e.get("title", ""),
+                          f"https://www.bilibili.com/video/{e.get('bvid', '')}",
+                          e.get("desc", ""), ts_to_iso(e.get("pubdate")),
+                          rank=i + 1, heat=stat.get("view")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+GT_GEOS = [("US", "美国"), ("JP", "港台日韩"), ("TW", "港台日韩"), ("HK", "港台日韩"), ("GB", "欧洲"), ("DE", "欧洲")]
+
+
+def collect_gtrends(geo, region):
+    key, name, t0 = f"gtrends_{geo.lower()}", f"Google Trends {geo}", time.time()
+    try:
+        raw = fetch(f"https://trends.google.com/trending/rss?geo={geo}", BROWSER_UA)
+        root = ET.fromstring(raw)
+        out = []
+        for i, e in enumerate(root.iter()):
+            pass
+        items = [e for e in root.iter() if e.tag.endswith("}item") or e.tag == "item"]
+        for i, e in enumerate(items[:10]):
+            traffic = ""
+            for ch in e:
+                if ch.tag.endswith("approx_traffic"):
+                    traffic = ch.text or ""
+            out.append(mk(key, name, region, "热榜", child_text(e, ["title"]),
+                          child_text(e, ["link"]),
+                          f"近24h搜索量 {traffic}" if traffic else "",
+                          parse_date(child_text(e, ["pubDate"])), rank=i + 1, heat=traffic))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_stocktwits():
+    key, name, t0 = "stocktwits_trending", "Stocktwits Trending", time.time()
+    try:
+        d = fetch_json("https://api.stocktwits.com/api/2/trending/symbols.json", BROWSER_UA)
+        out = []
+        for i, s in enumerate(d.get("symbols", [])[:30]):
+            sym = s.get("symbol_display") or s.get("symbol", "")
+            out.append(mk(key, name, "美国", "社区情绪", f"{sym} {s.get('title', '')}",
+                          f"https://stocktwits.com/symbol/{sym}", "",
+                          "", rank=i + 1, heat=s.get("watchlist_count")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_apewisdom():
+    key, name, t0 = "apewisdom", "ApeWisdom (Reddit提及)", time.time()
+    try:
+        d = fetch_json("https://apewisdom.io/api/v1.0/filter/all-stocks/page/1", BROWSER_UA)
+        out = []
+        for e in d.get("results", [])[:30]:
+            out.append(mk(key, name, "美国", "社区情绪",
+                          f"{e.get('ticker', '')} {e.get('name', '')}",
+                          "https://apewisdom.io/",
+                          f"Reddit 24h提及 {e.get('mentions')} 次，上次排名 {e.get('rank_24h_ago')}，赞 {e.get('upvotes')}",
+                          "", rank=e.get("rank"), heat=e.get("mentions")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_coingecko():
+    key, name, t0 = "coingecko_trending", "CoinGecko Trending", time.time()
+    try:
+        d = fetch_json("https://api.coingecko.com/api/v3/search/trending", BROWSER_UA)
+        out = []
+        for i, c in enumerate(d.get("coins", [])[:15]):
+            it = c.get("item", {})
+            chg = ""
+            try:
+                chg = f"24h {it['data']['price_change_percentage_24h']['usd']:+.1f}%"
+            except Exception:
+                pass
+            out.append(mk(key, name, "全球", "加密货币",
+                          f"{it.get('name', '')} ({it.get('symbol', '')})",
+                          f"https://www.coingecko.com/en/coins/{it.get('id', '')}",
+                          f"市值排名 {it.get('market_cap_rank')}，{chg}",
+                          "", rank=i + 1, heat=it.get("score")))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_defillama():
+    key, name, t0 = "defillama", "DeFiLlama", time.time()
+    try:
+        d = fetch_json("https://api.llama.fi/protocols", BROWSER_UA)
+        top = sorted([p for p in d if p.get("tvl")], key=lambda p: p["tvl"], reverse=True)[:300]
+        top.sort(key=lambda p: abs(p.get("change_1d") or 0), reverse=True)
+        out = []
+        for p in top[:30]:
+            out.append(mk(key, name, "全球", "加密货币",
+                          f"{p.get('name', '')} ({p.get('symbol', '')})",
+                          f"https://defillama.com/protocol/{p.get('slug', '')}",
+                          f"链上 TVL ${p['tvl']:,.0f}，24h 变化 {(p.get('change_1d') or 0):+.2f}%，链 {p.get('chain', '')}",
+                          "", heat=round(p.get("change_1d") or 0, 2)))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_ff_calendar():
+    key, name, t0 = "ff_calendar", "ForexFactory 经济日历", time.time()
+    try:
+        d = fetch_json("https://nfs.faireconomy.media/ff_calendar_thisweek.json", BROWSER_UA)
+        now = datetime.now(timezone.utc) - timedelta(days=1)
+        evs = []
+        for e in d:
+            dt = parse_date(e.get("date", ""))
+            if dt and datetime.fromisoformat(dt) >= now:
+                evs.append((dt, e))
+        evs.sort(key=lambda x: x[0])
+        out = []
+        for dt, e in evs[:40]:
+            parts = [f"影响 {e.get('impact', '')}"]
+            if e.get("forecast"):
+                parts.append(f"预期 {e['forecast']}")
+            if e.get("previous"):
+                parts.append(f"前值 {e['previous']}")
+            out.append(mk(key, name, "全球", "事件日历",
+                          f"{e.get('country', '')} {e.get('title', '')}",
+                          "https://www.forexfactory.com/calendar", "，".join(parts), dt))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_fng():
+    key, name, t0 = "fear_greed", "加密恐慌贪婪指数", time.time()
+    try:
+        d = fetch_json("https://api.alternative.me/fng/?limit=1", BROWSER_UA)
+        e = d["data"][0]
+        out = [mk(key, name, "全球", "加密货币",
+                  f"恐慌贪婪指数 {e.get('value')}（{e.get('value_classification')}）",
+                  "https://alternative.me/crypto/fear-and-greed-index/",
+                  "alternative.me 每日恐慌贪婪指数（0=极度恐慌，100=极度贪婪）",
+                  ts_to_iso(e.get("timestamp")), heat=e.get("value"))]
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_bluesky():
+    key, name, t0 = "bluesky_trending", "Bluesky Trending", time.time()
+    try:
+        d = fetch_json("https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrendingTopics?limit=25", BROWSER_UA)
+        out = []
+        for i, t in enumerate(d.get("topics", [])[:25]):
+            topic = t.get("topic", "") or t.get("displayName", "")
+            if not topic:
+                continue
+            out.append(mk(key, name, "全球", "社区情绪", topic,
+                          f"https://bsky.app/search?q={quote(topic)}",
+                          t.get("description", ""), "", rank=i + 1))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_mastodon():
+    key, name, t0 = "mastodon_trending", "Mastodon Trending", time.time()
+    try:
+        d = fetch_json("https://mastodon.social/api/v1/trends/tags?limit=20", BROWSER_UA)
+        out = []
+        for i, t in enumerate(d[:20]):
+            uses = ""
+            try:
+                uses = t["history"][0]["uses"]
+            except Exception:
+                pass
+            out.append(mk(key, name, "全球", "社区情绪", f"#{t.get('name', '')}",
+                          t.get("url", ""), f"当日使用 {uses} 次", "", rank=i + 1, heat=uses))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_wikimedia():
+    key, name, t0 = "wikimedia_top_zh", "维基百科中文热文", time.time()
+    try:
+        yday = datetime.now(timezone.utc) - timedelta(days=1)
+        url = (f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/"
+               f"zh.wikipedia/all-access/{yday:%Y/%m/%d}")
+        d = fetch_json(url, BROWSER_UA)
+        arts = d["items"][0]["articles"]
+        out = []
+        for a in arts:
+            title = a.get("article", "")
+            if ":" in title or title in ("Main_Page",):
+                continue
+            out.append(mk(key, name, "中国", "社会", title.replace("_", " "),
+                          f"https://zh.wikipedia.org/wiki/{title}",
+                          f"昨日浏览量 {a.get('views')}", "", rank=a.get("rank"), heat=a.get("views")))
+            if len(out) >= 25:
+                break
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+CUSTOM = [collect_hn, collect_baidu, collect_weibo, collect_tieba, collect_toutiao,
+          collect_zhihu, lambda: collect_bilibili("popular"),
+          collect_stocktwits, collect_apewisdom, collect_coingecko, collect_defillama,
+          collect_ff_calendar, collect_fng, collect_bluesky, collect_mastodon, collect_wikimedia]
+CUSTOM += [lambda g=g, r=r: collect_gtrends(g, r) for g, r in GT_GEOS]
 
 
 def normalize_url(url):
@@ -192,24 +613,24 @@ def normalize_url(url):
 
 def main():
     started = time.time()
-    status, items = {}, []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        futs = [ex.submit(collect_feed, s) for s in SOURCES] + [ex.submit(collect_hn)]
+    status_map, items = {}, []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+        futs = [ex.submit(collect_feed, s) for s in SOURCES] + [ex.submit(f) for f in CUSTOM]
         for f in concurrent.futures.as_completed(futs):
             key, st, out = f.result()
-            status[key] = st
+            status_map[key] = st
             items.extend(out)
 
     seen, deduped = set(), []
     for it in items:
         nurl = normalize_url(it["link"])
         h = hashlib.sha256((nurl + "|" + it["title"].lower()).encode()).hexdigest()[:16]
-        if nurl in seen or h in seen:
+        if h in seen:
             continue
-        seen.add(nurl); seen.add(h)
+        seen.add(h)
         it["url"] = nurl
         it["id"] = h
-        it["summary"] = it["summary"][:600]
+        it["summary"] = it["summary"][:400]
         deduped.append(it)
     deduped.sort(key=lambda x: x.get("published") or "", reverse=True)
 
@@ -220,16 +641,16 @@ def main():
         "generated_at_beijing": bj.isoformat(),
         "collector_seconds": round(time.time() - started, 2),
         "total_items": len(deduped),
-        "source_status": status,
+        "source_status": status_map,
         "items": deduped,
     }
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    (DATA_DIR / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    archive = DATA_DIR / f"{bj.strftime('%Y-%m-%d')}.json"
-    archive.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    ok = sum(1 for s in status.values() if s["ok"])
-    print(f"sources ok {ok}/{len(status)} | items {len(deduped)} | {payload['collector_seconds']}s")
-    for k, s in status.items():
+    text = json.dumps(payload, ensure_ascii=False, indent=1)
+    (DATA_DIR / "latest.json").write_text(text, encoding="utf-8")
+    (DATA_DIR / f"{bj.strftime('%Y-%m-%d')}.json").write_text(text, encoding="utf-8")
+    ok = sum(1 for s in status_map.values() if s["ok"])
+    print(f"sources ok {ok}/{len(status_map)} | items {len(deduped)} | {payload['collector_seconds']}s | bytes {len(text.encode())}")
+    for k, s in sorted(status_map.items()):
         print(f"  {'OK ' if s['ok'] else 'FAIL'} {k}: {s['count']} ({s['seconds']}s) {s['error']}")
     return 0
 

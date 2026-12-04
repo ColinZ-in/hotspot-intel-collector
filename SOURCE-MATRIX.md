@@ -1,0 +1,183 @@
+# 信息源覆盖矩阵（2026-12-04 实测）
+
+口径：只收官网公开 RSS/Atom/官方公开 JSON API（纯标准库可跑、无凭据）。
+实测环境为本机出口 IP；标注「待 GitHub 验证」的源地址为官网公开接口、仅本地被拦/超时，
+已纳入采集器，靠 `source_status` 透明记录，等 Actions 环境确认。
+死链/停更/返回网页冒充 feed 的源一律进文末「已排除」表，不留在可用清单里。
+
+本地全量实测（2026-12-04 17:51）：**91 源中 86 成功、去重后 1777 条、28 秒、latest.json 1.23 MB**。
+（GitHub 首跑旧版 15 源曾 15/15；本版各源在 GitHub 环境的真实状态待下一轮 Actions 后确认。）
+
+图例：✅已纳入并本地跑通 ｜ ⏳已纳入待 GitHub 验证 ｜ ❌缺口（无公开可跑源，需 Muse 侧抓取/登录）
+
+## 一、金融投资分析空间
+
+### 股市 · A股
+| 源 | 类型 | 地址 | 实测 | 纳入 | 地区 | 备注 |
+|---|---|---|---|---|---|---|
+| IT之家 | RSS | ithome.com/rss/ | ✅ 25 条 | ✅ | 中国 | 科技/产业新闻含 A股公司 |
+| 人民网 | RSS | people.com.cn/rss/politics.xml | ✅ 25 条 | ✅ | 中国 | 政策与社会 |
+| 百度热搜/微博热搜/今日头条/知乎热榜/贴吧热议 | API | 见热榜节 | ✅ | ✅ | 中国 | A股话题热度侧写 |
+| 巨潮资讯/上交所/深交所公告 | — | 无公开 RSS，接口需 POST/签名 | 未纳入 | ❌ | 中国 | **缺口：Muse 侧抓取** |
+| 龙虎榜/两融/北向 | — | AKShare 需非标准库依赖且上游为东财接口 | 未纳入 | ❌ | 中国 | **缺口：Muse 侧（AKShare）** |
+
+### 股市 · 美股
+| 源 | 类型 | 地址 | 实测 | 纳入 | 地区 | 备注 |
+|---|---|---|---|---|---|---|
+| MarketWatch 头条 | RSS | feeds.content.dowjones.io/public/rss/mw_topstories | ✅ 10 | ✅ | 美国 | |
+| CNBC Top News | RSS | search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114 | ✅ 25 | ✅ | 美国 | 官方 RSS（平替原 CNBC 网页层） |
+| Bloomberg Markets | RSS | feeds.bloomberg.com/markets/news.rss | ✅ 20 | ✅ | 美国 | 标题层 |
+| SEC EDGAR 当前备案 | Atom | sec.gov/cgi-bin/browse-edgar?...output=atom | ✅ 25 | ✅ | 美国 | 公司公告/观察池触发 |
+| Investing.com News | RSS | investing.com/rss/news.rss | ✅ 10 | ✅ | 全球 | |
+| Stocktwits Trending | API | api.stocktwits.com/api/2/trending/symbols.json | ✅ 30 | ✅ | 美国 | 公开接口（非登录态），带关注数 |
+| ApeWisdom | API | apewisdom.io/api/v1.0/filter/all-stocks/page/1 | ✅ 30 | ✅ | 美国 | Reddit 提及量，标注二手口径 |
+
+### 股市 · 港台日韩
+| 源 | 类型 | 地址 | 实测 | 纳入 | 地区 | 备注 |
+|---|---|---|---|---|---|---|
+| Nikkei Asia | RSS | asia.nikkei.com/rss/feed/nar | ✅ 25 | ✅ | 港台日韩 | 无发布时间字段 |
+| SCMP | RSS | scmp.com/rss/91/feed | ✅ 25 | ✅ | 港台日韩 | |
+| Hong Kong Free Press | RSS | hongkongfp.com/feed/ | ✅ 25 | ✅ | 港台日韩 | |
+| Japan Times | RSS | japantimes.co.jp/feed/ | ✅ 25 | ✅ | 港台日韩 | |
+| 韩联社 EN/KR/CN | RSS | en.yna.co.kr / www.yna.co.kr/rss / cn.yna.co.kr | ✅ 各 25 | ✅ | 港台日韩 | 三语种 |
+| NHK | RSS | www3.nhk.or.jp/rss/news/cat0.xml | ✅ 7 | ✅ | 港台日韩 | 日文国内新闻 |
+| 日本银行 BoJ | RSS | boj.or.jp/rss/whatsnew.xml | ✅ 20 | ✅ | 港台日韩 | 日文 |
+| 自由时报 LTN | RSS | news.ltn.com.tw/rss/all.xml | ✅ 25 | ✅ | 港台日韩 | |
+| 中央社 CNA 产经/政治 | RSS | feeds.feedburner.com/rsscna/finance、rss.cna.com.tw/rsscna/rss/politics.xml | ✅ 各 20 | ✅ | 港台日韩 | CNA 官网 RSS 服务页公布的官方 feed |
+| Yahoo! Japan Topics | RSS | news.yahoo.co.jp/rss/topics/top-picks.xml | ✅ 8 | ✅ | 港台日韩 | |
+| 港交所披露易 | — | 无公开 RSS/API（查询需 POST 表单） | 未纳入 | ❌ | 港台日韩 | **缺口：Muse 侧抓取**（新闻层已由 SCMP/HKFP 覆盖） |
+| 台交所/日交所/KRX 公告 | — | 无公开 RSS | 未纳入 | ❌ | 港台日韩 | **缺口：Muse 侧** |
+
+### 股市 · 欧洲
+| 源 | 类型 | 地址 | 实测 | 纳入 | 地区 | 备注 |
+|---|---|---|---|---|---|---|
+| The Guardian（国际/商业/科技） | RSS | theguardian.com/{world,business,technology}/rss | ✅ 25/20/20 | ✅ | 欧洲 | |
+| DW（综合/商业/欧洲） | RSS | rss.dw.com/rdf/rss-en-{all,bus,eu} | ✅ 25/20/20 | ✅ | 欧洲 | |
+| BBC Business | RSS | feeds.bbci.co.uk/news/business/rss.xml | ✅ 25 | ✅ | 全球 | |
+| Politico Europe | RSS | politico.eu/feed/ | ✅ 10 | ✅ | 欧洲 | |
+| Euronews | RSS | euronews.com/rss | 本地隧道 403 | ⏳ | 欧洲 | 官网公开 feed，待 GitHub 验证 |
+| France 24 | RSS | france24.com/en/rss | 本地隧道 403 | ⏳ | 欧洲 | 官网公开 feed，待 GitHub 验证 |
+| Google Trends GB/DE | RSS | trends.google.com/trending/rss?geo=GB/DE | ✅ 各 10 | ✅ | 欧洲 | 带搜索量级 |
+
+### 加密货币
+| 源 | 类型 | 地址 | 实测 | 纳入 | 地区 | 备注 |
+|---|---|---|---|---|---|---|
+| CoinDesk | RSS | coindesk.com/arc/outboundfeeds/rss/ | ✅ 25（本地首轮曾 429，GitHub 首跑正常） | ✅ | 美国 | |
+| Cointelegraph | RSS | cointelegraph.com/rss | ✅ 25 | ✅ | 全球 | |
+| Decrypt | RSS | decrypt.co/feed | ✅ 25 | ✅ | 全球 | |
+| The Block | RSS | theblock.co/rss.xml | ✅ 20 | ✅ | 全球 | |
+| Bitcoin Magazine | RSS | bitcoinmagazine.com/feed | ✅ 10 | ✅ | 美国 | |
+| CoinGecko Trending | API | api.coingecko.com/api/v3/search/trending | ✅ 15 | ✅ | 全球 | 带名次/24h 涨跌 |
+| DeFiLlama Protocols | API | api.llama.fi/protocols | ✅ 30 | ✅ | 全球 | 链上 TVL 24h 异动 Top（全量协议按 TVL 前 300 再按异动排序） |
+| 恐慌贪婪指数 | API | api.alternative.me/fng/ | ✅ 1 | ✅ | 全球 | 每日情绪值 |
+
+### 大宗商品
+| 源 | 类型 | 地址 | 实测 | 纳入 | 地区 | 备注 |
+|---|---|---|---|---|---|---|
+| OilPrice | RSS | oilprice.com/rss/main | ✅ 15 | ✅ | 全球 | 能源 |
+| Mining.com | RSS | mining.com/feed/ | ✅ 25（需浏览器 UA） | ✅ | 全球 | 金属矿业 |
+| EIA Today in Energy | RSS | eia.gov/rss/todayinenergy.xml | ✅ 15 | ✅ | 美国 | 官方能源数据 |
+| Kitco | RSS | kitco.com/news/rss/ 返回 HTML 网页 | 排除 | ❌ | 全球 | 见已排除表 |
+| CME | — | 未找到公开 RSS | 未纳入 | ❌ | 美国 | **缺口：Muse 侧** |
+
+### 机构资金流动 / 机构研报与观点
+| 源 | 类型 | 地址 | 实测 | 纳入 | 地区 | 备注 |
+|---|---|---|---|---|---|---|
+| 美联储新闻稿/演讲 | RSS | federalreserve.gov/feeds/{press_all,speeches}.xml | ✅ 20/15 | ✅ | 美国 | 机构观点一手 |
+| 欧央行 ECB Press | RSS | ecb.europa.eu/rss/press.xml | ✅ 15 | ✅ | 欧洲 | |
+| 英格兰银行 BoE | RSS | bankofengland.co.uk/rss/news | ✅ 20 | ✅ | 欧洲 | |
+| 日本银行 BoJ | RSS | 见港台日韩节 | ✅ | ✅ | 港台日韩 | |
+| FRED Blog | RSS | fredblog.stlouisfed.org/feed/ | 本地超时 | ⏳ | 美国 | 圣路易斯联储官方博客，待 GitHub 验证 |
+| BLS 新闻稿 | RSS | bls.gov/feed/bls_latest.rss | 本地 403 | ⏳ | 美国 | 官方 feed，待 GitHub 验证 |
+| 券商/投行研报全文 | — | 付费墙，无公开 RSS | 未纳入 | ❌ | 全球 | **缺口：只读公开摘要（Muse 侧），不绕墙** |
+| 13F/机构持仓明细 | — | SEC 站内检索，无条目化 feed | 未纳入 | ❌ | 美国 | **缺口：Muse 侧按季处理** |
+
+### 观察池 / 预测日志 / 事件日历 / 市场趋势
+| 板块 | 可用源 | 实测 | 纳入 | 备注 |
+|---|---|---|---|---|
+| 观察池触发 | SEC EDGAR 备案流、CoinGecko/DeFiLlama 异动、恐慌贪婪 | ✅ | ✅ | 个股行情本身需行情 API，Muse 侧 |
+| 预测日志 | —（非外部数据源，由分析侧生成结算） | — | ❌ | Muse 侧 |
+| 事件日历 | ForexFactory 本周日历 JSON（nfs.faireconomy.media/ff_calendar_thisweek.json）✅ 21 条未来事件；央行 feed 群 | ✅ | ✅ | 带影响等级/预期/前值 |
+| 市场趋势 | Google Trends 六地区、热榜群、Stocktwits/ApeWisdom 情绪 | ✅ | ✅ | |
+
+## 二、全球热点与科技金融趋势空间
+
+### 社会 / 国际 / 地区分类
+| 地区 | 源 | 实测 | 纳入 | 备注 |
+|---|---|---|---|---|
+| 全球 | BBC World、Al Jazeera、UN News、BBC Tech/Business | ✅ | ✅ | |
+| 中国 | 人民网 ✅25、IT之家、少数派、虎嗅 ⏳、维基中文热文 API ✅25 | ✅/⏳ | ✅ | 政府网/新华社 RSS 已停用或 404，见排除表 |
+| 美国 | NPR ✅10、CNBC、Bloomberg、白宫 RSS ✅25 | ✅ | ✅ | |
+| 港台日韩 | SCMP、HKFP、LTN、CNA×2、Nikkei、Japan Times、韩联社×3、NHK、Yahoo JP | ✅ | ✅ | 港/台/日/韩四地均有本地源 |
+| 欧洲 | Guardian、DW、Politico EU、GOV.UK ✅20、Euronews/France24 ⏳ | ✅/⏳ | ✅ | |
+| 其他 | Al Jazeera（中东）、UN News | ✅ | ✅ | 非洲/拉美本地源暂缺，靠国际通讯社覆盖，如实标注 |
+
+### 政策与宏观
+| 源 | 实测 | 纳入 | 备注 |
+|---|---|---|---|
+| 美联储/欧央行/英央行/日央行/白宫/GOV.UK | ✅ | ✅ | 见金融空间节 |
+| BLS、FRED Blog | 本地被拦/超时 | ⏳ | 待 GitHub 验证 |
+| 中国政府网/发改委/央行/证监会 | 此前实测无 RSS、无公开列表 JSON | ❌ | **缺口：Muse 侧抓取（官方层此前已验证网页可读）** |
+
+### AI 与科技
+| 源 | 实测 | 纳入 | 备注 |
+|---|---|---|---|
+| TechCrunch、The Verge、Ars、Wired、MIT TR、Product Hunt、Hacker News API | ✅ | ✅ | |
+| arXiv cs.AI/cs.LG/cs.CL/q-fin | ✅ 各 15–20 | ✅ | 论文层 |
+| Guardian Tech、BBC Tech、IT之家、少数派 | ✅ | ✅ | |
+| 虎嗅 | 本地超时 | ⏳ | 待 GitHub 验证 |
+
+### 社区情绪 / 热榜趋势
+| 源 | 类型 | 实测 | 纳入 | 地区 | 备注 |
+|---|---|---|---|---|---|
+| 百度热搜 | API top.baidu.com/api/board | ✅ 50 | ✅ | 中国 | 带名次 |
+| 微博热搜 | API weibo.com/ajax/side/hotSearch | ✅ 50（间歇反爬，首测曾 403） | ✅ | 中国 | 带热度值；失败轮次会在 source_status 如实显示 |
+| 今日头条热榜 | API toutiao.com/hot-event/hot-board/ | ✅ 50 | ✅ | 中国 | 带 HotValue |
+| 知乎热榜 | API api.zhihu.com/topstory/hot-lists/total | ✅ 30 | ✅ | 中国 | 带「万热度」文本（此前登录墙结论已过时，公开 API 现可跑） |
+| 百度贴吧热议 | API tieba.baidu.com/hottopic/browse/topicList | ✅ 30 | ✅ | 中国 | 带讨论数 |
+| B站热门 | API api.bilibili.com/x/web-interface/popular（需 Referer） | ✅ 50 | ✅ | 中国 | 带播放量 |
+| Google Trends（US/JP/TW/HK/GB/DE） | RSS trends.google.com/trending/rss | ✅ 各 10 | ✅ | 分地区 | 带搜索量级 |
+| Hacker News | API hacker-news.firebaseio.com | ✅ 30 | ✅ | 全球 | 带分数 |
+| Stocktwits / ApeWisdom | API | ✅ 30/30 | ✅ | 美国 | 投资者情绪 |
+| Bluesky Trending | API public.api.bsky.app/xrpc/...getTrendingTopics | ✅ 25 | ✅ | 全球 | 无需登录 |
+| Mastodon Trending | API mastodon.social/api/v1/trends/tags | ✅ 20 | ✅ | 全球 | 带使用次数 |
+| 维基百科中文热文 | API wikimedia.org/api/rest_v1/metrics/pageviews/top/zh.wikipedia | ✅ 25 | ✅ | 中国 | 昨日浏览量排行（已过滤功能页） |
+| X（原站）/ Reddit 正文 | — | 云端 403 / 正文被拦 | ❌ | 全球 | **缺口：Muse 侧替代组合（TwStalker/ApeWisdom 等），不硬搬** |
+| 抖音热榜 | API 需签名参数 | 放弃 | ❌ | 中国 | **缺口：Muse 侧实时浏览器** |
+
+### 文化娱乐 / 体育 / 科学（低热度高价值雷达）
+| 板块 | 源 | 实测 | 纳入 | 备注 |
+|---|---|---|---|---|
+| 文化娱乐 | Variety ✅10、B站热门 ✅ | ✅ | ✅ | |
+| 体育 | BBC Sport ✅25 | ✅ | ✅ | ESPN feed 返回空响应，见排除表 |
+| 科学 | Nature ✅20、ScienceDaily ✅20、Phys.org ✅20、NASA ✅10 | ✅ | ✅ | WHO feed 内容陈旧混杂，见排除表 |
+| 低热度雷达 | arXiv 群、EIA、央行演讲、DeFiLlama 异动 | ✅ | ✅ | |
+
+### 未来观察清单（24h/3d/7d）
+| 源 | 实测 | 纳入 | 备注 |
+|---|---|---|---|
+| ForexFactory 经济日历 | ✅ | ✅ | 未来一周事件带时间/影响 |
+| 央行政策 feed 群（Fed/ECB/BoE/BoJ） | ✅ | ✅ | 决议与演讲预告在新闻稿内 |
+
+## 三、已排除源（死链/停更/伪 feed，执行渠道维护规则）
+| 源 | 地址 | 排除原因（2026-12-04 实测） |
+|---|---|---|
+| AP News RSS | feeds.apnews.com/rss/apf-topnews（连接被断）、apnews.com/rss（403） | 官方 RSS 不可用，与此前「AP RSS 被 Cloudflare 拦」结论一致；Muse 侧网页层 |
+| Korea Herald RSS | koreaherald.com/rss/020000000000.xml | 返回 200 但 channel 内 **0 条目**（空 feed） |
+| Korea Times RSS | koreatimes.co.kr/www/rss/news.xml 等 3 个路径 | 全部 404 |
+| RTHK RSS | rthk.hk/rthk/news/rss/c_expressnews_elocal.xml | 返回 HTML 网站首页而非 XML，RSS 已下线 |
+| Kitco RSS | kitco.com/news/rss/ | 返回 HTML 网页而非 feed |
+| 36氪 feed | 36kr.com/feed | 返回 HTML 网页而非 XML，公开 feed 已下线 |
+| UDN 联合新闻网 RSS | udn.com/rssfeed/news/2/6638 | 返回 200 但每条 item 的标题/链接**全为空**、日期为 1970，feed 已损坏 |
+| ESPN RSS | espn.com/espn/rss/news | 返回空响应体 |
+| WHO News RSS | who.int/rss-feeds/news-english.xml | 内容陈旧混杂（最新 2026-10、混有 2020 年条目），不可作时效源 |
+| GitHub Trending 第三方 API | github-trending-api.now.sh / .vercel.app（451）、ghapi.huchen.dev（断连） | 第三方中转全部不可用；GitHub 无官方 Trending 接口，放弃并标注第三方口径风险 |
+| GDELT Doc API | api.gdeltproject.org/api/v2/doc/doc | 本地 20s 超时且需预设检索式、不适合无差别条目化采集，放弃 |
+| 抖音热榜 API | douyin.com/aweme/v1/web/hot/search/list/ | 需签名参数，裸调返回不稳定/非 JSON，放弃 |
+| B站排行榜 API | api.bilibili.com/x/web-interface/ranking/v2 | 返回风控码 -352（需 wbi 签名）；B站热门已覆盖该板块 |
+| 新华社 RSS | xinhuanet.com/rss/native.xml | 404，已下线 |
+| 美国财政部 RSS | home.treasury.gov/news/press-releases/rss 等 | 404，未找到公开 feed |
+| BIS RSS | bis.org/rss/speeches.xml | 404 |
+| Reddit RSS | reddit.com/r/popular/top/.rss | 404（且正文此前实测被拦） |
+| Focus Taiwan（CNA 英文） | focustaiwan.tw/rss | 404，英文站无公开 RSS；以 CNA 中文 feed 替代 |
+| NHK World 英文 RSS | www3.nhk.or.jp/nhkworld/en/topstories/rss.xml | 404；以 NHK 日文 feed 替代 |

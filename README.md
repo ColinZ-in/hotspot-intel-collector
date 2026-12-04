@@ -9,35 +9,61 @@ Muse 侧只读取本仓库产出的 `data/latest.json` 做原因/影响/观点/�
 
 ```
 GitHub Actions (cron 每30分钟, 分钟错开为 :07/:37)
-  └─ collector/collect.py  并发抓取 15 个公开源 → 去重 → data/latest.json + data/YYYY-MM-DD.json
+  └─ collector/collect.py  并发抓取 91 个公开源 → 去重 → data/latest.json + data/YYYY-MM-DD.json
         └─ github-actions[bot] 有变更才提交
               └─ Muse 摄取任务读 raw latest.json → 有新增才做分析 → 写入两个空间
 ```
 
-## 本地首跑实测（2026-12-04 17:15 北京时间，本机）
+完整覆盖矩阵（按两个空间的细分板块逐项实测）见 [SOURCE-MATRIX.md](SOURCE-MATRIX.md)。
 
-- 全程 **4.8 秒**，15 源中 **14 源成功**，去重后 **332 条**，`latest.json` JSON 合法。
-- 对比此前 Muse 逐页抓一轮约十几分钟，采集环节快约两个数量级。
+## 实测结果
 
-| 源 | 状态 | 首跑条数 | 备注 |
-|---|---|---|---|
-| CoinDesk | ⚠️ 间歇 429 | 0（首测曾 200/25 条） | 对当前出口 IP 限流；脚本已纳入，失败如实记入 `source_status`，下一轮自动重试 |
-| MarketWatch 头条 | ✅ | 10 | Dow Jones 官方 feed |
-| BBC News | ✅ | 30（上限截断） | |
-| SEC EDGAR 当前备案 Atom | ✅ | 30（上限截断） | 须用带联系方式格式的声明 UA，否则 403（已在脚本中处理） |
-| Cointelegraph | ✅ | 30（上限截断） | |
-| DW | ✅ | 30（原 feed 149 条，上限截断） | |
-| The Guardian | ✅ | 30（原 feed 45 条，上限截断） | |
-| Al Jazeera | ✅ | 25 | |
-| TechCrunch | ✅ | 20 | |
-| The Verge | ✅ | 10 | Atom |
-| Ars Technica | ✅ | 20 | |
-| Hacker News | ✅ | 30 | 官方 Firebase API，Top Stories |
-| arXiv cs.AI | ✅ | 30（原 feed 419 条，上限截断） | |
-| Yonhap 韩联社英文 | ✅ | 30（原 feed 93 条，上限截断） | 地区=港台日韩 |
-| NHK | ✅ | 7 | 地区=港台日韩 |
+- **GitHub 首跑（旧版 15 源，2026-12-04 17:40）**：15/15 全部成功、357 条，机器人自动提交。
+  其中 CoinDesk 在 GitHub IP 下恢复正常（25 条、0.08 秒）。
+- **扩源版本地全量实测（2026-12-04 17:51）**：**91 源中 86 成功**，去重后 **1777 条**，
+  全程 **28 秒**，`latest.json` **1.23 MB**。失败的 5 源均为官网公开接口、仅本地出口被拦/超时，
+  已纳入并标注「待 GitHub 验证」，等下一轮 Actions 确认（失败会如实出现在 `source_status`）。
 
-每源上限 30 条（`MAX_PER_SOURCE`），单源失败不中断整体，失败原因写进 `source_status`。
+### 已验证源（86，本地跑通）
+
+新闻国际：BBC World/Tech/Business/体育、DW（综合/商业/欧洲）、卫报（国际/商业/科技）、
+半岛、NPR、CNBC 头条、Bloomberg Markets、MarketWatch、Nikkei Asia、SCMP、日本时报、
+香港自由新闻 HKFP、Politico Europe、UN News、人民网、白宫新闻、GOV.UK
+
+科技科学：TechCrunch、The Verge、Ars、Wired、MIT Tech Review、Product Hunt、Hacker News、
+arXiv（cs.AI/cs.LG/cs.CL/q-fin）、IT之家、少数派、Nature、ScienceDaily、Phys.org、NASA
+
+财经加密政策：CoinDesk、Cointelegraph、Decrypt、The Block、Bitcoin Magazine、SEC EDGAR、
+美联储（新闻稿/演讲）、欧央行、英格兰银行、日本银行、Investing.com、
+CoinGecko Trending、DeFiLlama、恐慌贪婪指数
+
+港台日韩：韩联社（英/韩/中）、NHK、自由时报、中央社 CNA（产经/政治）、Yahoo! Japan Topics
+
+商品：OilPrice、Mining.com、EIA
+
+热榜与社区（带 rank/热度字段）：百度热搜、微博热搜、今日头条热榜、知乎热榜、百度贴吧热议、
+B站热门、Google Trends（US/JP/TW/HK/GB/DE）、Stocktwits Trending、ApeWisdom、
+Bluesky Trending、Mastodon Trending、维基百科中文热文
+
+事件日历：ForexFactory 本周经济日历 JSON
+
+### 待 GitHub 验证（5，已纳入、本地被拦/超时）
+
+| 源 | 本地结果 | 说明 |
+|---|---|---|
+| Euronews | 隧道 403 | 官网公开 feed euronews.com/rss |
+| France 24 | 隧道 403 | 官网公开 feed france24.com/en/rss |
+| 美国劳工统计局 BLS | 403 | 官方 feed bls.gov/feed/bls_latest.rss |
+| FRED Blog | 超时 | 圣路易斯联储官方博客 feed |
+| 虎嗅 | 超时 | 官方 feed huxiu.com/rss/0.xml |
+
+### 已排除（死链/停更/伪 feed，不留在可用清单）
+
+AP RSS（不可用）、Korea Herald（空 feed）、Korea Times（404）、RTHK（返回网页）、
+Kitco（返回网页）、36氪 feed（已下线）、UDN（条目全空）、ESPN（空响应）、
+WHO（内容陈旧）、GitHub Trending 第三方 API（全部不可用）、GDELT（超时且需预设检索式）、
+抖音热榜（需签名）、B站排行榜（风控 -352）、新华社 RSS（404）、美国财政部/BIS RSS（404）等。
+逐项原因见 SOURCE-MATRIX.md 文末。
 
 ## 数据格式
 
@@ -47,10 +73,11 @@ GitHub Actions (cron 每30分钟, 分钟错开为 :07/:37)
 - `collector_seconds` 本轮耗时
 - `source_status`：每源 `ok / count / error / seconds`
 - `items[]`：`id`（URL+标题哈希）、`title`、`summary`、`url`（规范化）、`link`（原始）、
-  `published`（UTC ISO）、`source`、`source_key`、`region`（全球/中国/美国/港台日韩/欧洲/其他）、`category`
-- 去重：规范化 URL（去 utm 等跟踪参数）+ 标题哈希
+  `published`（UTC ISO）、`source`、`source_key`、`region`（全球/中国/美国/港台日韩/欧洲/其他）、
+  `category`；热榜类条目另带 `rank` / `heat`（接口给的热度值）
+- 去重：规范化 URL（去 utm 等跟踪参数）与标题的组合哈希
 
-Muse 侧消费地址（仓库建好后）：
+Muse 侧消费地址：
 `https://raw.githubusercontent.com/ColinZ-in/hotspot-intel-collector/main/data/latest.json`
 
 ## 安全
@@ -63,7 +90,8 @@ Muse 侧消费地址（仓库建好后）：
 - GitHub Actions 的 cron **不保证准时**，高峰期延迟 5–30 分钟常见；适合热点抓取，
   不适合卡点报告（如 09:27 开盘），卡点任务仍留 Muse。
 - 需要登录态 / 人机验证 / 真实浏览器的源不搬，继续由 Muse 低频兜底：
-  雪球（登录）、Stocktwits（登录）、抖音（实时浏览器）、Reuters（DataDome 拦截）、
-  X（云端 403）、知乎热榜（登录墙）等。
-- GitHub 机房为境外 IP，个别国内源可能不通，逐源实测后再纳入，不通的不硬写进清单。
+  雪球（登录）、抖音（实时浏览器/签名）、Reuters（DataDome 拦截）、X（云端 403）等。
+- 无公开 RSS/API 的板块（A股公告与龙虎榜、港交所披露易、券商研报全文、中国政策官方层）
+  维持 Muse 侧抓取，逐项缺口见 SOURCE-MATRIX.md。
+- GitHub 机房为境外 IP，个别国内源可能不通；已逐源实测，状态以 `source_status` 为准。
 - Actions 定时任务在仓库 60 天无活动后会被停用；机器人自身的数据提交即算活动。
