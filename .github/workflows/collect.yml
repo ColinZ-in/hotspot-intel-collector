@@ -2,11 +2,14 @@ name: collect-hotspots
 
 on:
   schedule:
-    - cron: '7,37 * * * *'
+    # Every 15 minutes as a safety net. GitHub cron can be delayed or dropped,
+    # so the self-chain below is the primary driver once started.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: collect-hotspots
@@ -15,7 +18,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +26,14 @@ jobs:
           python-version: '3.12'
       - name: Run collector (stdlib only, no dependencies)
         run: python collector/collect.py
+      - name: Run quotes and sectors collector (optional, never blocks news)
+        continue-on-error: true
+        run: |
+          if [ -f collector/quotes.py ]; then
+            python collector/quotes.py
+          else
+            echo "collector/quotes.py not present yet; skipping."
+          fi
       - name: Commit data if changed
         run: |
           git config user.name "github-actions[bot]"
@@ -34,3 +45,11 @@ jobs:
             git commit -m "data: collector run $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
+      - name: Chain the next run (self-perpetuating, cron is only the backup)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "Waiting 13 minutes before dispatching the next run..."
+          sleep 780
+          gh workflow run collect.yml --ref main
