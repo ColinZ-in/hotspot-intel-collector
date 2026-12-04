@@ -108,10 +108,38 @@
 ### 观察池 / 预测日志 / 事件日历 / 市场趋势
 | 板块 | 可用源 | 实测 | 纳入 | 备注 |
 |---|---|---|---|---|
-| 观察池触发 | SEC EDGAR 备案流、CoinGecko/DeFiLlama 异动、恐慌贪婪 | ✅ | ✅ | 个股行情本身需行情 API，Muse 侧 |
+| 观察池触发 | SEC EDGAR 备案流、CoinGecko/DeFiLlama 异动、恐慌贪婪 | ✅ | ✅ | |
+| 观察池名单（第三批修订） | 改为**动态热度池**（用户 2026-12-04 18:41 明确不强制监控具体公司）：东财人气榜 100 ✅、Stocktwits+ApeWisdom 50+ ✅、CoinGecko Trending 15 ✅、东财港股成交额榜正股 30 ✅ | ✅ | ✅ | data/hotpool.json，带现价/涨跌/热度指标，每轮更新 |
 | 预测日志 | —（非外部数据源，由分析侧生成结算） | — | ❌ | Muse 侧 |
 | 事件日历 | ForexFactory 本周日历 JSON（nfs.faireconomy.media/ff_calendar_thisweek.json）✅ 21 条未来事件；央行 feed 群；Nasdaq 财报日历 API（api.nasdaq.com/api/calendar/earnings）✅ 13 条（当日+次日，带 EPS 预期/分析师数） | ✅ | ✅ | 带影响等级/预期/前值 |
 | 市场趋势 | Google Trends 六地区、热榜群、Stocktwits/ApeWisdom 情绪 | ✅ | ✅ | |
+
+### 市场概览指数截面（第三批新增，collector/quotes.py → data/quotes.json）
+本地全量实测（2026-12-04 18:47–19:05）：**25/25 指数全部取到真实数值**（每条带数据时点与来源）。
+| 分组 | 指数 | 源 | 实测 |
+|---|---|---|---|
+| A股 | 上证/深证成指/创业板指/沪深300 | 新浪行情 hq.sinajs.cn（需 Referer） | ✅ 4/4 |
+| 美股 | 道指/纳指/标普500 | 新浪 gb_ 系列；Yahoo chart 兜底 | ✅ 3/3 |
+| 港台日韩 | 恒生/恒生科技 | 新浪 hk 系列 | ✅ 2/2 |
+| 港台日韩 | 台湾加权/日经225/KOSPI | 新浪 znb_ 系列；Yahoo 兜底 | ✅ 3/3 |
+| 港台日韩 | TOPIX | 无免费直供源 → Yahoo 1306.T（TOPIX ETF）代理 | ✅ 代理（数据内注明） |
+| 欧洲 | 富时100/DAX/CAC40 | 新浪 znb_ 系列；Yahoo 兜底 | ✅ 3/3 |
+| 欧洲 | 欧洲斯托克50/斯托克600 | Yahoo Finance chart API | ✅ 2/2 |
+| 加密 | BTC/ETH | OKX 公开行情；CoinGecko simple/price 兜底 | ✅ 2/2 |
+| 商品 | 金/WTI原油/银/铜/天然气 | 新浪全球期货 hf_（涨跌幅对昨结算）；Yahoo 期货兜底 | ✅ 5/5 |
+| — | Stooq CSV | 本地返回 JavaScript 浏览器校验页，纯 HTTP 客户端不可用 | ❌ 未采用（见排除表） |
+| — | 腾讯行情 qt.gtimg.cn | 本地两批请求均无响应 | ❌ 未采用（新浪覆盖同批标的） |
+
+### 热点板块（第三批新增，collector/quotes.py → data/sectors.json，参考图口径）
+| 市场 | 源 | 实测 | 备注 |
+|---|---|---|---|
+| A股 | 东财 clist 行业板块 m:90+t:2（涨30+跌10，带领涨股/成交额/主力净流入）+概念板块 t:3 | ✅ 取到（白酒Ⅲ +2.13% 居首样本） | push2 镜像群本地间歇断连：全量跑 5 次中 2 次全通，失败轮次如实标 ok:false；多镜像+重试已内置，GitHub 环境待落定 |
+| 美股 | SPDR 板块 ETF ×11（新浪 gb_） | ✅ 11/11 | 科技 +1.84% 居首样本 |
+| 加密货币 | CoinGecko /coins/categories 市值前 25 | ✅ 24–25 | 风口在市值前 10 分类中取涨幅第一（防小分类成分变动假涨幅） |
+| 大宗商品 | 分品种期货涨跌（新浪 hf_） | ✅ 5/5 | 品种即板块 |
+| 港股 | 无轻量公开行业板块源 → 恒生系列指数代理 | ⚠️ 代理 | 恒生/恒生科技/国企/红筹四指数，note 注明非行业板块 |
+| 日韩 | 无轻量公开行业板块源 → 日经225/TOPIX（ETF代理）/KOSPI 代理 | ⚠️ 代理 | 同上 |
+| 欧洲 | 无轻量公开行业板块源 → 国家宽基+斯托克宽基代理 | ⚠️ 代理 | 同上 |
 
 ## 二、全球热点与科技金融趋势空间
 
@@ -201,3 +229,5 @@
 | LSE RNS 监管公告 | londonstockexchange.com/news/rss 等；investegate.co.uk/Rss.aspx | LSE 路径 404、未找到公开 feed；Investegate 返回 HTML 首页冒充 feed，排除 |
 | 发现报告 fxbaogao | fxbaogao.com / api.fxbaogao.com 猜测接口 | 站点为 Next.js 应用、猜测接口 404，未找到公开列表接口；研报层由东财 API 覆盖 |
 | 同花顺研报页 | data.10jqka.com.cn/financial/yypp/ | 404；慧博 hibor 为登录制——国内研报聚合以东财 API 为准 |
+| Stooq CSV 行情 | stooq.com/q/l/ 与 /q/d/l/ | 返回 JavaScript 浏览器校验页（PoW challenge），纯标准库 HTTP 客户端不可用；行情改走新浪/Yahoo/OKX（第三批实测） |
+| 腾讯行情 | qt.gtimg.cn/q= | 本地两批批量请求均返回空响应，未采用；同批标的由新浪行情覆盖（第三批实测） |

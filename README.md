@@ -9,10 +9,15 @@ Muse 侧只读取本仓库产出的 `data/latest.json` 做原因/影响/观点/�
 
 ```
 GitHub Actions (cron 每30分钟, 分钟错开为 :07/:37)
-  └─ collector/collect.py  并发抓取 114 个公开源 → 去重 → data/latest.json + data/YYYY-MM-DD.json
+  ├─ collector/collect.py  并发抓取 114 个公开源 → 去重 → data/latest.json + data/YYYY-MM-DD.json
+  └─ collector/quotes.py   行情/板块/热度池 → data/quotes.json + data/sectors.json + data/hotpool.json
         └─ github-actions[bot] 有变更才提交
-              └─ Muse 摄取任务读 raw latest.json → 有新增才做分析 → 写入两个空间
+              └─ Muse 摄取任务读 raw 数据文件 → 有新增才做分析 → 写入两个空间
 ```
+
+> 工作流 `.github/workflows/collect.yml` 已于 2026-12-04 18:57 由仓库所有者在网页端更新
+> （commit 192e1dc4）：含 quotes.py 步骤（continue-on-error、文件不存在则跳过）、15 分钟 cron 兜底
+> + 运行结束自链触发下一轮；quotes.py 推送入库后，下一轮运行即自动产出行情三件套。
 
 完整覆盖矩阵（按两个空间的细分板块逐项实测）见 [SOURCE-MATRIX.md](SOURCE-MATRIX.md)。
 
@@ -83,6 +88,31 @@ StockAnalysis RSS（404）、LSE RNS（未找到公开 feed，Investegate 返回
 发现报告 fxbaogao（Next.js 应用、未找到公开列表接口）、同花顺研报页（404）/慧博（登录制）。
 逐项原因见 SOURCE-MATRIX.md 文末。
 
+## 第三批：行情 / 热点板块 / 动态热度池（collector/quotes.py，2026-12-04）
+
+与新闻分开产出三个文件，全部数值来自公开接口实测、每条带数据时点，取不到标 `ok:false`+原因，绝不编造：
+
+- **`data/quotes.json`（市场概览指数截面）**：25 个指数本地实测 **25/25 全通**——
+  A股四指（上证/深成/创业板/沪深300，新浪）、美股三指（道指/纳指/标普500，新浪 gb_，Yahoo 兜底）、
+  港台日韩六指（恒生/恒生科技/台湾加权/日经225/KOSPI 新浪 znb_；**TOPIX 无免费直供源，
+  以东京上市 TOPIX ETF 1306.T 涨跌代理、已在数据内注明**）、欧洲五指（富时100/DAX/CAC40 新浪 znb_，
+  欧洲斯托克50/600 Yahoo chart）、加密 BTC/ETH（OKX，CoinGecko 兜底）、
+  商品五品种（金/WTI原油/银/铜/天然气，新浪全球期货 hf_，涨跌幅对昨结算，Yahoo 兜底）。
+  Stooq 本地实测被其 JavaScript 浏览器校验页拦截、**未采用**；腾讯行情本地无响应、未采用（新浪已覆盖同批标的）。
+- **`data/sectors.json`（热点板块，参考图口径）**：每市场 `sectors` 涨跌榜 + `top1` 今日风口（理由文案不写、留给 Muse 分析层）。
+  A股=东方财富行业板块（涨幅前30+跌幅前10，带领涨股/成交额/主力净流入）+概念板块；
+  美股=11 只 SPDR 板块 ETF（新浪）；加密=CoinGecko 分类市值前25（风口在市值前10分类中取涨幅第一，
+  避免小分类成分变动造成的假涨幅）；商品=分品种涨跌；
+  **港股/日韩/欧洲无轻量公开行业板块源**，以恒生系列/日经/TOPIX/KOSPI/欧洲宽基等指数代理，数据内 `note` 已注明口径。
+  ⚠️ 东财 push2 镜像群从本机出口间歇断连（独立调用可通、全量跑 5 次中 2 次全通，其余轮次 A股板块如实标 ok:false），
+  GitHub 环境表现待落定；代码内已做多镜像+三轮重试+整块重试。
+- **`data/hotpool.json`（动态观察池原料）**：不固定监控具体公司，按当天热度自动入池——
+  A股东方财富人气榜 100 只（带名次/名次变化+新浪现价涨跌）、美股 Stocktwits Trending+ApeWisdom 合并 50+ 只
+  （带关注数/Reddit 提及+新浪美股现价）、加密 CoinGecko Trending 15 只（带价格/24h涨跌）、
+  港股东财成交额榜正股 30 只（成交额口径、非人气榜，已过滤窝轮/牛熊证）。
+
+Muse 侧消费地址：`data/quotes.json` / `data/sectors.json` / `data/hotpool.json`（同仓库 raw 路径）。
+
 ## 数据格式
 
 `data/latest.json`：
@@ -111,9 +141,10 @@ Muse 侧消费地址：
   不适合卡点报告（如 09:27 开盘），卡点任务仍留 Muse。
 - 需要登录态 / 人机验证 / 真实浏览器的源不搬，继续由 Muse 低频兜底：
   雪球（登录）、抖音（实时浏览器/签名）、Reuters（DataDome 拦截）、X（云端 403）等。
-- 板块缺口现状（第二批后）：A股公告与研报元数据已接入（东财/巨潮/上深交易所）；
+- 板块缺口现状（第三批后）：A股公告与研报元数据已接入（东财/巨潮/上深交易所）；
+  指数行情截面、A股/美股/加密/商品板块榜、动态热度池已接入（见第三批节）；
   港交所披露易已纳入待 GitHub 验证；仍无公开可跑源的只剩龙虎榜/两融（AKShare 非标准库）、
-  券商研报**全文**（付费墙，只取公开元数据）、中国政策官方层、CME——维持 Muse 侧处理，
-  逐项缺口见 SOURCE-MATRIX.md。
+  券商研报**全文**（付费墙，只取公开元数据）、中国政策官方层、CME、港股/日韩/欧洲的行业板块细分
+  （暂以指数代理）——维持 Muse 侧处理或代理口径，逐项缺口见 SOURCE-MATRIX.md。
 - GitHub 机房为境外 IP，个别国内源可能不通；已逐源实测，状态以 `source_status` 为准。
 - Actions 定时任务在仓库 60 天无活动后会被停用；机器人自身的数据提交即算活动。
