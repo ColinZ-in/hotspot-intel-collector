@@ -104,6 +104,7 @@ StockAnalysis RSS（404）、LSE RNS（未找到公开 feed，Investegate 返回
   美股=11 只 SPDR 板块 ETF（新浪）；加密=CoinGecko 分类市值前25（风口在市值前10分类中取涨幅第一，
   避免小分类成分变动造成的假涨幅）；商品=分品种涨跌；
   **港股/日韩/欧洲无轻量公开行业板块源**，以恒生系列/日经/TOPIX/KOSPI/欧洲宽基等指数代理，数据内 `note` 已注明口径。
+  （此口径已被第四批修订：日本、欧洲已换真行业板块源，港股、韩国仍为代理，见下方第四批节。）
   ⚠️ 东财 push2 镜像群从本机出口间歇断连（独立调用可通、全量跑 5 次中 2 次全通，其余轮次 A股板块如实标 ok:false），
   GitHub 环境表现待落定；代码内已做多镜像+三轮重试+整块重试。
 - **`data/hotpool.json`（动态观察池原料）**：不固定监控具体公司，按当天热度自动入池——
@@ -112,6 +113,29 @@ StockAnalysis RSS（404）、LSE RNS（未找到公开 feed，Investegate 返回
   港股东财成交额榜正股 30 只（成交额口径、非人气榜，已过滤窝轮/牛熊证）。
 
 Muse 侧消费地址：`data/quotes.json` / `data/sectors.json` / `data/hotpool.json`（同仓库 raw 路径）。
+
+## 第四批：TradingView 链接 + 日/欧真行业板块（2026-12-04）
+
+- **TradingView 链接随数据返回**：`quotes.json` 每个指数、`sectors.json` 每个板块条目、`hotpool.json`
+  每只个股/加密资产新增 `tv_symbol` / `tv_url`（`https://www.tradingview.com/symbols/<EXCHANGE>-<SYMBOL>/`）。
+  代码逐个用 TradingView 自家 symbol search 接口核对，易混的（DAX、CAC40、富时100、台湾加权、铜、
+  港股 700）另开 symbol 页实证；`TVC:NATURALGAS` 实测 404 不存在，天然气改用 `NYMEX:NG1!`
+  （与铜 `COMEX:HG1!` 同为连续期货口径）。覆盖（本地实测）：指数 **25/25**；美股板块 ETF 11/11、
+  日本板块 17/17、欧洲板块 19/19、商品 5/5；热度池 A股 100/100、港股 30/30、美股 49/57
+  （未核对的 8 只为 Stocktwits 加密符号与境外上市符号，`tv_symbol=null` 并附图表页直填链接与
+  `tv_note` 说明）、加密 11/15（4 只长尾币在 Binance 无 USDT 对，如实标 null）。
+  东财 BK 板块与 CoinGecko 分类在 TV 无对应代码，条目 `tv_symbol=null`；A股板块另附领涨股的
+  `leader_tv_url`。加密指数链接用 Binance USDT 交易对（行情源为 OKX/CoinGecko，口径在此注明）。
+- **日本板块换真源**：`sectors.json` 新增 `日本` 市场——NEXT FUNDS TOPIX-17 行业ETF（东证
+  1617–1633，代码与行业对应按 JPX 官方 ETF 清单）经 Yahoo chart 取涨跌，17/17 实测取到；
+  口径为行业ETF代理（非指数本体），数据内 `note` 注明。
+- **欧洲板块换真源**：`欧洲` 改为 iShares STOXX Europe 600 行业ETF（Xetra 19 只，覆盖全部
+  supersector）经 Yahoo chart 取涨跌，19/19 实测取到；同为ETF代理口径，`note` 注明。
+- **港股、韩国仍未解决（如实）**：港股——东财港股板块 fs（`m:116+t:7/8/11/12`、`m:90+t:4/5/6`）
+  逐一实测均为空/无效清单，未找到可靠公开源，继续恒生系列指数代理；韩国——Naver 金融 업종
+  旧页面已重定向到客户端渲染的新站 stock.naver.com，其内部行业接口路径未能确认（13+ 个候选
+  API 地址均 404、页面 JS 无接口路径），继续 KOSPI 代理。两处 `note` 与 `source_status`
+  （`kr_sectors: ok:false`）均已如实标注，不粉饰。`sectors.json` 市场键由 `日韩` 拆为 `日本`/`韩国`。
 
 ## 数据格式
 
@@ -144,7 +168,8 @@ Muse 侧消费地址：
 - 板块缺口现状（第三批后）：A股公告与研报元数据已接入（东财/巨潮/上深交易所）；
   指数行情截面、A股/美股/加密/商品板块榜、动态热度池已接入（见第三批节）；
   港交所披露易已纳入待 GitHub 验证；仍无公开可跑源的只剩龙虎榜/两融（AKShare 非标准库）、
-  券商研报**全文**（付费墙，只取公开元数据）、中国政策官方层、CME、港股/日韩/欧洲的行业板块细分
-  （暂以指数代理）——维持 Muse 侧处理或代理口径，逐项缺口见 SOURCE-MATRIX.md。
+  券商研报**全文**（付费墙，只取公开元数据）、中国政策官方层、CME、港股与韩国的行业板块细分
+  （日本、欧洲已于第四批换成行业ETF真源；港股/韩国暂以指数代理，原因见第四批节）——维持
+  Muse 侧处理或代理口径，逐项缺口见 SOURCE-MATRIX.md。
 - GitHub 机房为境外 IP，个别国内源可能不通；已逐源实测，状态以 `source_status` 为准。
 - Actions 定时任务在仓库 60 天无活动后会被停用；机器人自身的数据提交即算活动。

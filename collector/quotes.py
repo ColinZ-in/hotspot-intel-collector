@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Market quotes / sector heat / hot-pool collector (batch 3).
+"""Market quotes / sector heat / hot-pool collector (batch 3, TV links
+and real JP/EU sector boards added in batch 4).
 
 Stdlib only, companion to collect.py. Produces three files separate from
 the news payload:
@@ -7,6 +8,11 @@ the news payload:
   data/sectors.json  - per-market sector gain/loss boards + top1 "wind"
   data/hotpool.json  - today's most-watched companies per market (raw
                        material for the dynamic watchlist)
+
+Every entry carries tv_symbol / tv_url (TradingView) where a code could
+be verified against TradingView's own symbol search or symbol pages
+(2026-12-04); unverifiable entries get tv_symbol=null rather than a
+guessed code. See the TV section below for the mapping and fallbacks.
 
 Sources are all public endpoints, no credentials. Every value comes from
 an interface response and carries its own data timestamp; anything that
@@ -24,9 +30,19 @@ Primary/fallback chains (locally verified 2026-12-04):
   Commodities       Sina hf_ global futures (Yahoo chart fallback)
   A-share sectors   Eastmoney clist API (numbered push2 mirrors, the
                     main host 502s from some egresses)
+  JP sectors        NEXT FUNDS TOPIX-17 sector ETFs via Yahoo chart
+                    (1617.T-1633.T, JPX-listed; ETF proxy, labelled)
+  EU sectors        iShares STOXX Europe 600 sector ETFs via Yahoo
+                    chart (19 Xetra tickers; ETF proxy, labelled)
   Crypto sectors    CoinGecko /coins/categories
-  HK/JP/KR/EU sectors: no lightweight public sector feed found ->
-                    broad/thematic index proxies, labelled in `note`
+  HK sectors        Eastmoney HK board fs variants (m:116+t:7/8/11/12,
+                    m:90+t:4-6) all probed 2026-12-04: empty/invalid
+                    universes, no board list returned -> Hang Seng
+                    index proxies remain, labelled in `note`
+  KR sectors        Naver Finance upjong pages now redirect to the
+                    client-rendered stock.naver.com app and its internal
+                    API path could not be confirmed (13+ candidate URLs
+                    404) -> KOSPI proxy remains, labelled in `note`
   Hot pool          Eastmoney popularity rank (A), Stocktwits trending +
                     ApeWisdom (US), CoinGecko trending (crypto),
                     Eastmoney HK turnover list (HK, warrants filtered)
@@ -155,6 +171,99 @@ def yahoo_many(symbols):
             except Exception as e:
                 out[s] = {"error": f"{type(e).__name__}: {e}"[:200]}
     return out
+
+
+# ---------------- TradingView links ----------------
+# Mapping verified 2026-12-04 against TradingView's symbol search API
+# (needs an Origin header from this egress) and, for the ambiguous ones,
+# by opening the symbol pages themselves: TVC:DEU40, EURONEXT:PX1,
+# FTSE:UKX, INDEX:TAIEX, COMEX:HG1!, HKEX:700 all resolve to the right
+# instrument. TVC:NATURALGAS does not exist (404) -> NYMEX:NG1! is used
+# for natural gas, the same front-month-continuous pattern as HG1!.
+# Crypto links use Binance USDT pairs (the quote sources are OKX /
+# CoinGecko; the TV pair choice is labelled here, not in every entry).
+
+TV_INDEX_BY_NAME = {
+    "上证指数": "SSE:000001", "深证成指": "SZSE:399001",
+    "创业板指": "SZSE:399006", "沪深300": "SSE:000300",
+    "道琼斯工业平均": "DJ:DJI", "纳斯达克综合": "NASDAQ:IXIC",
+    "标普500": "SP:SPX",
+    "恒生指数": "HSI:HSI", "恒生科技指数": "HSI:HSTECH",
+    "台湾加权指数": "INDEX:TAIEX", "日经225": "TVC:NI225",
+    "TOPIX": "TSE:TOPIX", "KOSPI": "KRX:KOSPI",
+    "富时100": "FTSE:UKX", "德国DAX": "TVC:DEU40",
+    "法国CAC40": "EURONEXT:PX1", "欧洲斯托克50": "STOXX:SX5E",
+    "欧洲斯托克600": "STOXX:SXXP",
+    "比特币 BTC": "BINANCE:BTCUSDT", "以太坊 ETH": "BINANCE:ETHUSDT",
+    "黄金（COMEX）": "TVC:GOLD", "WTI原油": "TVC:USOIL",
+    "白银（COMEX）": "TVC:SILVER", "铜（COMEX）": "COMEX:HG1!",
+    "天然气（NYMEX）": "NYMEX:NG1!",
+}
+TV_HEADERS = {"Origin": "https://www.tradingview.com",
+              "Referer": "https://www.tradingview.com/"}
+
+
+def tv_url_of(tv_symbol):
+    if not tv_symbol:
+        return None
+    return "https://www.tradingview.com/symbols/" + tv_symbol.replace(":", "-") + "/"
+
+
+def attach_tv(e, tv_symbol):
+    e["tv_symbol"] = tv_symbol
+    e["tv_url"] = tv_url_of(tv_symbol)
+    return e
+
+
+def tv_search(text):
+    """TradingView symbol search; returns cleaned result dicts."""
+    url = ("https://symbol-search.tradingview.com/symbol_search/?text="
+           + quote(text, safe="") + "&hl=1&lang=en&domain=production")
+    raw = fetch(url, headers=TV_HEADERS, timeout=15)
+    out = []
+    for r in json.loads(raw.decode("utf-8", "replace")):
+        clean = lambda s: re.sub(r"</?em>", "", s or "")
+        out.append({"symbol": clean(r.get("symbol")), "exchange": r.get("exchange", ""),
+                    "type": r.get("type", ""), "description": clean(r.get("description"))})
+    return out
+
+
+def tv_us_symbol(ticker):
+    """Verify a US ticker's primary exchange via TV search. Only an
+    exact-symbol stock/fund hit on NASDAQ/NYSE/AMEX counts as verified."""
+    try:
+        for r in tv_search(ticker):
+            if (r["symbol"].upper() == ticker.upper()
+                    and r["exchange"] in ("NASDAQ", "NYSE", "AMEX")
+                    and r["type"] in ("stock", "fund")):
+                return f'{r["exchange"]}:{ticker.upper()}'
+    except Exception:
+        pass
+    return None
+
+
+def tv_crypto_symbol(sym):
+    """BINANCE:<SYM>USDT only when TV search shows that exact pair."""
+    pair = sym.upper() + "USDT"
+    try:
+        for r in tv_search(pair):
+            if r["symbol"].upper() == pair and r["exchange"].lower() == "binance":
+                return f"BINANCE:{pair}"
+    except Exception:
+        pass
+    return None
+
+
+def tv_ashare(code6):
+    """6-digit A-share code -> SSE/SZSE symbol; BSE codes return None
+    (no verified TradingView prefix)."""
+    if not code6 or len(code6) != 6 or not code6.isdigit():
+        return None
+    if code6[0] == "6":
+        return f"SSE:{code6}"
+    if code6[0] in "03":
+        return f"SZSE:{code6}"
+    return None
 
 
 # ---------------- quote entry builders ----------------
@@ -336,6 +445,9 @@ def collect_quotes(status_map):
                  ("hf_NG", "天然气（NYMEX）", "NG=F")]
     groups["大宗商品"] = [pick(from_sina_hf(sina.get(c, []), nm, "大宗商品"), ys, nm, "大宗商品")
                         for c, nm, ys in comm_defs]
+    for g in groups.values():
+        for e in g:
+            attach_tv(e, TV_INDEX_BY_NAME.get(e["name"]))
     return groups
 
 
@@ -376,7 +488,8 @@ def sector_block(entries, source, note=""):
     if ok:
         t = ok[0]
         top1 = {"name": t["name"], "change_pct": t["change_pct"]}
-        for k in ("leader", "leader_code"):
+        for k in ("leader", "leader_code", "tv_symbol", "tv_url",
+                  "leader_tv_symbol", "leader_tv_url"):
             if t.get(k):
                 top1[k] = t[k]
     return {"source": source, "note": note, "sectors": ok, "top1": top1,
@@ -404,12 +517,18 @@ def collect_sectors(status_map, quotes_groups):
             if d["f12"] in seen:
                 continue
             seen.add(d["f12"])
+            # Eastmoney BK boards have no TradingView equivalent, so the
+            # board itself stays tv null; its leader stock does get a link.
+            lsym = tv_ashare(d.get("f140") or "")
             ents.append({"name": d.get("f14"), "code": d.get("f12"),
                          "change_pct": fnum(d.get("f3")),
                          "turnover": fnum(d.get("f6")),
                          "main_net_inflow": fnum(d.get("f62")),
-                         "leader": d.get("f128"), "leader_code": d.get("f140")})
-        blk = sector_block(ents, f"东方财富行业板块（{host}）")
+                         "leader": d.get("f128"), "leader_code": d.get("f140"),
+                         "tv_symbol": None, "tv_url": None,
+                         "leader_tv_symbol": lsym, "leader_tv_url": tv_url_of(lsym)})
+        blk = sector_block(ents, f"东方财富行业板块（{host}）",
+                           note="东财 BK 板块在 TradingView 无对应代码，板块条目 tv_symbol 为 null；领涨股已附 TV 链接（leader_tv_url）")
         try:
             ctop, _ = em_clist("m:90+t:3", "f3", 30, po=1, fields=fields)
             cbottom, _ = em_clist("m:90+t:3", "f3", 10, po=0, fields=fields)
@@ -418,11 +537,14 @@ def collect_sectors(status_map, quotes_groups):
                 if d["f12"] in seen:
                     continue
                 seen.add(d["f12"])
+                lsym = tv_ashare(d.get("f140") or "")
                 cents.append({"name": d.get("f14"), "code": d.get("f12"),
                               "change_pct": fnum(d.get("f3")),
                               "turnover": fnum(d.get("f6")),
                               "main_net_inflow": fnum(d.get("f62")),
-                              "leader": d.get("f128"), "leader_code": d.get("f140")})
+                              "leader": d.get("f128"), "leader_code": d.get("f140"),
+                              "tv_symbol": None, "tv_url": None,
+                              "leader_tv_symbol": lsym, "leader_tv_url": tv_url_of(lsym)})
             blk["concept_sectors"] = sector_block(cents, f"东方财富概念板块（{host}）")["sectors"]
             blk["concept_top1"] = sector_block(cents, "")["top1"]
         except Exception:
@@ -449,9 +571,12 @@ def collect_sectors(status_map, quotes_groups):
         for code, nm in etfs:
             f = d.get(code, [])
             if len(f) >= 3:
-                ents.append({"name": nm, "symbol": code[3:].upper(),
-                             "raw_name": f[0], "price": fnum(f[1]),
-                             "change_pct": fnum(f[2])})
+                sym = code[3:].upper()
+                e = {"name": nm, "symbol": sym,
+                     "raw_name": f[0], "price": fnum(f[1]),
+                     "change_pct": fnum(f[2])}
+                attach_tv(e, f"AMEX:{sym}")  # Select Sector SPDRs list on NYSE Arca (TV: AMEX)
+                ents.append(e)
         markets["美股"] = sector_block(ents, "新浪行情 SPDR 板块 ETF（Select Sector SPDR）")
         status_map["sina_us_sectors"] = {"name": "新浪 SPDR 板块 ETF", "ok": bool(ents),
                                          "count": len(ents), "error": "",
@@ -462,47 +587,131 @@ def collect_sectors(status_map, quotes_groups):
                                          "error": f"{type(e).__name__}: {e}"[:300],
                                          "seconds": round(time.time() - t0, 2)}
 
-    # HK / JP-KR / EU: index proxies (no free sector feed found), labelled
-    def proxy_entries(group_names, group_key):
-        return [{"name": q["name"], "change_pct": q["change_pct"], "price": q["price"],
-                 "proxy_for": group_key}
-                for q in quotes_groups.get(group_key, []) if q["ok"]]
-    markets["港股"] = sector_block(
-        proxy_entries(None, "港台日韩")[:2] +
-        [{"name": q["name"], "change_pct": q["change_pct"], "price": q["price"], "proxy_for": "港股"}
-         for q in quotes_groups.get("港台日韩", []) if q["ok"] and "恒生" in q["name"]],
-        "新浪行情恒生系列指数",
-        note="港股无轻量公开行业板块源；以恒生/恒生科技/国企/红筹指数涨跌代理板块热度，口径为指数代理、非行业板块")
-    # rebuild HK proxies cleanly (dedupe by name)
+    # HK: Eastmoney HK board universes were probed exhaustively
+    # (m:116+t:7/8/11/12 and m:90+t:4/5/6 all returned empty or invalid
+    # universes from every mirror); no public HK industry-board feed was
+    # confirmed, so Hang Seng index proxies remain, honestly labelled.
     hk_seen, hk_ents = set(), []
     for q in quotes_groups.get("港台日韩", []):
         if q["ok"] and q["name"] in ("恒生指数", "恒生科技指数") and q["name"] not in hk_seen:
             hk_seen.add(q["name"])
-            hk_ents.append({"name": q["name"], "change_pct": q["change_pct"],
-                            "price": q["price"], "proxy_for": "港股"})
+            e = {"name": q["name"], "change_pct": q["change_pct"],
+                 "price": q["price"], "proxy_for": "港股"}
+            attach_tv(e, q.get("tv_symbol"))
+            hk_ents.append(e)
     try:
         d = sina_batch(["hkHSCEI", "hkHSCCI"])
         for code, nm in [("hkHSCEI", "恒生中国企业指数"), ("hkHSCCI", "恒生香港中资企业指数")]:
             f = d.get(code, [])
             if len(f) >= 19:
-                hk_ents.append({"name": nm, "change_pct": fnum(f[8]),
-                                "price": fnum(f[6]), "proxy_for": "港股"})
+                e = {"name": nm, "change_pct": fnum(f[8]),
+                     "price": fnum(f[6]), "proxy_for": "港股"}
+                attach_tv(e, None)  # TV codes for HSCEI/HSCCI not verified
+                hk_ents.append(e)
     except Exception:
         pass
-    markets["港股"] = sector_block(hk_ents, "新浪行情恒生系列指数",
-                                   note="港股无轻量公开行业板块源；以恒生系列宽基/主题指数涨跌代理，口径为指数代理、非行业板块")
+    markets["港股"] = sector_block(
+        hk_ents, "新浪行情恒生系列指数",
+        note="仍未解决：东财港股板块 fs（m:116+t:7/8/11/12、m:90+t:4/5/6）逐一实测均为空/无效清单，未找到可靠的港股行业板块公开源；暂以恒生系列宽基/主题指数涨跌代理，口径为指数代理、非行业板块")
 
-    jpkr = [{"name": q["name"], "change_pct": q["change_pct"], "price": q["price"],
-             "proxy_for": "日韩"}
-            for q in quotes_groups.get("港台日韩", [])
-            if q["ok"] and q["name"] in ("日经225", "TOPIX", "KOSPI")]
-    markets["日韩"] = sector_block(jpkr, "新浪行情/Yahoo（指数代理）",
-                                   note="日韩无轻量公开行业板块源；以日经225/TOPIX（ETF代理）/KOSPI 宽基涨跌代理，口径为指数代理、非行业板块")
-    eu = [{"name": q["name"], "change_pct": q["change_pct"], "price": q["price"],
-           "proxy_for": "欧洲"}
-          for q in quotes_groups.get("欧洲", []) if q["ok"]]
-    markets["欧洲"] = sector_block(eu, "新浪行情/Yahoo（指数代理）",
-                                   note="欧洲无轻量公开行业板块源；以国家宽基与斯托克宽基涨跌代理，口径为指数代理、非行业板块")
+    # Japan: real sector board from NEXT FUNDS TOPIX-17 sector ETFs
+    # (JPX-listed 1617-1633, code->sector mapping per JPX official ETF
+    # list). Prices via Yahoo chart; this is an ETF proxy for the
+    # TOPIX-17 sector indices and is labelled as such.
+    t0 = time.time()
+    topix17 = [("1617", "食品", "食品"), ("1618", "能源资源", "エネルギー資源"),
+               ("1619", "建筑·材料", "建設・資材"), ("1620", "素材·化学", "素材・化学"),
+               ("1621", "医药品", "医薬品"), ("1622", "汽车·运输设备", "自動車・輸送機"),
+               ("1623", "钢铁·有色金属", "鉄鋼・非鉄"), ("1624", "机械", "機械"),
+               ("1625", "电机·精密", "電機・精密"), ("1626", "信息通信·服务", "情報通信・サービスその他"),
+               ("1627", "电力·燃气", "電力・ガス"), ("1628", "运输·物流", "運輸・物流"),
+               ("1629", "商社·批发", "商社・卸売"), ("1630", "零售", "小売"),
+               ("1631", "银行", "銀行"), ("1632", "金融（除银行）", "金融（除く銀行）"),
+               ("1633", "房地产", "不動産")]
+    try:
+        yd = yahoo_many([f"{c}.T" for c, _, _ in topix17])
+        ents = []
+        for code, cn, jp in topix17:
+            y = yd.get(f"{code}.T") or {}
+            if "error" in y or y.get("price") is None:
+                continue
+            e = {"name": cn, "jp_name": jp, "code": code,
+                 "yahoo_symbol": f"{code}.T", "price": y["price"],
+                 "change_pct": y["change_pct"]}
+            attach_tv(e, f"TSE:{code}")
+            ents.append(e)
+        markets["日本"] = sector_block(
+            ents, "Yahoo Finance chart（NEXT FUNDS TOPIX-17 行业ETF，东证上市）",
+            note="真行业板块口径：TOPIX-17 行业指数对应的 NEXT FUNDS 行业ETF涨跌（ETF代理，非指数本体），代码与行业对应按 JPX 官方ETF清单")
+        status_map["jp_sectors_topix17"] = {"name": "日本 TOPIX-17 行业ETF（Yahoo）",
+                                            "ok": bool(ents), "count": len(ents),
+                                            "error": "" if ents else "all TOPIX-17 ETFs failed",
+                                            "seconds": round(time.time() - t0, 2)}
+    except Exception as e:
+        markets["日本"] = sector_block([], "Yahoo Finance chart（TOPIX-17）", note=f"failed: {e}"[:200])
+        status_map["jp_sectors_topix17"] = {"name": "日本 TOPIX-17 行业ETF（Yahoo）", "ok": False,
+                                            "count": 0, "error": f"{type(e).__name__}: {e}"[:300],
+                                            "seconds": round(time.time() - t0, 2)}
+
+    # Korea: unresolved. Naver Finance's upjong pages now redirect to
+    # the client-rendered stock.naver.com app; its internal industry API
+    # path could not be confirmed from this egress (13+ candidate URLs
+    # all 404, page JS chunks carry no API path). KOSPI proxy remains.
+    kr = []
+    for q in quotes_groups.get("港台日韩", []):
+        if q["ok"] and q["name"] == "KOSPI":
+            e = {"name": q["name"], "change_pct": q["change_pct"],
+                 "price": q["price"], "proxy_for": "韩国"}
+            attach_tv(e, q.get("tv_symbol"))
+            kr.append(e)
+    markets["韩国"] = sector_block(
+        kr, "新浪行情/Yahoo（指数代理）",
+        note="仍未解决：Naver 金融 업종（行业）旧页面已重定向到客户端渲染的新站 stock.naver.com，其内部行业接口路径未能确认（试过 13+ 个候选 API 地址均 404）；暂以 KOSPI 宽基涨跌代理，口径为指数代理、非行业板块")
+    status_map["kr_sectors"] = {"name": "韩国行业板块（Naver 업종）", "ok": False,
+                                "count": len(kr),
+                                "error": "Naver old sise pages redirect to client-rendered stock.naver.com; internal industry API unconfirmed, KOSPI proxy in use",
+                                "seconds": 0}
+
+    # Europe: real sector board from iShares STOXX Europe 600 sector
+    # ETFs (Xetra listings, tickers verified via Yahoo search). ETF
+    # proxy for the STOXX Europe 600 supersector indices, labelled.
+    t0 = time.time()
+    eu_etfs = [("银行", "Banks", "EXV1"), ("保险", "Insurance", "EXH5"),
+               ("金融服务", "Financial Services", "EXH2"), ("石油天然气", "Oil & Gas", "EXH1"),
+               ("化工", "Chemicals", "EXV7"), ("基础资源", "Basic Resources", "EXV6"),
+               ("建筑与材料", "Construction & Materials", "EXV8"),
+               ("工业品与服务", "Industrial Goods & Services", "EXH4"),
+               ("汽车与零部件", "Automobiles & Parts", "EXV5"),
+               ("食品饮料", "Food & Beverage", "EXH3"),
+               ("个人与家庭用品", "Personal & Household Goods", "EXH7"),
+               ("医疗健康", "Health Care", "EXV4"), ("零售", "Retail", "EXH8"),
+               ("媒体", "Media", "EXH6"), ("电信", "Telecommunications", "EXV2"),
+               ("科技", "Technology", "EXV3"), ("旅游与休闲", "Travel & Leisure", "EXV9"),
+               ("房地产", "Real Estate", "EXI5"), ("公用事业", "Utilities", "EXH9")]
+    try:
+        yd = yahoo_many([f"{tk}.DE" for _, _, tk in eu_etfs])
+        ents = []
+        for cn, en, tk in eu_etfs:
+            y = yd.get(f"{tk}.DE") or {}
+            if "error" in y or y.get("price") is None:
+                continue
+            e = {"name": cn, "en_name": en, "symbol": tk,
+                 "yahoo_symbol": f"{tk}.DE", "price": y["price"],
+                 "change_pct": y["change_pct"]}
+            attach_tv(e, f"XETR:{tk}")
+            ents.append(e)
+        markets["欧洲"] = sector_block(
+            ents, "Yahoo Finance chart（iShares STOXX Europe 600 行业ETF，Xetra上市）",
+            note="真行业板块口径：STOXX Europe 600 行业（supersector）指数对应的 iShares 行业ETF涨跌（ETF代理，非指数本体）")
+        status_map["eu_sectors_ishares"] = {"name": "欧洲 STOXX 600 行业ETF（Yahoo）",
+                                            "ok": bool(ents), "count": len(ents),
+                                            "error": "" if ents else "all EU sector ETFs failed",
+                                            "seconds": round(time.time() - t0, 2)}
+    except Exception as e:
+        markets["欧洲"] = sector_block([], "Yahoo Finance chart（STOXX 600 行业ETF）", note=f"failed: {e}"[:200])
+        status_map["eu_sectors_ishares"] = {"name": "欧洲 STOXX 600 行业ETF（Yahoo）", "ok": False,
+                                            "count": 0, "error": f"{type(e).__name__}: {e}"[:300],
+                                            "seconds": round(time.time() - t0, 2)}
 
     # Crypto categories (CoinGecko)
     t0 = time.time()
@@ -514,7 +723,8 @@ def collect_sectors(status_map, quotes_groups):
                  "change_pct": round(c["market_cap_change_24h"], 2)
                  if c.get("market_cap_change_24h") is not None else None,
                  "market_cap": c.get("market_cap"),
-                 "top_coins": c.get("top_3_coins_id")}
+                 "top_coins": c.get("top_3_coins_id"),
+                 "tv_symbol": None, "tv_url": None}  # CoinGecko categories have no TV code
                 for c in cats[:25]]
         blk = sector_block(ents, "CoinGecko /coins/categories（市值前25分类，24h市值涨跌）")
         # Wind pick among the 10 largest categories only: small/odd
@@ -537,8 +747,13 @@ def collect_sectors(status_map, quotes_groups):
                                               "seconds": round(time.time() - t0, 2)}
 
     # Commodities: varieties as sectors
-    comm = [{"name": q["name"], "change_pct": q["change_pct"], "price": q["price"]}
-            for q in quotes_groups.get("大宗商品", []) if q["ok"]]
+    comm = []
+    for q in quotes_groups.get("大宗商品", []):
+        if not q["ok"]:
+            continue
+        e = {"name": q["name"], "change_pct": q["change_pct"], "price": q["price"]}
+        attach_tv(e, q.get("tv_symbol"))
+        comm.append(e)
     markets["大宗商品"] = sector_block(comm, "新浪期货行情/Yahoo（分品种涨跌）",
                                        note="商品无统一板块榜；以分品种期货涨跌充当板块榜")
     return markets
@@ -567,11 +782,13 @@ def collect_hotpool(status_map):
                 name = f[0]
                 prev, last = fnum(f[2]), fnum(f[3])
                 price, chg = last, pct(last, prev)
-            ents.append({"code": r["sc"], "name": name, "market": "A股",
-                         "price": price, "change_pct": chg,
-                         "heat": {"rank": r.get("rk"), "rank_change": r.get("rc"),
-                                  "prev_rank": r.get("hisRc")},
-                         "source": "东方财富人气榜 + 新浪行情"})
+            e = {"code": r["sc"], "name": name, "market": "A股",
+                 "price": price, "change_pct": chg,
+                 "heat": {"rank": r.get("rk"), "rank_change": r.get("rc"),
+                          "prev_rank": r.get("hisRc")},
+                 "source": "东方财富人气榜 + 新浪行情"}
+            attach_tv(e, tv_ashare(r["sc"][2:]))
+            ents.append(e)
         pool["A股"] = ents
         status_map["em_hotrank"] = {"name": "东方财富人气榜", "ok": bool(ents),
                                     "count": len(ents), "error": "",
@@ -626,6 +843,22 @@ def collect_hotpool(status_map):
                 merged[s]["change_pct"] = None
         ents = sorted(merged.values(),
                       key=lambda e: e["heat"].get("stocktwits_rank") or 999)
+        # TradingView exchange per ticker, verified live via TV symbol
+        # search (exact symbol + primary US exchange). Unverified
+        # tickers (incl. Stocktwits crypto symbols like BTC.X) get a
+        # chart-page fallback URL and an explicit note, never a guess.
+        tickers = [e["code"] for e in ents]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            resolved = dict(zip(tickers, ex.map(tv_us_symbol, tickers)))
+        for e in ents:
+            sym = resolved.get(e["code"])
+            if sym:
+                attach_tv(e, sym)
+            else:
+                e["tv_symbol"] = None
+                e["tv_url"] = ("https://www.tradingview.com/chart/?symbol="
+                               + quote(e["code"], safe=""))
+                e["tv_note"] = "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
         pool["美股"] = ents
         status_map["us_hotpool"] = {"name": "Stocktwits/ApeWisdom 热度池", "ok": bool(ents),
                                     "count": len(ents), "error": "",
@@ -655,6 +888,16 @@ def collect_hotpool(status_map):
                          "heat": {"trending_rank": i + 1, "score": it.get("score"),
                                   "market_cap_rank": it.get("market_cap_rank")},
                          "source": "CoinGecko Trending"})
+        # TV link only when the Binance USDT pair is confirmed in TV
+        # search; trending long-tail tokens often have no such pair.
+        syms = [e["code"] for e in ents]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+            resolved = dict(zip(syms, ex.map(tv_crypto_symbol, syms)))
+        for e in ents:
+            sym = resolved.get(e["code"])
+            attach_tv(e, sym)
+            if not sym:
+                e["tv_note"] = "未在 Binance 找到该币种 USDT 交易对（或 TV 搜索未命中），TV 代码未核对"
         pool["加密货币"] = ents
         status_map["cg_trending_pool"] = {"name": "CoinGecko Trending 热度池", "ok": bool(ents),
                                           "count": len(ents), "error": "",
@@ -681,10 +924,15 @@ def collect_hotpool(status_map):
                         continue
                 except (TypeError, ValueError):
                     continue
-                ents.append({"code": d.get("f12"), "name": d.get("f14"), "market": "港股",
-                             "price": fnum(d.get("f2")), "change_pct": fnum(d.get("f3")),
-                             "heat": {"turnover": fnum(d.get("f6"))},
-                             "source": f"东方财富港股成交额榜（{host}，成交额口径、非人气榜）"})
+                he = {"code": d.get("f12"), "name": d.get("f14"), "market": "港股",
+                      "price": fnum(d.get("f2")), "change_pct": fnum(d.get("f3")),
+                      "heat": {"turnover": fnum(d.get("f6"))},
+                      "source": f"东方财富港股成交额榜（{host}，成交额口径、非人气榜）"}
+                try:
+                    attach_tv(he, f"HKEX:{int(d['f12'])}")  # TV strips leading zeros (HKEX:700 verified)
+                except (TypeError, ValueError):
+                    attach_tv(he, None)
+                ents.append(he)
                 if len(ents) >= 30:
                     break
             if len(ents) >= 30 or len(diff) < 100:
@@ -723,7 +971,8 @@ def main():
               source_status=q_status, groups=groups, quotes=flat)
     n = write_payload("quotes.json", qp)
     ok = sum(1 for e in flat if e["ok"])
-    print(f"quotes: {ok}/{len(flat)} ok | bytes {n}")
+    tvn = sum(1 for e in flat if e.get("tv_symbol"))
+    print(f"quotes: {ok}/{len(flat)} ok | tv {tvn}/{len(flat)} | bytes {n}")
     for e in flat:
         print(f"  {'OK ' if e['ok'] else 'FAIL'} {e['group']} {e['name']}: "
               f"{e['price']} {e['change_pct']} [{e['source']}] {e.get('error', '')}")
@@ -736,7 +985,8 @@ def main():
     print(f"sectors: bytes {n}")
     for m, blk in markets.items():
         t1 = blk["top1"] or {}
-        print(f"  {m}: {len(blk['sectors'])} sectors | top1 {t1.get('name')} {t1.get('change_pct')}")
+        stv = sum(1 for e in blk["sectors"] if e.get("tv_symbol"))
+        print(f"  {m}: {len(blk['sectors'])} sectors (tv {stv}) | top1 {t1.get('name')} {t1.get('change_pct')}")
 
     h_status = {}
     pool = collect_hotpool(h_status)
@@ -745,7 +995,8 @@ def main():
     n = write_payload("hotpool.json", hp)
     print(f"hotpool: bytes {n}")
     for m, ents in pool.items():
-        print(f"  {m}: {len(ents)} entries")
+        htv = sum(1 for e in ents if e.get("tv_symbol"))
+        print(f"  {m}: {len(ents)} entries (tv verified {htv})")
     print(f"total {round(time.time() - started, 2)}s")
     return 0
 

@@ -137,9 +137,21 @@
 | 美股 | SPDR 板块 ETF ×11（新浪 gb_） | ✅ 11/11 | 科技 +1.84% 居首样本 |
 | 加密货币 | CoinGecko /coins/categories 市值前 25 | ✅ 24–25 | 风口在市值前 10 分类中取涨幅第一（防小分类成分变动假涨幅） |
 | 大宗商品 | 分品种期货涨跌（新浪 hf_） | ✅ 5/5 | 品种即板块 |
-| 港股 | 无轻量公开行业板块源 → 恒生系列指数代理 | ⚠️ 代理 | 恒生/恒生科技/国企/红筹四指数，note 注明非行业板块 |
-| 日韩 | 无轻量公开行业板块源 → 日经225/TOPIX（ETF代理）/KOSPI 代理 | ⚠️ 代理 | 同上 |
-| 欧洲 | 无轻量公开行业板块源 → 国家宽基+斯托克宽基代理 | ⚠️ 代理 | 同上 |
+| 港股 | 无轻量公开行业板块源 → 恒生系列指数代理 | ⚠️ 仍未解决 | 第四批逐一实测东财港股板块 fs（m:116+t:7/8/11/12、m:90+t:4/5/6）均为空/无效清单；恒生/恒生科技/国企/红筹四指数代理，note 注明非行业板块 |
+| 日本 | NEXT FUNDS TOPIX-17 行业ETF ×17（Yahoo chart，1617.T–1633.T） | ✅ 真源（ETF代理） | 第四批新增：代码与行业对应按 JPX 官方ETF清单；样本零售 +0.40% 居首；口径为行业ETF涨跌、非指数本体，note 注明 |
+| 韩国 | Naver 업종 未打通 → KOSPI 代理 | ⚠️ 仍未解决 | 第四批实测：Naver 金融旧页面已重定向至客户端渲染的 stock.naver.com 新站，内部行业接口 13+ 个候选地址均 404、页面 JS 无接口路径；暂以 KOSPI 代理，source_status 标 ok:false |
+| 欧洲 | iShares STOXX Europe 600 行业ETF ×19（Yahoo chart，Xetra .DE） | ✅ 真源（ETF代理） | 第四批新增：覆盖全部 supersector；样本食品饮料 +1.61% 居首；口径为行业ETF涨跌、非指数本体，note 注明 |
+
+### TradingView 链接（第四批新增，三份行情文件通用）
+
+每条目带 `tv_symbol` / `tv_url`（`https://www.tradingview.com/symbols/<EXCHANGE>-<SYMBOL>/`），空间点击直达 TV。
+代码经 TradingView symbol search 接口逐个核对（本机出口需带 Origin 头），易混项另开 symbol 页实证
+（TVC:DEU40、EURONEXT:PX1、FTSE:UKX、INDEX:TAIEX、COMEX:HG1!、HKEX:700 均打开为正确标的）；
+`TVC:NATURALGAS` 实测 404 不存在，天然气用 `NYMEX:NG1!`。本地实测覆盖：指数 25/25；板块美股 11/11、
+日本 17/17、欧洲 19/19、商品 5/5（东财 BK 板块与 CoinGecko 分类无 TV 对应代码，标 null；A股板块附
+领涨股 `leader_tv_url`）；热度池 A股 100/100、港股 30/30（HKEX 去前导零）、美股 49/57（每只运行时经
+TV 搜索核对主上市交易所，未核对者 tv_symbol=null + 图表页直填链接 + tv_note）、加密 11/15
+（Binance USDT 对经 TV 搜索确认，长尾币无对者标 null）。加密指数链接用 Binance 口径（行情源 OKX/CoinGecko）。
 
 ## 二、全球热点与科技金融趋势空间
 
