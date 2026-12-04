@@ -16,6 +16,7 @@ institution-stance facts (not verified facts); paywalled full texts are
 never fetched, only public metadata. See SOURCE-MATRIX.md.
 """
 import concurrent.futures
+import gzip
 import hashlib
 import html
 import json
@@ -930,11 +931,44 @@ def main():
     text = json.dumps(payload, ensure_ascii=False, indent=1)
     (DATA_DIR / "latest.json").write_text(text, encoding="utf-8")
     (DATA_DIR / f"{bj.strftime('%Y-%m-%d')}.json").write_text(text, encoding="utf-8")
+    apply_retention(bj.date())
     ok = sum(1 for s in status_map.values() if s["ok"])
     print(f"sources ok {ok}/{len(status_map)} | items {len(deduped)} | {payload['collector_seconds']}s | bytes {len(text.encode())}")
     for k, s in sorted(status_map.items()):
         print(f"  {'OK ' if s['ok'] else 'FAIL'} {k}: {s['count']} ({s['seconds']}s) {s['error']}")
     return 0
+
+
+def apply_retention(today):
+    """Archive retention (user policy, 2026-12-04): per-day archives stay
+    as-is while fresh; once older than 30 days they are gzipped in place
+    (YYYY-MM-DD.json -> YYYY-MM-DD.json.gz); older than 365 days they are
+    deleted. Runs every round; failures never abort collection."""
+    try:
+        pat = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json(\.gz)?$")
+        compressed = deleted = 0
+        for f in sorted(DATA_DIR.iterdir()):
+            m = pat.match(f.name)
+            if not m:
+                continue
+            try:
+                d = datetime.strptime(m.group(1), "%Y-%m-%d").date()
+            except ValueError:
+                continue
+            age = (today - d).days
+            if age > 365:
+                f.unlink()
+                deleted += 1
+            elif age > 30 and not m.group(2):
+                gz = f.with_name(f.name + ".gz")
+                with open(f, "rb") as src, gzip.open(gz, "wb", compresslevel=9) as dst:
+                    dst.write(src.read())
+                f.unlink()
+                compressed += 1
+        if compressed or deleted:
+            print(f"retention: compressed {compressed}, deleted {deleted}")
+    except Exception as e:
+        print(f"retention skipped: {e}")
 
 
 if __name__ == "__main__":
