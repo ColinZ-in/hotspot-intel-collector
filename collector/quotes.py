@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Market quotes / sector heat / hot-pool collector (batch 3, TV links
-and real JP/EU sector boards added in batch 4).
+and real JP/EU sector boards added in batch 4; batch 5 completes the
+board-standard index set: STAR 50 / CSI 1000, Nasdaq-100 / Russell
+2000 / PHLX Semiconductor / VIX, SOL, and TOPIX/KOSPI main-label
+aliases so the space ingest can merge proxy rows onto the main
+labels).
 
 Stdlib only, companion to collect.py. Produces three files separate from
 the news payload:
@@ -182,12 +186,18 @@ def yahoo_many(symbols):
 # for natural gas, the same front-month-continuous pattern as HG1!.
 # Crypto links use Binance USDT pairs (the quote sources are OKX /
 # CoinGecko; the TV pair choice is labelled here, not in every entry).
+# Batch-5 additions verified the same way (TV symbol search, exact
+# index/spot hits): SSE:000688 (STAR 50), SSE:000852 (CSI 1000),
+# NASDAQ:NDX, TVC:RUT, NASDAQ:SOX, TVC:VIX, OKX:SOLUSDT (SOL uses the
+# OKX pair because its quote source is OKX).
 
 TV_INDEX_BY_NAME = {
     "上证指数": "SSE:000001", "深证成指": "SZSE:399001",
     "创业板指": "SZSE:399006", "沪深300": "SSE:000300",
+    "科创50": "SSE:000688", "中证1000": "SSE:000852",
     "道琼斯工业平均": "DJ:DJI", "纳斯达克综合": "NASDAQ:IXIC",
-    "标普500": "SP:SPX",
+    "标普500": "SP:SPX", "纳斯达克100": "NASDAQ:NDX",
+    "罗素2000": "TVC:RUT", "费城半导体": "NASDAQ:SOX", "VIX": "TVC:VIX",
     "恒生指数": "HSI:HSI", "恒生科技指数": "HSI:HSTECH",
     "台湾加权指数": "INDEX:TAIEX", "日经225": "TVC:NI225",
     "TOPIX": "TSE:TOPIX", "KOSPI": "KRX:KOSPI",
@@ -195,6 +205,7 @@ TV_INDEX_BY_NAME = {
     "法国CAC40": "EURONEXT:PX1", "欧洲斯托克50": "STOXX:SX5E",
     "欧洲斯托克600": "STOXX:SXXP",
     "比特币 BTC": "BINANCE:BTCUSDT", "以太坊 ETH": "BINANCE:ETHUSDT",
+    "Solana SOL": "OKX:SOLUSDT",
     "黄金（COMEX）": "TVC:GOLD", "WTI原油": "TVC:USOIL",
     "白银（COMEX）": "TVC:SILVER", "铜（COMEX）": "COMEX:HG1!",
     "天然气（NYMEX）": "NYMEX:NG1!",
@@ -342,8 +353,9 @@ def from_yahoo(y, name, group, symbol, note=""):
 def collect_quotes(status_map):
     t0 = time.time()
     sina_codes = ["sh000001", "sz399001", "sz399006", "sh000300",
+                  "sh000688", "sh000852",
                   "hkHSI", "hkHSTECH",
-                  "gb_$dji", "gb_ixic", "gb_inx",
+                  "gb_$dji", "gb_ixic", "gb_inx", "gb_$ndx", "gb_$sox",
                   "znb_TWJQ", "znb_NKY", "znb_KOSPI",
                   "znb_FTSE", "znb_DAX", "znb_CAC",
                   "hf_GC", "hf_CL", "hf_SI", "hf_HG", "hf_NG"]
@@ -360,6 +372,7 @@ def collect_quotes(status_map):
 
     yahoo_syms = ["^STOXX50E", "^STOXX", "1306.T", "^FTSE", "^GDAXI", "^FCHI",
                   "^TWII", "^N225", "^KS11", "^DJI", "^IXIC", "^GSPC",
+                  "^NDX", "^RUT", "^SOX", "^VIX",
                   "GC=F", "CL=F", "SI=F", "HG=F", "NG=F"]
     t0 = time.time()
     yahoo = yahoo_many(yahoo_syms)
@@ -380,21 +393,40 @@ def collect_quotes(status_map):
         from_sina_ashare(sina.get("sz399001", []), "深证成指", "A股"),
         from_sina_ashare(sina.get("sz399006", []), "创业板指", "A股"),
         from_sina_ashare(sina.get("sh000300", []), "沪深300", "A股"),
+        from_sina_ashare(sina.get("sh000688", []), "科创50", "A股"),
+        from_sina_ashare(sina.get("sh000852", []), "中证1000", "A股"),
     ]
     groups["美股"] = [
         pick(from_sina_gb(sina.get("gb_$dji", []), "道琼斯工业平均", "美股"), "^DJI", "道琼斯工业平均", "美股"),
         pick(from_sina_gb(sina.get("gb_ixic", []), "纳斯达克综合", "美股"), "^IXIC", "纳斯达克综合", "美股"),
         pick(from_sina_gb(sina.get("gb_inx", []), "标普500", "美股"), "^GSPC", "标普500", "美股"),
+        pick(from_sina_gb(sina.get("gb_$ndx", []), "纳斯达克100", "美股"), "^NDX", "纳斯达克100", "美股"),
+        # Sina gb_ has no Russell 2000 / VIX series (probed empty
+        # 2026-12-04), so these two are Yahoo-only.
+        from_yahoo(yahoo.get("^RUT"), "罗素2000", "美股", "^RUT"),
+        pick(from_sina_gb(sina.get("gb_$sox", []), "费城半导体", "美股"), "^SOX", "费城半导体", "美股"),
+        from_yahoo(yahoo.get("^VIX"), "VIX", "美股", "^VIX",
+                   note="CBOE 波动率指数（Yahoo ^VIX）"),
     ]
+    # TOPIX / KOSPI: the value lives on the main-label row itself (for
+    # TOPIX the 1306.T ETF proxy value, with the proxy method stated
+    # in `note`). `aliases` lists the label variants the space ingest
+    # has used for these rows (「TOPIX（ETF代理）」「韩国KOSPI」), so the
+    # ingest can merge onto the main label instead of creating a
+    # duplicate proxy row that leaves the main label empty.
     topix = from_yahoo(yahoo.get("1306.T"), "TOPIX", "港台日韩", "1306.T",
-                       note="TOPIX 无免费直供源，以东京上市 TOPIX ETF（1306.T）价格涨跌代理")
+                       note="TOPIX 无免费直供源，主标签值即以东京上市 TOPIX ETF（1306.T）价格涨跌代理（ETF代理口径，非指数本体点位）")
+    topix["is_proxy"] = True
+    topix["aliases"] = ["TOPIX（ETF代理）", "东证指数", "东证TOPIX"]
+    kospi = pick(from_sina_znb(sina.get("znb_KOSPI", []), "KOSPI", "港台日韩"), "^KS11", "KOSPI", "港台日韩")
+    kospi["aliases"] = ["韩国KOSPI", "韩国综合指数", "韩国综合股价指数"]
     groups["港台日韩"] = [
         from_sina_hk(sina.get("hkHSI", []), "恒生指数", "港台日韩"),
         from_sina_hk(sina.get("hkHSTECH", []), "恒生科技指数", "港台日韩"),
         pick(from_sina_znb(sina.get("znb_TWJQ", []), "台湾加权指数", "港台日韩"), "^TWII", "台湾加权指数", "港台日韩"),
         pick(from_sina_znb(sina.get("znb_NKY", []), "日经225", "港台日韩"), "^N225", "日经225", "港台日韩"),
         topix,
-        pick(from_sina_znb(sina.get("znb_KOSPI", []), "KOSPI", "港台日韩"), "^KS11", "KOSPI", "港台日韩"),
+        kospi,
     ]
     groups["欧洲"] = [
         pick(from_sina_znb(sina.get("znb_FTSE", []), "富时100", "欧洲"), "^FTSE", "富时100", "欧洲"),
@@ -408,14 +440,15 @@ def collect_quotes(status_map):
     t0 = time.time()
     crypto, okx_err = [], ""
     try:
-        for inst, nm in [("BTC-USDT", "比特币 BTC"), ("ETH-USDT", "以太坊 ETH")]:
+        for inst, nm in [("BTC-USDT", "比特币 BTC"), ("ETH-USDT", "以太坊 ETH"),
+                         ("SOL-USDT", "Solana SOL")]:
             d = fetch_json(f"https://www.okx.com/api/v5/market/ticker?instId={inst}")
             tk = d["data"][0]
             last, op = fnum(tk["last"]), fnum(tk["open24h"])
             crypto.append(entry(nm, "加密货币", last, pct(last, op),
                                 iso_from_ts(int(tk["ts"]) / 1000), "OKX 公开行情（24h涨跌）",
                                 op, symbol=inst))
-        status_map["okx"] = {"name": "OKX 公开行情", "ok": True, "count": 2,
+        status_map["okx"] = {"name": "OKX 公开行情", "ok": True, "count": len(crypto),
                              "error": "", "seconds": round(time.time() - t0, 2)}
     except Exception as e:
         okx_err = f"{type(e).__name__}: {e}"[:300]
@@ -424,15 +457,18 @@ def collect_quotes(status_map):
     if not crypto or not all(c["ok"] for c in crypto):
         t0 = time.time()
         try:
-            d = fetch_json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum"
+            d = fetch_json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana"
                            "&vs_currencies=usd&include_24hr_change=true&include_last_updated_at=true")
             crypto = [entry("比特币 BTC", "加密货币", fnum(d["bitcoin"]["usd"]),
                             round(d["bitcoin"]["usd_24h_change"], 2),
                             iso_from_ts(d["bitcoin"]["last_updated_at"]), "CoinGecko（24h涨跌）", symbol="BTC"),
                       entry("以太坊 ETH", "加密货币", fnum(d["ethereum"]["usd"]),
                             round(d["ethereum"]["usd_24h_change"], 2),
-                            iso_from_ts(d["ethereum"]["last_updated_at"]), "CoinGecko（24h涨跌）", symbol="ETH")]
-            status_map["coingecko_price"] = {"name": "CoinGecko simple/price", "ok": True, "count": 2,
+                            iso_from_ts(d["ethereum"]["last_updated_at"]), "CoinGecko（24h涨跌）", symbol="ETH"),
+                      entry("Solana SOL", "加密货币", fnum(d["solana"]["usd"]),
+                            round(d["solana"]["usd_24h_change"], 2),
+                            iso_from_ts(d["solana"]["last_updated_at"]), "CoinGecko（24h涨跌）", symbol="SOL")]
+            status_map["coingecko_price"] = {"name": "CoinGecko simple/price", "ok": True, "count": len(crypto),
                                              "error": "", "seconds": round(time.time() - t0, 2)}
         except Exception as e:
             status_map["coingecko_price"] = {"name": "CoinGecko simple/price", "ok": False, "count": 0,
