@@ -2,10 +2,11 @@ name: collect-hotspots
 
 on:
   schedule:
-    # Hourly (user decision 2026-12-05: cadence lowered from 30 minutes to
-    # 1 hour). No self-chain anymore: the chain dispatches plus
-    # cancel-in-progress kept killing runs (2026-12-04 overnight stall),
-    # so a plain hourly cron is the only driver.
+    # Backup kicker only (user decision 2026-12-05): GitHub's schedule
+    # trigger proved unreliable on this repo (07/12/13:07 slots silently
+    # dropped), so the real driver is the bot self-chain below. If a cron
+    # run does fire while the chain is alive, it just adds one extra
+    # snapshot and its chain step stands down (it sees the queued run).
     - cron: '7 * * * *'
   workflow_dispatch:
 
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,3 +48,39 @@ jobs:
             git commit -m "data: collector run $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
+      - name: Self-chain - dispatch the next hourly run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The concurrency group serializes all runs of this workflow, so
+          # while this step executes, any other run can only be queued or
+          # finished - never running in parallel. If another run is already
+          # queued (chain link dispatched, or a manual run waiting), this
+          # run is not the chain head: stand down without dispatching.
+          others=$(gh run list --workflow collect.yml --limit 20 \
+            --json databaseId,status \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status == \"queued\" or .status == \"in_progress\")] | length")
+          if [ "$others" != "0" ]; then
+            echo "Another run is already queued/active ($others); not dispatching."
+            exit 0
+          fi
+          # Wait until the next :05 slot, then dispatch the next link.
+          now=$(date -u +%s)
+          slot=$(date -u -d "$(date -u +%Y-%m-%d) $(date -u +%H):05:00" +%s)
+          if [ "$slot" -le "$now" ]; then
+            slot=$(date -u -d "$(date -u -d '+1 hour' +%Y-%m-%d) $(date -u -d '+1 hour' +%H):05:00" +%s)
+          fi
+          wait_s=$((slot - now))
+          echo "Sleeping ${wait_s}s until next slot $(date -u -d "@$slot" +%H:%M) UTC, then dispatching next run."
+          sleep "$wait_s"
+          # Re-check after the wait: a run queued meanwhile takes over.
+          others=$(gh run list --workflow collect.yml --limit 20 \
+            --json databaseId,status \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status == \"queued\" or .status == \"in_progress\")] | length")
+          if [ "$others" != "0" ]; then
+            echo "A run was queued while waiting ($others); not dispatching."
+            exit 0
+          fi
+          gh workflow run collect.yml --ref main
+          echo "Next run dispatched."
