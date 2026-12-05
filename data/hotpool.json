@@ -1,35 +1,35 @@
 {
- "generated_at": "2026-12-05T02:18:57.928641+00:00",
- "generated_at_beijing": "2026-12-05T10:18:57.928641+08:00",
- "collector_seconds": 47.77,
+ "generated_at": "2026-12-05T05:04:45.756981+00:00",
+ "generated_at_beijing": "2026-12-05T13:04:45.756981+08:00",
+ "collector_seconds": 86.86,
  "source_status": {
   "em_hotrank": {
    "name": "东方财富人气榜",
    "ok": true,
    "count": 100,
    "error": "",
-   "seconds": 2.26
+   "seconds": 2.31
   },
   "us_hotpool": {
    "name": "Stocktwits/ApeWisdom 热度池",
    "ok": true,
-   "count": 58,
+   "count": 59,
    "error": "",
-   "seconds": 1.76
+   "seconds": 2.72
   },
   "cg_trending_pool": {
    "name": "CoinGecko Trending 热度池",
    "ok": true,
    "count": 15,
    "error": "",
-   "seconds": 0.16
+   "seconds": 0.47
   },
   "em_hk_pool": {
    "name": "东方财富港股成交额榜",
    "ok": false,
    "count": 0,
-   "error": "RuntimeError: all EM mirrors failed after retries: HTTP Error 502: Bad Gateway",
-   "seconds": 24.78
+   "error": "RuntimeError: all EM mirrors failed after retries: Remote end closed connection without response",
+   "seconds": 30.13
   }
  },
  "markets": {
@@ -50,34 +50,34 @@
     "tv_url": "https://www.tradingview.com/symbols/SSE-600839/"
    },
    {
-    "code": "SZ000158",
-    "name": "常山北明",
-    "market": "A股",
-    "price": 24.19,
-    "change_pct": 8.18,
-    "heat": {
-     "rank": 2,
-     "rank_change": 0,
-     "prev_rank": -1
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:000158",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-000158/"
-   },
-   {
     "code": "SH600410",
     "name": "华胜天成",
     "market": "A股",
     "price": 27.5,
     "change_pct": 10.0,
     "heat": {
-     "rank": 3,
+     "rank": 2,
      "rank_change": 0,
-     "prev_rank": 0
+     "prev_rank": 1
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:600410",
     "tv_url": "https://www.tradingview.com/symbols/SSE-600410/"
+   },
+   {
+    "code": "SZ000158",
+    "name": "常山北明",
+    "market": "A股",
+    "price": 24.19,
+    "change_pct": 8.18,
+    "heat": {
+     "rank": 3,
+     "rank_change": 0,
+     "prev_rank": -2
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:000158",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-000158/"
    },
    {
     "code": "SZ000066",
@@ -125,49 +125,34 @@
     "tv_url": "https://www.tradingview.com/symbols/SZSE-002261/"
    },
    {
-    "code": "SZ002086",
-    "name": "东方海洋",
-    "market": "A股",
-    "price": 4.91,
-    "change_pct": 10.09,
-    "heat": {
-     "rank": 7,
-     "rank_change": 0,
-     "prev_rank": 1
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002086",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002086/"
-   },
-   {
     "code": "SH603232",
     "name": "格尔软件",
     "market": "A股",
     "price": 19.37,
     "change_pct": 9.99,
     "heat": {
-     "rank": 8,
+     "rank": 7,
      "rank_change": 0,
-     "prev_rank": 2
+     "prev_rank": 3
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:603232",
     "tv_url": "https://www.tradingview.com/symbols/SSE-603232/"
    },
    {
-    "code": "SZ002226",
-    "name": "江南化工",
+    "code": "SZ002086",
+    "name": "东方海洋",
     "market": "A股",
-    "price": 7.46,
-    "change_pct": 10.03,
+    "price": 4.91,
+    "change_pct": 10.09,
     "heat": {
-     "rank": 9,
+     "rank": 8,
      "rank_change": 0,
      "prev_rank": 0
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002226",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002226/"
+    "tv_symbol": "SZSE:002086",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002086/"
    },
    {
     "code": "SH600120",
@@ -176,13 +161,28 @@
     "price": 4.6,
     "change_pct": 10.05,
     "heat": {
-     "rank": 10,
+     "rank": 9,
      "rank_change": 0,
-     "prev_rank": 8
+     "prev_rank": 9
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:600120",
     "tv_url": "https://www.tradingview.com/symbols/SSE-600120/"
+   },
+   {
+    "code": "SZ002226",
+    "name": "江南化工",
+    "market": "A股",
+    "price": 7.46,
+    "change_pct": 10.03,
+    "heat": {
+     "rank": 10,
+     "rank_change": 0,
+     "prev_rank": -1
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002226",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002226/"
    },
    {
     "code": "SZ000555",
@@ -200,15 +200,30 @@
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000555/"
    },
    {
+    "code": "SZ002642",
+    "name": "荣联科技",
+    "market": "A股",
+    "price": 13.77,
+    "change_pct": 9.29,
+    "heat": {
+     "rank": 12,
+     "rank_change": 0,
+     "prev_rank": 2
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002642",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002642/"
+   },
+   {
     "code": "SZ002268",
     "name": "电科网安",
     "market": "A股",
     "price": 16.91,
     "change_pct": 10.02,
     "heat": {
-     "rank": 12,
+     "rank": 13,
      "rank_change": 0,
-     "prev_rank": 5
+     "prev_rank": 4
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:002268",
@@ -221,28 +236,13 @@
     "price": 31.42,
     "change_pct": 10.01,
     "heat": {
-     "rank": 13,
+     "rank": 14,
      "rank_change": 0,
-     "prev_rank": -2
+     "prev_rank": -3
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:600895",
     "tv_url": "https://www.tradingview.com/symbols/SSE-600895/"
-   },
-   {
-    "code": "SZ002642",
-    "name": "荣联科技",
-    "market": "A股",
-    "price": 13.77,
-    "change_pct": 9.29,
-    "heat": {
-     "rank": 14,
-     "rank_change": 0,
-     "prev_rank": 0
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002642",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002642/"
    },
    {
     "code": "SH600198",
@@ -260,64 +260,19 @@
     "tv_url": "https://www.tradingview.com/symbols/SSE-600198/"
    },
    {
-    "code": "SZ002131",
-    "name": "利欧股份",
-    "market": "A股",
-    "price": 4.59,
-    "change_pct": 4.32,
-    "heat": {
-     "rank": 16,
-     "rank_change": 0,
-     "prev_rank": -9
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002131",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002131/"
-   },
-   {
     "code": "SZ300366",
     "name": "创意信息",
     "market": "A股",
     "price": 8.28,
     "change_pct": 20.0,
     "heat": {
-     "rank": 17,
+     "rank": 16,
      "rank_change": 0,
-     "prev_rank": -2
+     "prev_rank": -1
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:300366",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-300366/"
-   },
-   {
-    "code": "SZ002242",
-    "name": "九阳股份",
-    "market": "A股",
-    "price": 35.6,
-    "change_pct": -3.76,
-    "heat": {
-     "rank": 18,
-     "rank_change": 0,
-     "prev_rank": -12
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002242",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002242/"
-   },
-   {
-    "code": "SH600171",
-    "name": "上海贝岭",
-    "market": "A股",
-    "price": 21.63,
-    "change_pct": 10.02,
-    "heat": {
-     "rank": 19,
-     "rank_change": 0,
-     "prev_rank": 1
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600171",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600171/"
    },
    {
     "code": "SZ002298",
@@ -326,28 +281,28 @@
     "price": 8.69,
     "change_pct": 10.0,
     "heat": {
-     "rank": 20,
+     "rank": 17,
      "rank_change": 0,
-     "prev_rank": 2
+     "prev_rank": 5
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:002298",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-002298/"
    },
    {
-    "code": "SH600519",
-    "name": "贵州茅台",
+    "code": "SZ002131",
+    "name": "利欧股份",
     "market": "A股",
-    "price": 1513.0,
-    "change_pct": 1.89,
+    "price": 4.59,
+    "change_pct": 4.32,
     "heat": {
-     "rank": 21,
+     "rank": 18,
      "rank_change": 0,
-     "prev_rank": -2
+     "prev_rank": -11
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600519",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600519/"
+    "tv_symbol": "SZSE:002131",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002131/"
    },
    {
     "code": "SZ000521",
@@ -356,13 +311,43 @@
     "price": 5.02,
     "change_pct": 10.09,
     "heat": {
-     "rank": 22,
+     "rank": 19,
      "rank_change": 0,
-     "prev_rank": 2
+     "prev_rank": 5
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000521",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000521/"
+   },
+   {
+    "code": "SH600519",
+    "name": "贵州茅台",
+    "market": "A股",
+    "price": 1513.0,
+    "change_pct": 1.89,
+    "heat": {
+     "rank": 20,
+     "rank_change": 0,
+     "prev_rank": -1
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:600519",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600519/"
+   },
+   {
+    "code": "SH600171",
+    "name": "上海贝岭",
+    "market": "A股",
+    "price": 21.63,
+    "change_pct": 10.02,
+    "heat": {
+     "rank": 21,
+     "rank_change": 0,
+     "prev_rank": -1
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:600171",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600171/"
    },
    {
     "code": "SZ000034",
@@ -371,13 +356,28 @@
     "price": 28.71,
     "change_pct": 1.34,
     "heat": {
-     "rank": 23,
+     "rank": 22,
      "rank_change": 0,
-     "prev_rank": 8
+     "prev_rank": 9
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000034",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000034/"
+   },
+   {
+    "code": "SZ002242",
+    "name": "九阳股份",
+    "market": "A股",
+    "price": 35.6,
+    "change_pct": -3.76,
+    "heat": {
+     "rank": 23,
+     "rank_change": 0,
+     "prev_rank": -17
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002242",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002242/"
    },
    {
     "code": "SZ000628",
@@ -387,27 +387,12 @@
     "change_pct": 9.99,
     "heat": {
      "rank": 24,
-     "rank_change": 1,
+     "rank_change": 0,
      "prev_rank": 13
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000628",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000628/"
-   },
-   {
-    "code": "SH688825",
-    "name": "长鑫科技",
-    "market": "A股",
-    "price": 39.3,
-    "change_pct": 0.51,
-    "heat": {
-     "rank": 25,
-     "rank_change": -1,
-     "prev_rank": 1
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:688825",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-688825/"
    },
    {
     "code": "SH603169",
@@ -416,9 +401,9 @@
     "price": 5.7,
     "change_pct": 10.04,
     "heat": {
-     "rank": 26,
+     "rank": 25,
      "rank_change": 0,
-     "prev_rank": 1
+     "prev_rank": 2
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:603169",
@@ -431,9 +416,9 @@
     "price": 13.31,
     "change_pct": 10.0,
     "heat": {
-     "rank": 27,
+     "rank": 26,
      "rank_change": 0,
-     "prev_rank": -4
+     "prev_rank": -3
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:600371",
@@ -446,28 +431,28 @@
     "price": 4.3,
     "change_pct": 9.97,
     "heat": {
-     "rank": 28,
+     "rank": 27,
      "rank_change": 0,
-     "prev_rank": 13
+     "prev_rank": 14
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:002042",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-002042/"
    },
    {
-    "code": "SH688489",
-    "name": "三未信安",
+    "code": "SZ002197",
+    "name": "证通电子",
     "market": "A股",
-    "price": 49.61,
-    "change_pct": 20.0,
+    "price": 10.12,
+    "change_pct": 4.01,
     "heat": {
-     "rank": 29,
+     "rank": 28,
      "rank_change": 0,
-     "prev_rank": 17
+     "prev_rank": -3
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:688489",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-688489/"
+    "tv_symbol": "SZSE:002197",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002197/"
    },
    {
     "code": "SH600571",
@@ -476,9 +461,9 @@
     "price": 10.69,
     "change_pct": 9.98,
     "heat": {
-     "rank": 30,
+     "rank": 29,
      "rank_change": 0,
-     "prev_rank": 6
+     "prev_rank": 7
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:600571",
@@ -491,58 +476,28 @@
     "price": 26.67,
     "change_pct": 2.22,
     "heat": {
-     "rank": 31,
+     "rank": 30,
      "rank_change": 0,
-     "prev_rank": -2
+     "prev_rank": -1
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000062",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000062/"
    },
    {
-    "code": "SZ002197",
-    "name": "证通电子",
+    "code": "SH688489",
+    "name": "三未信安",
     "market": "A股",
-    "price": 10.12,
-    "change_pct": 4.01,
+    "price": 49.61,
+    "change_pct": 20.0,
     "heat": {
-     "rank": 32,
+     "rank": 31,
      "rank_change": 0,
-     "prev_rank": -7
+     "prev_rank": 15
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002197",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002197/"
-   },
-   {
-    "code": "SZ300308",
-    "name": "中际旭创",
-    "market": "A股",
-    "price": 440.0,
-    "change_pct": -9.12,
-    "heat": {
-     "rank": 33,
-     "rank_change": 0,
-     "prev_rank": -12
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300308",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300308/"
-   },
-   {
-    "code": "SH600156",
-    "name": "华升股份",
-    "market": "A股",
-    "price": 8.91,
-    "change_pct": 10.0,
-    "heat": {
-     "rank": 34,
-     "rank_change": 0,
-     "prev_rank": 0
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600156",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600156/"
+    "tv_symbol": "SSE:688489",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-688489/"
    },
    {
     "code": "SZ300059",
@@ -551,73 +506,28 @@
     "price": 18.08,
     "change_pct": -1.95,
     "heat": {
-     "rank": 35,
+     "rank": 32,
      "rank_change": 0,
-     "prev_rank": 14
+     "prev_rank": 17
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:300059",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-300059/"
    },
    {
-    "code": "SH603919",
-    "name": "金徽酒",
+    "code": "SH600156",
+    "name": "华升股份",
     "market": "A股",
-    "price": 17.2,
-    "change_pct": 9.97,
+    "price": 8.91,
+    "change_pct": 10.0,
     "heat": {
-     "rank": 36,
-     "rank_change": 1,
-     "prev_rank": -6
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:603919",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-603919/"
-   },
-   {
-    "code": "SH603501",
-    "name": "豪威集团",
-    "market": "A股",
-    "price": 85.92,
-    "change_pct": 3.54,
-    "heat": {
-     "rank": 37,
-     "rank_change": -1,
-     "prev_rank": 3
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:603501",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-603501/"
-   },
-   {
-    "code": "SZ002104",
-    "name": "恒宝股份",
-    "market": "A股",
-    "price": 10.23,
-    "change_pct": 8.03,
-    "heat": {
-     "rank": 38,
+     "rank": 33,
      "rank_change": 0,
-     "prev_rank": 7
+     "prev_rank": 1
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002104",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002104/"
-   },
-   {
-    "code": "SZ002889",
-    "name": "东方嘉盛",
-    "market": "A股",
-    "price": 15.33,
-    "change_pct": 9.97,
-    "heat": {
-     "rank": 39,
-     "rank_change": 0,
-     "prev_rank": -1
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002889",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002889/"
+    "tv_symbol": "SSE:600156",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600156/"
    },
    {
     "code": "SZ002855",
@@ -626,13 +536,43 @@
     "price": 11.92,
     "change_pct": 9.96,
     "heat": {
-     "rank": 40,
+     "rank": 34,
      "rank_change": 0,
-     "prev_rank": 14
+     "prev_rank": 20
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:002855",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-002855/"
+   },
+   {
+    "code": "SZ002104",
+    "name": "恒宝股份",
+    "market": "A股",
+    "price": 10.23,
+    "change_pct": 8.03,
+    "heat": {
+     "rank": 35,
+     "rank_change": 0,
+     "prev_rank": 10
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002104",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002104/"
+   },
+   {
+    "code": "SH688825",
+    "name": "长鑫科技",
+    "market": "A股",
+    "price": 39.3,
+    "change_pct": 0.51,
+    "heat": {
+     "rank": 36,
+     "rank_change": 0,
+     "prev_rank": -10
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:688825",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-688825/"
    },
    {
     "code": "SZ002026",
@@ -641,13 +581,28 @@
     "price": 16.08,
     "change_pct": 9.99,
     "heat": {
-     "rank": 41,
+     "rank": 37,
      "rank_change": 0,
-     "prev_rank": 11
+     "prev_rank": 15
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:002026",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-002026/"
+   },
+   {
+    "code": "SZ002889",
+    "name": "东方嘉盛",
+    "market": "A股",
+    "price": 15.33,
+    "change_pct": 9.97,
+    "heat": {
+     "rank": 38,
+     "rank_change": 0,
+     "prev_rank": 0
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002889",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002889/"
    },
    {
     "code": "SH603038",
@@ -656,28 +611,13 @@
     "price": 13.06,
     "change_pct": 10.03,
     "heat": {
-     "rank": 42,
+     "rank": 39,
      "rank_change": 0,
-     "prev_rank": 11
+     "prev_rank": 14
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:603038",
     "tv_url": "https://www.tradingview.com/symbols/SSE-603038/"
-   },
-   {
-    "code": "SZ002959",
-    "name": "小熊电器",
-    "market": "A股",
-    "price": 38.45,
-    "change_pct": 10.01,
-    "heat": {
-     "rank": 43,
-     "rank_change": 0,
-     "prev_rank": -10
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002959",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002959/"
    },
    {
     "code": "SZ000417",
@@ -686,13 +626,73 @@
     "price": 6.18,
     "change_pct": 9.96,
     "heat": {
-     "rank": 44,
+     "rank": 40,
      "rank_change": 0,
-     "prev_rank": 6
+     "prev_rank": 10
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000417",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000417/"
+   },
+   {
+    "code": "SH603919",
+    "name": "金徽酒",
+    "market": "A股",
+    "price": 17.2,
+    "change_pct": 9.97,
+    "heat": {
+     "rank": 41,
+     "rank_change": 0,
+     "prev_rank": -11
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:603919",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-603919/"
+   },
+   {
+    "code": "SZ002959",
+    "name": "小熊电器",
+    "market": "A股",
+    "price": 38.45,
+    "change_pct": 10.01,
+    "heat": {
+     "rank": 42,
+     "rank_change": 0,
+     "prev_rank": -9
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002959",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002959/"
+   },
+   {
+    "code": "SZ300308",
+    "name": "中际旭创",
+    "market": "A股",
+    "price": 440.0,
+    "change_pct": -9.12,
+    "heat": {
+     "rank": 43,
+     "rank_change": 0,
+     "prev_rank": -22
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:300308",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-300308/"
+   },
+   {
+    "code": "SH605018",
+    "name": "长华集团",
+    "market": "A股",
+    "price": 13.06,
+    "change_pct": 10.03,
+    "heat": {
+     "rank": 44,
+     "rank_change": 0,
+     "prev_rank": 13
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:605018",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-605018/"
    },
    {
     "code": "SZ000409",
@@ -710,45 +710,15 @@
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000409/"
    },
    {
-    "code": "SZ300324",
-    "name": "旋极信息",
-    "market": "A股",
-    "price": 6.37,
-    "change_pct": 4.26,
-    "heat": {
-     "rank": 46,
-     "rank_change": 0,
-     "prev_rank": -3
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300324",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300324/"
-   },
-   {
-    "code": "SH605018",
-    "name": "长华集团",
-    "market": "A股",
-    "price": 13.06,
-    "change_pct": 10.03,
-    "heat": {
-     "rank": 47,
-     "rank_change": 0,
-     "prev_rank": 10
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:605018",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-605018/"
-   },
-   {
     "code": "SZ003029",
     "name": "吉大正元",
     "market": "A股",
     "price": 21.88,
     "change_pct": 6.78,
     "heat": {
-     "rank": 48,
+     "rank": 46,
      "rank_change": 0,
-     "prev_rank": 10
+     "prev_rank": 12
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:003029",
@@ -761,13 +731,43 @@
     "price": 2.2,
     "change_pct": 10.0,
     "heat": {
-     "rank": 49,
+     "rank": 47,
      "rank_change": 0,
-     "prev_rank": 7
+     "prev_rank": 9
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000545",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000545/"
+   },
+   {
+    "code": "SZ002065",
+    "name": "东华软件",
+    "market": "A股",
+    "price": 7.35,
+    "change_pct": -0.41,
+    "heat": {
+     "rank": 48,
+     "rank_change": 1,
+     "prev_rank": 13
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002065",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002065/"
+   },
+   {
+    "code": "SZ300324",
+    "name": "旋极信息",
+    "market": "A股",
+    "price": 6.37,
+    "change_pct": 4.26,
+    "heat": {
+     "rank": 49,
+     "rank_change": -1,
+     "prev_rank": -6
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:300324",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-300324/"
    },
    {
     "code": "SH600900",
@@ -785,19 +785,34 @@
     "tv_url": "https://www.tradingview.com/symbols/SSE-600900/"
    },
    {
-    "code": "SZ002384",
-    "name": "东山精密",
+    "code": "SZ003040",
+    "name": "楚天龙",
     "market": "A股",
-    "price": 80.58,
-    "change_pct": -9.55,
+    "price": 14.35,
+    "change_pct": 5.05,
     "heat": {
      "rank": 51,
      "rank_change": 0,
-     "prev_rank": -23
+     "prev_rank": -9
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002384",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002384/"
+    "tv_symbol": "SZSE:003040",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-003040/"
+   },
+   {
+    "code": "SH603501",
+    "name": "豪威集团",
+    "market": "A股",
+    "price": 85.92,
+    "change_pct": 3.54,
+    "heat": {
+     "rank": 52,
+     "rank_change": 0,
+     "prev_rank": -12
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:603501",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-603501/"
    },
    {
     "code": "SZ300339",
@@ -806,9 +821,9 @@
     "price": 42.4,
     "change_pct": 0.95,
     "heat": {
-     "rank": 52,
+     "rank": 53,
      "rank_change": 0,
-     "prev_rank": -8
+     "prev_rank": -9
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:300339",
@@ -821,73 +836,13 @@
     "price": 18.12,
     "change_pct": -9.99,
     "heat": {
-     "rank": 53,
+     "rank": 54,
      "rank_change": 0,
-     "prev_rank": -21
+     "prev_rank": -22
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:002579",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-002579/"
-   },
-   {
-    "code": "SZ002065",
-    "name": "东华软件",
-    "market": "A股",
-    "price": 7.35,
-    "change_pct": -0.41,
-    "heat": {
-     "rank": 54,
-     "rank_change": 0,
-     "prev_rank": 7
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002065",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002065/"
-   },
-   {
-    "code": "SZ300502",
-    "name": "新易盛",
-    "market": "A股",
-    "price": 196.5,
-    "change_pct": -8.24,
-    "heat": {
-     "rank": 55,
-     "rank_change": 0,
-     "prev_rank": -20
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300502",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300502/"
-   },
-   {
-    "code": "SZ003040",
-    "name": "楚天龙",
-    "market": "A股",
-    "price": 14.35,
-    "change_pct": 5.05,
-    "heat": {
-     "rank": 56,
-     "rank_change": 0,
-     "prev_rank": -14
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:003040",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-003040/"
-   },
-   {
-    "code": "SZ002281",
-    "name": "光迅科技",
-    "market": "A股",
-    "price": 112.0,
-    "change_pct": -9.46,
-    "heat": {
-     "rank": 57,
-     "rank_change": 0,
-     "prev_rank": -2
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002281",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002281/"
    },
    {
     "code": "SZ002017",
@@ -896,13 +851,58 @@
     "price": 13.89,
     "change_pct": 6.76,
     "heat": {
-     "rank": 58,
+     "rank": 55,
      "rank_change": 0,
-     "prev_rank": 12
+     "prev_rank": 15
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:002017",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-002017/"
+   },
+   {
+    "code": "SZ002281",
+    "name": "光迅科技",
+    "market": "A股",
+    "price": 112.0,
+    "change_pct": -9.46,
+    "heat": {
+     "rank": 56,
+     "rank_change": 0,
+     "prev_rank": -1
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002281",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002281/"
+   },
+   {
+    "code": "SZ002384",
+    "name": "东山精密",
+    "market": "A股",
+    "price": 80.58,
+    "change_pct": -9.55,
+    "heat": {
+     "rank": 57,
+     "rank_change": 0,
+     "prev_rank": -29
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002384",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002384/"
+   },
+   {
+    "code": "SZ300502",
+    "name": "新易盛",
+    "market": "A股",
+    "price": 196.5,
+    "change_pct": -8.24,
+    "heat": {
+     "rank": 58,
+     "rank_change": 0,
+     "prev_rank": -23
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:300502",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-300502/"
    },
    {
     "code": "SZ002246",
@@ -935,15 +935,30 @@
     "tv_url": "https://www.tradingview.com/symbols/SZSE-001255/"
    },
    {
+    "code": "SZ002685",
+    "name": "华东重机",
+    "market": "A股",
+    "price": 7.67,
+    "change_pct": 2.13,
+    "heat": {
+     "rank": 61,
+     "rank_change": 0,
+     "prev_rank": 4
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002685",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002685/"
+   },
+   {
     "code": "SZ000530",
     "name": "冰山冷热",
     "market": "A股",
     "price": 12.91,
     "change_pct": -9.97,
     "heat": {
-     "rank": 61,
+     "rank": 62,
      "rank_change": 0,
-     "prev_rank": -22
+     "prev_rank": -23
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000530",
@@ -956,43 +971,28 @@
     "price": 12.86,
     "change_pct": 10.01,
     "heat": {
-     "rank": 62,
+     "rank": 63,
      "rank_change": 0,
-     "prev_rank": 7
+     "prev_rank": 6
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:603838",
     "tv_url": "https://www.tradingview.com/symbols/SSE-603838/"
    },
    {
-    "code": "SZ002685",
-    "name": "华东重机",
+    "code": "SH600584",
+    "name": "长电科技",
     "market": "A股",
-    "price": 7.67,
-    "change_pct": 2.13,
-    "heat": {
-     "rank": 63,
-     "rank_change": 0,
-     "prev_rank": 2
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002685",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002685/"
-   },
-   {
-    "code": "SH600722",
-    "name": "金牛化工",
-    "market": "A股",
-    "price": 14.3,
-    "change_pct": -9.44,
+    "price": 58.5,
+    "change_pct": -3.94,
     "heat": {
      "rank": 64,
      "rank_change": 0,
-     "prev_rank": -17
+     "prev_rank": 25
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600722",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600722/"
+    "tv_symbol": "SSE:600584",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600584/"
    },
    {
     "code": "SZ300520",
@@ -1025,60 +1025,15 @@
     "tv_url": "https://www.tradingview.com/symbols/SSE-600127/"
    },
    {
-    "code": "SZ300750",
-    "name": "宁德时代",
-    "market": "A股",
-    "price": 205.02,
-    "change_pct": -3.13,
-    "heat": {
-     "rank": 67,
-     "rank_change": 0,
-     "prev_rank": 0
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300750",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300750/"
-   },
-   {
-    "code": "SH603030",
-    "name": "全筑股份",
-    "market": "A股",
-    "price": 3.13,
-    "change_pct": -10.06,
-    "heat": {
-     "rank": 68,
-     "rank_change": 0,
-     "prev_rank": -8
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:603030",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-603030/"
-   },
-   {
-    "code": "SZ002407",
-    "name": "多氟多",
-    "market": "A股",
-    "price": 21.37,
-    "change_pct": -9.98,
-    "heat": {
-     "rank": 69,
-     "rank_change": 0,
-     "prev_rank": -18
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002407",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002407/"
-   },
-   {
     "code": "SZ000525",
     "name": "红太阳",
     "market": "A股",
     "price": 5.24,
     "change_pct": -8.07,
     "heat": {
-     "rank": 70,
+     "rank": 67,
      "rank_change": 0,
-     "prev_rank": -7
+     "prev_rank": -4
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000525",
@@ -1091,73 +1046,13 @@
     "price": 16.94,
     "change_pct": 5.55,
     "heat": {
-     "rank": 71,
+     "rank": 68,
      "rank_change": 0,
-     "prev_rank": -7
+     "prev_rank": -4
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000995",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000995/"
-   },
-   {
-    "code": "SH688709",
-    "name": "成都华微",
-    "market": "A股",
-    "price": 25.24,
-    "change_pct": 20.02,
-    "heat": {
-     "rank": 72,
-     "rank_change": 0,
-     "prev_rank": 5
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:688709",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-688709/"
-   },
-   {
-    "code": "SH600809",
-    "name": "山西汾酒",
-    "market": "A股",
-    "price": 147.26,
-    "change_pct": 4.96,
-    "heat": {
-     "rank": 73,
-     "rank_change": 0,
-     "prev_rank": 20
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600809",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600809/"
-   },
-   {
-    "code": "SZ000333",
-    "name": "美的集团",
-    "market": "A股",
-    "price": 93.56,
-    "change_pct": 3.58,
-    "heat": {
-     "rank": 74,
-     "rank_change": 0,
-     "prev_rank": 18
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:000333",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-000333/"
-   },
-   {
-    "code": "SH600584",
-    "name": "长电科技",
-    "market": "A股",
-    "price": 58.5,
-    "change_pct": -3.94,
-    "heat": {
-     "rank": 75,
-     "rank_change": 1,
-     "prev_rank": 14
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600584",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600584/"
    },
    {
     "code": "SH600619",
@@ -1166,58 +1061,43 @@
     "price": 16.72,
     "change_pct": 3.66,
     "heat": {
-     "rank": 76,
-     "rank_change": -1,
-     "prev_rank": -4
+     "rank": 69,
+     "rank_change": 0,
+     "prev_rank": 3
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:600619",
     "tv_url": "https://www.tradingview.com/symbols/SSE-600619/"
    },
    {
-    "code": "SZ300394",
-    "name": "天孚通信",
+    "code": "SH600722",
+    "name": "金牛化工",
     "market": "A股",
-    "price": 140.2,
-    "change_pct": -11.52,
+    "price": 14.3,
+    "change_pct": -9.44,
     "heat": {
-     "rank": 77,
+     "rank": 70,
      "rank_change": 0,
-     "prev_rank": -29
+     "prev_rank": -23
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300394",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300394/"
+    "tv_symbol": "SSE:600722",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600722/"
    },
    {
-    "code": "SH600570",
-    "name": "恒生电子",
+    "code": "SH688709",
+    "name": "成都华微",
     "market": "A股",
-    "price": 21.48,
-    "change_pct": 5.14,
+    "price": 25.24,
+    "change_pct": 20.02,
     "heat": {
-     "rank": 78,
+     "rank": 71,
      "rank_change": 0,
-     "prev_rank": 35
+     "prev_rank": 6
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600570",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600570/"
-   },
-   {
-    "code": "SZ300047",
-    "name": "天源迪科",
-    "market": "A股",
-    "price": 11.6,
-    "change_pct": 2.29,
-    "heat": {
-     "rank": 79,
-     "rank_change": 0,
-     "prev_rank": 22
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300047",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300047/"
+    "tv_symbol": "SSE:688709",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-688709/"
    },
    {
     "code": "SH688027",
@@ -1226,43 +1106,163 @@
     "price": 435.5,
     "change_pct": 5.43,
     "heat": {
-     "rank": 80,
+     "rank": 72,
      "rank_change": 0,
-     "prev_rank": 3
+     "prev_rank": 11
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:688027",
     "tv_url": "https://www.tradingview.com/symbols/SSE-688027/"
    },
    {
-    "code": "SZ000568",
-    "name": "泸州老窖",
+    "code": "SZ300047",
+    "name": "天源迪科",
     "market": "A股",
-    "price": 84.84,
-    "change_pct": 3.09,
+    "price": 11.6,
+    "change_pct": 2.29,
+    "heat": {
+     "rank": 73,
+     "rank_change": 1,
+     "prev_rank": 28
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:300047",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-300047/"
+   },
+   {
+    "code": "SH603030",
+    "name": "全筑股份",
+    "market": "A股",
+    "price": 3.13,
+    "change_pct": -10.06,
+    "heat": {
+     "rank": 74,
+     "rank_change": -1,
+     "prev_rank": -14
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:603030",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-603030/"
+   },
+   {
+    "code": "SH600570",
+    "name": "恒生电子",
+    "market": "A股",
+    "price": 21.48,
+    "change_pct": 5.14,
+    "heat": {
+     "rank": 75,
+     "rank_change": 0,
+     "prev_rank": 38
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:600570",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600570/"
+   },
+   {
+    "code": "SZ300750",
+    "name": "宁德时代",
+    "market": "A股",
+    "price": 205.02,
+    "change_pct": -3.13,
+    "heat": {
+     "rank": 76,
+     "rank_change": 0,
+     "prev_rank": -9
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:300750",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-300750/"
+   },
+   {
+    "code": "SH600809",
+    "name": "山西汾酒",
+    "market": "A股",
+    "price": 147.26,
+    "change_pct": 4.96,
+    "heat": {
+     "rank": 77,
+     "rank_change": 0,
+     "prev_rank": 16
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:600809",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600809/"
+   },
+   {
+    "code": "SZ002407",
+    "name": "多氟多",
+    "market": "A股",
+    "price": 21.37,
+    "change_pct": -9.98,
+    "heat": {
+     "rank": 78,
+     "rank_change": 0,
+     "prev_rank": -27
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002407",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002407/"
+   },
+   {
+    "code": "SH600381",
+    "name": "青海春天",
+    "market": "A股",
+    "price": 5.43,
+    "change_pct": 6.47,
+    "heat": {
+     "rank": 79,
+     "rank_change": 1,
+     "prev_rank": 27
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:600381",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600381/"
+   },
+   {
+    "code": "SZ000333",
+    "name": "美的集团",
+    "market": "A股",
+    "price": 93.56,
+    "change_pct": 3.58,
+    "heat": {
+     "rank": 80,
+     "rank_change": -1,
+     "prev_rank": 12
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:000333",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-000333/"
+   },
+   {
+    "code": "SZ000988",
+    "name": "华工科技",
+    "market": "A股",
+    "price": 73.25,
+    "change_pct": -6.39,
     "heat": {
      "rank": 81,
      "rank_change": 0,
-     "prev_rank": 59
+     "prev_rank": 39
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:000568",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-000568/"
+    "tv_symbol": "SZSE:000988",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-000988/"
    },
    {
-    "code": "SH603893",
-    "name": "瑞芯微",
+    "code": "SH688629",
+    "name": "华丰科技",
     "market": "A股",
-    "price": 224.8,
-    "change_pct": 2.18,
+    "price": 147.2,
+    "change_pct": 3.12,
     "heat": {
      "rank": 82,
      "rank_change": 0,
-     "prev_rank": 6
+     "prev_rank": 42
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:603893",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-603893/"
+    "tv_symbol": "SSE:688629",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-688629/"
    },
    {
     "code": "SZ301421",
@@ -1280,94 +1280,49 @@
     "tv_url": "https://www.tradingview.com/symbols/SZSE-301421/"
    },
    {
-    "code": "SZ300475",
-    "name": "香农芯创",
-    "market": "A股",
-    "price": 101.4,
-    "change_pct": 3.51,
-    "heat": {
-     "rank": 84,
-     "rank_change": 0,
-     "prev_rank": 2
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300475",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300475/"
-   },
-   {
-    "code": "SH601899",
-    "name": "紫金矿业",
-    "market": "A股",
-    "price": 24.05,
-    "change_pct": -2.63,
-    "heat": {
-     "rank": 85,
-     "rank_change": 0,
-     "prev_rank": 36
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:601899",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-601899/"
-   },
-   {
     "code": "SZ000716",
     "name": "黑芝麻",
     "market": "A股",
     "price": 6.09,
     "change_pct": -10.04,
     "heat": {
-     "rank": 86,
+     "rank": 84,
      "rank_change": 0,
-     "prev_rank": -8
+     "prev_rank": -6
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:000716",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-000716/"
    },
    {
-    "code": "SZ300541",
-    "name": "先进数通",
+    "code": "SH603893",
+    "name": "瑞芯微",
     "market": "A股",
-    "price": 12.04,
-    "change_pct": 3.61,
+    "price": 224.8,
+    "change_pct": 2.18,
     "heat": {
-     "rank": 87,
-     "rank_change": 1,
-     "prev_rank": 35
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300541",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300541/"
-   },
-   {
-    "code": "SZ300570",
-    "name": "太辰光",
-    "market": "A股",
-    "price": 134.42,
-    "change_pct": 3.3,
-    "heat": {
-     "rank": 88,
-     "rank_change": -1,
-     "prev_rank": -1
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:300570",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-300570/"
-   },
-   {
-    "code": "SZ002432",
-    "name": "九安医疗",
-    "market": "A股",
-    "price": 51.13,
-    "change_pct": 3.94,
-    "heat": {
-     "rank": 89,
+     "rank": 85,
      "rank_change": 0,
-     "prev_rank": 25
+     "prev_rank": 3
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:002432",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-002432/"
+    "tv_symbol": "SSE:603893",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-603893/"
+   },
+   {
+    "code": "SZ300394",
+    "name": "天孚通信",
+    "market": "A股",
+    "price": 140.2,
+    "change_pct": -11.52,
+    "heat": {
+     "rank": 86,
+     "rank_change": 0,
+     "prev_rank": -38
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:300394",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-300394/"
    },
    {
     "code": "SH603366",
@@ -1376,58 +1331,28 @@
     "price": 9.3,
     "change_pct": 2.09,
     "heat": {
-     "rank": 90,
+     "rank": 87,
      "rank_change": 0,
-     "prev_rank": 7
+     "prev_rank": 10
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:603366",
     "tv_url": "https://www.tradingview.com/symbols/SSE-603366/"
    },
    {
-    "code": "SH600381",
-    "name": "青海春天",
+    "code": "SZ300541",
+    "name": "先进数通",
     "market": "A股",
-    "price": 5.43,
-    "change_pct": 6.47,
+    "price": 12.04,
+    "change_pct": 3.61,
     "heat": {
-     "rank": 91,
+     "rank": 88,
      "rank_change": 0,
-     "prev_rank": 15
+     "prev_rank": 34
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600381",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600381/"
-   },
-   {
-    "code": "SH600641",
-    "name": "先导基电",
-    "market": "A股",
-    "price": 33.15,
-    "change_pct": -3.18,
-    "heat": {
-     "rank": 92,
-     "rank_change": 0,
-     "prev_rank": -2
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600641",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600641/"
-   },
-   {
-    "code": "SH600715",
-    "name": "文投控股",
-    "market": "A股",
-    "price": 2.23,
-    "change_pct": -10.08,
-    "heat": {
-     "rank": 93,
-     "rank_change": 0,
-     "prev_rank": -20
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:600715",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-600715/"
+    "tv_symbol": "SZSE:300541",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-300541/"
    },
    {
     "code": "SZ002069",
@@ -1436,13 +1361,88 @@
     "price": 3.9,
     "change_pct": 4.28,
     "heat": {
-     "rank": 94,
+     "rank": 89,
      "rank_change": 0,
-     "prev_rank": -13
+     "prev_rank": -8
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SZSE:002069",
     "tv_url": "https://www.tradingview.com/symbols/SZSE-002069/"
+   },
+   {
+    "code": "SH600715",
+    "name": "文投控股",
+    "market": "A股",
+    "price": 2.23,
+    "change_pct": -10.08,
+    "heat": {
+     "rank": 90,
+     "rank_change": 0,
+     "prev_rank": -17
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:600715",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600715/"
+   },
+   {
+    "code": "SH600641",
+    "name": "先导基电",
+    "market": "A股",
+    "price": 33.15,
+    "change_pct": -3.18,
+    "heat": {
+     "rank": 91,
+     "rank_change": 0,
+     "prev_rank": -1
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:600641",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600641/"
+   },
+   {
+    "code": "SZ000568",
+    "name": "泸州老窖",
+    "market": "A股",
+    "price": 84.84,
+    "change_pct": 3.09,
+    "heat": {
+     "rank": 92,
+     "rank_change": 0,
+     "prev_rank": 48
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:000568",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-000568/"
+   },
+   {
+    "code": "SZ002432",
+    "name": "九安医疗",
+    "market": "A股",
+    "price": 51.13,
+    "change_pct": 3.94,
+    "heat": {
+     "rank": 93,
+     "rank_change": 0,
+     "prev_rank": 21
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SZSE:002432",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002432/"
+   },
+   {
+    "code": "SH688262",
+    "name": "国芯科技",
+    "market": "A股",
+    "price": 32.05,
+    "change_pct": 7.95,
+    "heat": {
+     "rank": 94,
+     "rank_change": 0,
+     "prev_rank": 29
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:688262",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-688262/"
    },
    {
     "code": "SH688081",
@@ -1460,135 +1460,89 @@
     "tv_url": "https://www.tradingview.com/symbols/SSE-688081/"
    },
    {
-    "code": "SZ000651",
-    "name": "格力电器",
-    "market": "A股",
-    "price": 40.6,
-    "change_pct": 1.6,
-    "heat": {
-     "rank": 96,
-     "rank_change": 0,
-     "prev_rank": 77
-    },
-    "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:000651",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-000651/"
-   },
-   {
     "code": "SH600487",
     "name": "亨通光电",
     "market": "A股",
     "price": 39.99,
     "change_pct": -6.13,
     "heat": {
-     "rank": 97,
-     "rank_change": 1,
-     "prev_rank": -15
+     "rank": 96,
+     "rank_change": 0,
+     "prev_rank": -14
     },
     "source": "东方财富人气榜 + 新浪行情",
     "tv_symbol": "SSE:600487",
     "tv_url": "https://www.tradingview.com/symbols/SSE-600487/"
    },
    {
-    "code": "SH688262",
-    "name": "国芯科技",
+    "code": "SZ002771",
+    "name": "真视通",
     "market": "A股",
-    "price": 32.05,
-    "change_pct": 7.95,
+    "price": 15.44,
+    "change_pct": -9.97,
     "heat": {
-     "rank": 98,
-     "rank_change": -1,
-     "prev_rank": 25
+     "rank": 97,
+     "rank_change": 0,
+     "prev_rank": -12
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:688262",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-688262/"
+    "tv_symbol": "SZSE:002771",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-002771/"
    },
    {
-    "code": "SZ000988",
-    "name": "华工科技",
+    "code": "SH601899",
+    "name": "紫金矿业",
     "market": "A股",
-    "price": 73.25,
-    "change_pct": -6.39,
+    "price": 24.05,
+    "change_pct": -2.63,
+    "heat": {
+     "rank": 98,
+     "rank_change": 0,
+     "prev_rank": 23
+    },
+    "source": "东方财富人气榜 + 新浪行情",
+    "tv_symbol": "SSE:601899",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-601899/"
+   },
+   {
+    "code": "SZ300963",
+    "name": "中洲特材",
+    "market": "A股",
+    "price": 10.49,
+    "change_pct": 15.02,
     "heat": {
      "rank": 99,
      "rank_change": 0,
-     "prev_rank": 21
+     "prev_rank": 12
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SZSE:000988",
-    "tv_url": "https://www.tradingview.com/symbols/SZSE-000988/"
+    "tv_symbol": "SZSE:300963",
+    "tv_url": "https://www.tradingview.com/symbols/SZSE-300963/"
    },
    {
-    "code": "SH688629",
-    "name": "华丰科技",
+    "code": "SH600467",
+    "name": "好当家",
     "market": "A股",
-    "price": 147.2,
-    "change_pct": 3.12,
+    "price": 3.31,
+    "change_pct": -8.31,
     "heat": {
      "rank": 100,
-     "rank_change": 1,
-     "prev_rank": 24
+     "rank_change": 0,
+     "prev_rank": -2
     },
     "source": "东方财富人气榜 + 新浪行情",
-    "tv_symbol": "SSE:688629",
-    "tv_url": "https://www.tradingview.com/symbols/SSE-688629/"
+    "tv_symbol": "SSE:600467",
+    "tv_url": "https://www.tradingview.com/symbols/SSE-600467/"
    }
   ],
   "美股": [
-   {
-    "code": "MSTR",
-    "name": "Strategy",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 1,
-     "watchlist_count": 84844,
-     "apewisdom_rank": 4,
-     "reddit_mentions": 183
-    },
-    "source": "Stocktwits Trending + ApeWisdom",
-    "price": 64.4,
-    "change_pct": -9.24,
-    "tv_symbol": "NASDAQ:MSTR",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-MSTR/"
-   },
-   {
-    "code": "ETH.X",
-    "name": "Ethereum",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 2,
-     "watchlist_count": 344368
-    },
-    "source": "Stocktwits Trending",
-    "price": null,
-    "change_pct": null,
-    "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=ETH.X",
-    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
-   },
-   {
-    "code": "XRP.X",
-    "name": "Ripple",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 3,
-     "watchlist_count": 244278
-    },
-    "source": "Stocktwits Trending",
-    "price": null,
-    "change_pct": null,
-    "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=XRP.X",
-    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
-   },
    {
     "code": "DOGE.X",
     "name": "Dogecoin",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 4,
-     "watchlist_count": 355526
+     "stocktwits_rank": 1,
+     "watchlist_count": 355536
     },
     "source": "Stocktwits Trending",
     "price": null,
@@ -1598,72 +1552,28 @@
     "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
    },
    {
-    "code": "BMNR",
-    "name": "BitMine Immersion Technologies Inc",
+    "code": "MSTR",
+    "name": "Strategy",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 5,
-     "watchlist_count": 29474
-    },
-    "source": "Stocktwits Trending",
-    "price": 12.27,
-    "change_pct": -6.83,
-    "tv_symbol": "NYSE:BMNR",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-BMNR/"
-   },
-   {
-    "code": "ORCL",
-    "name": "Oracle Corp.",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 6,
-     "watchlist_count": 73958,
-     "apewisdom_rank": 9,
-     "reddit_mentions": 63
+     "stocktwits_rank": 2,
+     "watchlist_count": 84873,
+     "apewisdom_rank": 3,
+     "reddit_mentions": 191
     },
     "source": "Stocktwits Trending + ApeWisdom",
-    "price": 97.52,
-    "change_pct": -9.44,
-    "tv_symbol": "NYSE:ORCL",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-ORCL/"
-   },
-   {
-    "code": "SOL.X",
-    "name": "Solana",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 7,
-     "watchlist_count": 88814
-    },
-    "source": "Stocktwits Trending",
-    "price": null,
-    "change_pct": null,
-    "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=SOL.X",
-    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
-   },
-   {
-    "code": "TOSHI.X",
-    "name": "TOSHI",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 8,
-     "watchlist_count": 5742
-    },
-    "source": "Stocktwits Trending",
-    "price": null,
-    "change_pct": null,
-    "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=TOSHI.X",
-    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
+    "price": 64.4,
+    "change_pct": -9.24,
+    "tv_symbol": "NASDAQ:MSTR",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-MSTR/"
    },
    {
     "code": "IBIT",
     "name": "iShares Bitcoin Trust ETF",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 9,
-     "watchlist_count": 20836
+     "stocktwits_rank": 3,
+     "watchlist_count": 20847
     },
     "source": "Stocktwits Trending",
     "price": 27.55,
@@ -1672,203 +1582,63 @@
     "tv_url": "https://www.tradingview.com/symbols/NASDAQ-IBIT/"
    },
    {
-    "code": "DOCU",
-    "name": "DocuSign Inc",
+    "code": "COMP.X",
+    "name": "Compound",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 10,
-     "watchlist_count": 35757
-    },
-    "source": "Stocktwits Trending",
-    "price": 88.28,
-    "change_pct": 15.07,
-    "tv_symbol": "NASDAQ:DOCU",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-DOCU/"
-   },
-   {
-    "code": "KOD",
-    "name": "Kodiak Sciences Inc",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 11,
-     "watchlist_count": 4898
-    },
-    "source": "Stocktwits Trending",
-    "price": 119.03,
-    "change_pct": -1.72,
-    "tv_symbol": "NASDAQ:KOD",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-KOD/"
-   },
-   {
-    "code": "ULTA",
-    "name": "Ulta Beauty Inc",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 12,
-     "watchlist_count": 20414
-    },
-    "source": "Stocktwits Trending",
-    "price": 673.89,
-    "change_pct": 5.88,
-    "tv_symbol": "NASDAQ:ULTA",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-ULTA/"
-   },
-   {
-    "code": "IONQ",
-    "name": "IonQ Inc",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 13,
-     "watchlist_count": 62661
-    },
-    "source": "Stocktwits Trending",
-    "price": 30.99,
-    "change_pct": -10.54,
-    "tv_symbol": "NYSE:IONQ",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-IONQ/"
-   },
-   {
-    "code": "MA",
-    "name": "Mastercard Inc",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 14,
-     "watchlist_count": 32938
-    },
-    "source": "Stocktwits Trending",
-    "price": 668.06,
-    "change_pct": 0.18,
-    "tv_symbol": "NYSE:MA",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-MA/"
-   },
-   {
-    "code": "TEL.X",
-    "name": "Telcoin",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 15,
-     "watchlist_count": 6251
+     "stocktwits_rank": 4,
+     "watchlist_count": 5690
     },
     "source": "Stocktwits Trending",
     "price": null,
     "change_pct": null,
     "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=TEL.X",
+    "tv_url": "https://www.tradingview.com/chart/?symbol=COMP.X",
     "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
    },
    {
-    "code": "MOD",
-    "name": "Modine Manufacturing Co.",
+    "code": "XRP.X",
+    "name": "Ripple",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 16,
-     "watchlist_count": 3217
-    },
-    "source": "Stocktwits Trending",
-    "price": 142.59,
-    "change_pct": -3.66,
-    "tv_symbol": "NYSE:MOD",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-MOD/"
-   },
-   {
-    "code": "CVNA",
-    "name": "Carvana Co.",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 17,
-     "watchlist_count": 41306
-    },
-    "source": "Stocktwits Trending",
-    "price": 73.18,
-    "change_pct": 3.01,
-    "tv_symbol": "NYSE:CVNA",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-CVNA/"
-   },
-   {
-    "code": "FIRY",
-    "name": "Firy Inc.",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 18,
-     "watchlist_count": 36901
-    },
-    "source": "Stocktwits Trending",
-    "price": 17.73,
-    "change_pct": 1.37,
-    "tv_symbol": "NYSE:FIRY",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-FIRY/"
-   },
-   {
-    "code": "HBAR.X",
-    "name": "Hedera Hashgraph",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 19,
-     "watchlist_count": 36320
+     "stocktwits_rank": 5,
+     "watchlist_count": 244296
     },
     "source": "Stocktwits Trending",
     "price": null,
     "change_pct": null,
     "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=HBAR.X",
+    "tv_url": "https://www.tradingview.com/chart/?symbol=XRP.X",
     "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
    },
    {
-    "code": "IBRX",
-    "name": "ImmunityBio Inc",
+    "code": "STRK.X",
+    "name": "Starknet",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 20,
-     "watchlist_count": 31580
-    },
-    "source": "Stocktwits Trending",
-    "price": 5.38,
-    "change_pct": -3.58,
-    "tv_symbol": "NASDAQ:IBRX",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-IBRX/"
-   },
-   {
-    "code": "ICP.X",
-    "name": "Internet Computer",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 21,
-     "watchlist_count": 12361
+     "stocktwits_rank": 6,
+     "watchlist_count": 1510
     },
     "source": "Stocktwits Trending",
     "price": null,
     "change_pct": null,
     "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=ICP.X",
+    "tv_url": "https://www.tradingview.com/chart/?symbol=STRK.X",
     "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
    },
    {
-    "code": "CRCL",
-    "name": "Circle",
+    "code": "ETH.X",
+    "name": "Ethereum",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 22,
-     "watchlist_count": 23240
-    },
-    "source": "Stocktwits Trending",
-    "price": 44.7,
-    "change_pct": -2.0,
-    "tv_symbol": "NYSE:CRCL",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-CRCL/"
-   },
-   {
-    "code": "ZBCN.X",
-    "name": "Zebec Network",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 23,
-     "watchlist_count": 5942
+     "stocktwits_rank": 7,
+     "watchlist_count": 344388
     },
     "source": "Stocktwits Trending",
     "price": null,
     "change_pct": null,
     "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=ZBCN.X",
+    "tv_url": "https://www.tradingview.com/chart/?symbol=ETH.X",
     "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
    },
    {
@@ -1876,8 +1646,8 @@
     "name": "Algorand",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 24,
-     "watchlist_count": 32313
+     "stocktwits_rank": 8,
+     "watchlist_count": 32326
     },
     "source": "Stocktwits Trending",
     "price": null,
@@ -1887,89 +1657,320 @@
     "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
    },
    {
-    "code": "LMT",
-    "name": "Lockheed Martin Corp.",
+    "code": "IONQ",
+    "name": "IonQ Inc",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 25,
-     "watchlist_count": 37674
+     "stocktwits_rank": 9,
+     "watchlist_count": 62667
     },
     "source": "Stocktwits Trending",
-    "price": 627.11,
-    "change_pct": 1.43,
-    "tv_symbol": "NYSE:LMT",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-LMT/"
+    "price": 30.99,
+    "change_pct": -10.54,
+    "tv_symbol": "NYSE:IONQ",
+    "tv_url": "https://www.tradingview.com/symbols/NYSE-IONQ/"
    },
    {
-    "code": "V",
-    "name": "Visa Inc",
+    "code": "NEAR.X",
+    "name": "Near",
     "market": "美股",
     "heat": {
-     "stocktwits_rank": 26,
-     "watchlist_count": 97218
-    },
-    "source": "Stocktwits Trending",
-    "price": 430.97,
-    "change_pct": 0.15,
-    "tv_symbol": "NYSE:V",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-V/"
-   },
-   {
-    "code": "AMP.X",
-    "name": "AMP Token",
-    "market": "美股",
-    "heat": {
-     "stocktwits_rank": 27,
-     "watchlist_count": 22156
+     "stocktwits_rank": 10,
+     "watchlist_count": 5932
     },
     "source": "Stocktwits Trending",
     "price": null,
     "change_pct": null,
     "tv_symbol": null,
-    "tv_url": "https://www.tradingview.com/chart/?symbol=AMP.X",
+    "tv_url": "https://www.tradingview.com/chart/?symbol=NEAR.X",
     "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
    },
    {
-    "code": "LEU",
-    "name": "Centrus Energy Corp ",
+    "code": "TRUMP.X",
+    "name": "Trump For President",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 11,
+     "watchlist_count": 12871
+    },
+    "source": "Stocktwits Trending",
+    "price": null,
+    "change_pct": null,
+    "tv_symbol": null,
+    "tv_url": "https://www.tradingview.com/chart/?symbol=TRUMP.X",
+    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
+   },
+   {
+    "code": "NVAX",
+    "name": "Novavax Inc",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 12,
+     "watchlist_count": 108148
+    },
+    "source": "Stocktwits Trending",
+    "price": 8.185,
+    "change_pct": -1.03,
+    "tv_symbol": "NASDAQ:NVAX",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-NVAX/"
+   },
+   {
+    "code": "DOT.X",
+    "name": "Polkadot",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 13,
+     "watchlist_count": 25100
+    },
+    "source": "Stocktwits Trending",
+    "price": null,
+    "change_pct": null,
+    "tv_symbol": null,
+    "tv_url": "https://www.tradingview.com/chart/?symbol=DOT.X",
+    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
+   },
+   {
+    "code": "HBAR.X",
+    "name": "Hedera Hashgraph",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 14,
+     "watchlist_count": 36324
+    },
+    "source": "Stocktwits Trending",
+    "price": null,
+    "change_pct": null,
+    "tv_symbol": null,
+    "tv_url": "https://www.tradingview.com/chart/?symbol=HBAR.X",
+    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
+   },
+   {
+    "code": "BMNR",
+    "name": "BitMine Immersion Technologies Inc",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 15,
+     "watchlist_count": 29477
+    },
+    "source": "Stocktwits Trending",
+    "price": 12.27,
+    "change_pct": -6.83,
+    "tv_symbol": "NYSE:BMNR",
+    "tv_url": "https://www.tradingview.com/symbols/NYSE-BMNR/"
+   },
+   {
+    "code": "AVAX.X",
+    "name": "Avalanche",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 16,
+     "watchlist_count": 18567
+    },
+    "source": "Stocktwits Trending",
+    "price": null,
+    "change_pct": null,
+    "tv_symbol": null,
+    "tv_url": "https://www.tradingview.com/chart/?symbol=AVAX.X",
+    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
+   },
+   {
+    "code": "MSTZ",
+    "name": "T-Rex 2X Inverse MSTR Daily Target ETF",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 17,
+     "watchlist_count": 2085
+    },
+    "source": "Stocktwits Trending",
+    "price": 10.115,
+    "change_pct": 18.72,
+    "tv_symbol": null,
+    "tv_url": "https://www.tradingview.com/chart/?symbol=MSTZ",
+    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
+   },
+   {
+    "code": "ASST",
+    "name": "Strive Inc.",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 18,
+     "watchlist_count": 20030
+    },
+    "source": "Stocktwits Trending",
+    "price": 10.345,
+    "change_pct": -11.81,
+    "tv_symbol": "NASDAQ:ASST",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-ASST/"
+   },
+   {
+    "code": "QBTS",
+    "name": "D-Wave Quantum Inc",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 19,
+     "watchlist_count": 56150
+    },
+    "source": "Stocktwits Trending",
+    "price": 9.51,
+    "change_pct": -10.62,
+    "tv_symbol": "NASDAQ:QBTS",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-QBTS/"
+   },
+   {
+    "code": "KR",
+    "name": "Kroger Co.",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 20,
+     "watchlist_count": 18989
+    },
+    "source": "Stocktwits Trending",
+    "price": 70.3,
+    "change_pct": 3.76,
+    "tv_symbol": "NYSE:KR",
+    "tv_url": "https://www.tradingview.com/symbols/NYSE-KR/"
+   },
+   {
+    "code": "COIN",
+    "name": "Coinbase Global Inc",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 21,
+     "watchlist_count": 139257
+    },
+    "source": "Stocktwits Trending",
+    "price": 91.32,
+    "change_pct": -6.22,
+    "tv_symbol": "NASDAQ:COIN",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-COIN/"
+   },
+   {
+    "code": "AUPH",
+    "name": "Aurinia Pharmaceuticals Inc",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 22,
+     "watchlist_count": 46390
+    },
+    "source": "Stocktwits Trending",
+    "price": 14.76,
+    "change_pct": -0.74,
+    "tv_symbol": "NASDAQ:AUPH",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-AUPH/"
+   },
+   {
+    "code": "SHOP",
+    "name": "Shopify Inc",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 23,
+     "watchlist_count": 139311
+    },
+    "source": "Stocktwits Trending",
+    "price": 141.67,
+    "change_pct": 0.53,
+    "tv_symbol": "NASDAQ:SHOP",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-SHOP/"
+   },
+   {
+    "code": "VGT",
+    "name": "Vanguard Information Technology ETF",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 24,
+     "watchlist_count": 11450
+    },
+    "source": "Stocktwits Trending",
+    "price": 105.3,
+    "change_pct": -3.43,
+    "tv_symbol": "AMEX:VGT",
+    "tv_url": "https://www.tradingview.com/symbols/AMEX-VGT/"
+   },
+   {
+    "code": "GLSI",
+    "name": "Greenwich LifeSciences Inc",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 25,
+     "watchlist_count": 12793
+    },
+    "source": "Stocktwits Trending",
+    "price": 20.59,
+    "change_pct": 2.8,
+    "tv_symbol": "NASDAQ:GLSI",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-GLSI/"
+   },
+   {
+    "code": "STRL",
+    "name": "Sterling Construction Company, Inc.",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 26,
+     "watchlist_count": 3621
+    },
+    "source": "Stocktwits Trending",
+    "price": 301.53,
+    "change_pct": -7.24,
+    "tv_symbol": "NASDAQ:STRL",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-STRL/"
+   },
+   {
+    "code": "JASMY.X",
+    "name": "JasmyCoin",
+    "market": "美股",
+    "heat": {
+     "stocktwits_rank": 27,
+     "watchlist_count": 25334
+    },
+    "source": "Stocktwits Trending",
+    "price": null,
+    "change_pct": null,
+    "tv_symbol": null,
+    "tv_url": "https://www.tradingview.com/chart/?symbol=JASMY.X",
+    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
+   },
+   {
+    "code": "SOL.X",
+    "name": "Solana",
     "market": "美股",
     "heat": {
      "stocktwits_rank": 28,
-     "watchlist_count": 9070
+     "watchlist_count": 88831
     },
     "source": "Stocktwits Trending",
-    "price": 83.5,
-    "change_pct": -8.2,
-    "tv_symbol": "NYSE:LEU",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-LEU/"
+    "price": null,
+    "change_pct": null,
+    "tv_symbol": null,
+    "tv_url": "https://www.tradingview.com/chart/?symbol=SOL.X",
+    "tv_note": "交易所未经 TradingView 核对（搜索无确切主上市地命中），tv_url 为图表页直填代码形式"
    },
    {
-    "code": "RH",
-    "name": "Restoration Hardware",
+    "code": "SQQQ",
+    "name": "ProShares UltraPro Short QQQ",
     "market": "美股",
     "heat": {
      "stocktwits_rank": 29,
-     "watchlist_count": 15485
+     "watchlist_count": 43394
     },
     "source": "Stocktwits Trending",
-    "price": 97.87,
-    "change_pct": -0.53,
-    "tv_symbol": "NYSE:RH",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-RH/"
+    "price": 44.74,
+    "change_pct": 8.07,
+    "tv_symbol": "NASDAQ:SQQQ",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-SQQQ/"
    },
    {
-    "code": "M",
-    "name": "Macy's Inc",
+    "code": "IBRX",
+    "name": "ImmunityBio Inc",
     "market": "美股",
     "heat": {
      "stocktwits_rank": 30,
-     "watchlist_count": 28919
+     "watchlist_count": 31580
     },
     "source": "Stocktwits Trending",
-    "price": 20.38,
-    "change_pct": -0.29,
-    "tv_symbol": "NYSE:M",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-M/"
+    "price": 5.38,
+    "change_pct": -3.58,
+    "tv_symbol": "NASDAQ:IBRX",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-IBRX/"
    },
    {
     "code": "NVDA",
@@ -1977,7 +1978,7 @@
     "market": "美股",
     "heat": {
      "apewisdom_rank": 1,
-     "reddit_mentions": 1087
+     "reddit_mentions": 1079
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 138.81,
@@ -1991,7 +1992,7 @@
     "market": "美股",
     "heat": {
      "apewisdom_rank": 2,
-     "reddit_mentions": 299
+     "reddit_mentions": 287
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 728.08,
@@ -2004,8 +2005,8 @@
     "name": "Invesco QQQ ETF",
     "market": "美股",
     "heat": {
-     "apewisdom_rank": 3,
-     "reddit_mentions": 194
+     "apewisdom_rank": 4,
+     "reddit_mentions": 172
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 654.41,
@@ -2014,26 +2015,12 @@
     "tv_url": "https://www.tradingview.com/symbols/NASDAQ-QQQ/"
    },
    {
-    "code": "SNDK",
-    "name": "Sandisk",
-    "market": "美股",
-    "heat": {
-     "apewisdom_rank": 5,
-     "reddit_mentions": 108
-    },
-    "source": "ApeWisdom（Reddit 提及）",
-    "price": 102.46,
-    "change_pct": 1.33,
-    "tv_symbol": "NASDAQ:SNDK",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-SNDK/"
-   },
-   {
     "code": "AMD",
     "name": "AMD",
     "market": "美股",
     "heat": {
-     "apewisdom_rank": 6,
-     "reddit_mentions": 106
+     "apewisdom_rank": 5,
+     "reddit_mentions": 99
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 451.14,
@@ -2042,12 +2029,26 @@
     "tv_url": "https://www.tradingview.com/symbols/NASDAQ-AMD/"
    },
    {
+    "code": "SNDK",
+    "name": "Sandisk",
+    "market": "美股",
+    "heat": {
+     "apewisdom_rank": 6,
+     "reddit_mentions": 96
+    },
+    "source": "ApeWisdom（Reddit 提及）",
+    "price": 102.46,
+    "change_pct": 1.33,
+    "tv_symbol": "NASDAQ:SNDK",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-SNDK/"
+   },
+   {
     "code": "MU",
     "name": "Micron Technology",
     "market": "美股",
     "heat": {
      "apewisdom_rank": 7,
-     "reddit_mentions": 81
+     "reddit_mentions": 73
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 727.08,
@@ -2061,7 +2062,7 @@
     "market": "美股",
     "heat": {
      "apewisdom_rank": 8,
-     "reddit_mentions": 75
+     "reddit_mentions": 67
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 450.0,
@@ -2074,14 +2075,28 @@
     "name": "Vanguard S&amp;P 500 ETF",
     "market": "美股",
     "heat": {
-     "apewisdom_rank": 10,
-     "reddit_mentions": 59
+     "apewisdom_rank": 9,
+     "reddit_mentions": 62
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 669.37,
     "change_pct": -1.49,
     "tv_symbol": "AMEX:VOO",
     "tv_url": "https://www.tradingview.com/symbols/AMEX-VOO/"
+   },
+   {
+    "code": "ORCL",
+    "name": "Oracle",
+    "market": "美股",
+    "heat": {
+     "apewisdom_rank": 10,
+     "reddit_mentions": 60
+    },
+    "source": "ApeWisdom（Reddit 提及）",
+    "price": 97.52,
+    "change_pct": -9.44,
+    "tv_symbol": "NYSE:ORCL",
+    "tv_url": "https://www.tradingview.com/symbols/NYSE-ORCL/"
    },
    {
     "code": "DTE",
@@ -2103,7 +2118,7 @@
     "market": "美股",
     "heat": {
      "apewisdom_rank": 12,
-     "reddit_mentions": 51
+     "reddit_mentions": 49
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 38.2,
@@ -2112,18 +2127,18 @@
     "tv_url": "https://www.tradingview.com/symbols/AMEX-SOXL/"
    },
    {
-    "code": "GOOG",
-    "name": "Alphabet (Google)",
+    "code": "TSLA",
+    "name": "Tesla",
     "market": "美股",
     "heat": {
      "apewisdom_rank": 13,
-     "reddit_mentions": 49
+     "reddit_mentions": 48
     },
     "source": "ApeWisdom（Reddit 提及）",
-    "price": 281.75,
-    "change_pct": -2.08,
-    "tv_symbol": "NASDAQ:GOOG",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-GOOG/"
+    "price": 410.65,
+    "change_pct": -3.32,
+    "tv_symbol": "NASDAQ:TSLA",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-TSLA/"
    },
    {
     "code": "GOOGL",
@@ -2131,7 +2146,7 @@
     "market": "美股",
     "heat": {
      "apewisdom_rank": 14,
-     "reddit_mentions": 47
+     "reddit_mentions": 48
     },
     "source": "ApeWisdom（Reddit 提及）",
     "price": 285.39,
@@ -2140,18 +2155,18 @@
     "tv_url": "https://www.tradingview.com/symbols/NASDAQ-GOOGL/"
    },
    {
-    "code": "TSLA",
-    "name": "Tesla",
+    "code": "GOOG",
+    "name": "Alphabet (Google)",
     "market": "美股",
     "heat": {
      "apewisdom_rank": 15,
-     "reddit_mentions": 44
+     "reddit_mentions": 43
     },
     "source": "ApeWisdom（Reddit 提及）",
-    "price": 410.65,
-    "change_pct": -3.32,
-    "tv_symbol": "NASDAQ:TSLA",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-TSLA/"
+    "price": 281.75,
+    "change_pct": -2.08,
+    "tv_symbol": "NASDAQ:GOOG",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-GOOG/"
    },
    {
     "code": "SPCX",
@@ -2168,49 +2183,23 @@
     "tv_url": "https://www.tradingview.com/symbols/NASDAQ-SPCX/"
    },
    {
-    "code": "AM",
-    "name": "Antero Midstream",
-    "market": "美股",
-    "heat": {
-     "apewisdom_rank": 17,
-     "reddit_mentions": 36
-    },
-    "source": "ApeWisdom（Reddit 提及）",
-    "price": 21.06,
-    "change_pct": -1.31,
-    "tv_symbol": "NYSE:AM",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-AM/"
-   },
-   {
     "code": "AVGO",
     "name": "Broadcom",
     "market": "美股",
     "heat": {
-     "apewisdom_rank": 18,
-     "reddit_mentions": 35
+     "apewisdom_rank": 17,
+     "reddit_mentions": 34
     },
     "source": "ApeWisdom（Reddit 提及）",
     "tv_symbol": "NASDAQ:AVGO",
     "tv_url": "https://www.tradingview.com/symbols/NASDAQ-AVGO/"
    },
    {
-    "code": "ET",
-    "name": "Energy Transfer Partners",
-    "market": "美股",
-    "heat": {
-     "apewisdom_rank": 19,
-     "reddit_mentions": 32
-    },
-    "source": "ApeWisdom（Reddit 提及）",
-    "tv_symbol": "AMEX:ET",
-    "tv_url": "https://www.tradingview.com/symbols/AMEX-ET/"
-   },
-   {
     "code": "BYND",
     "name": "Beyond Meat",
     "market": "美股",
     "heat": {
-     "apewisdom_rank": 20,
+     "apewisdom_rank": 18,
      "reddit_mentions": 32
     },
     "source": "ApeWisdom（Reddit 提及）",
@@ -2218,16 +2207,40 @@
     "tv_url": "https://www.tradingview.com/symbols/NASDAQ-BYND/"
    },
    {
-    "code": "RDDT",
-    "name": "Reddit",
+    "code": "ET",
+    "name": "Energy Transfer Partners",
+    "market": "美股",
+    "heat": {
+     "apewisdom_rank": 19,
+     "reddit_mentions": 31
+    },
+    "source": "ApeWisdom（Reddit 提及）",
+    "tv_symbol": "AMEX:ET",
+    "tv_url": "https://www.tradingview.com/symbols/AMEX-ET/"
+   },
+   {
+    "code": "VTI",
+    "name": "Vanguard Total Stock Market ETF",
+    "market": "美股",
+    "heat": {
+     "apewisdom_rank": 20,
+     "reddit_mentions": 30
+    },
+    "source": "ApeWisdom（Reddit 提及）",
+    "tv_symbol": "AMEX:VTI",
+    "tv_url": "https://www.tradingview.com/symbols/AMEX-VTI/"
+   },
+   {
+    "code": "AM",
+    "name": "Antero Midstream",
     "market": "美股",
     "heat": {
      "apewisdom_rank": 21,
-     "reddit_mentions": 27
+     "reddit_mentions": 29
     },
     "source": "ApeWisdom（Reddit 提及）",
-    "tv_symbol": "NYSE:RDDT",
-    "tv_url": "https://www.tradingview.com/symbols/NYSE-RDDT/"
+    "tv_symbol": "NYSE:AM",
+    "tv_url": "https://www.tradingview.com/symbols/NYSE-AM/"
    },
    {
     "code": "IT",
@@ -2235,23 +2248,23 @@
     "market": "美股",
     "heat": {
      "apewisdom_rank": 22,
-     "reddit_mentions": 27
+     "reddit_mentions": 28
     },
     "source": "ApeWisdom（Reddit 提及）",
     "tv_symbol": "NYSE:IT",
     "tv_url": "https://www.tradingview.com/symbols/NYSE-IT/"
    },
    {
-    "code": "VTI",
-    "name": "Vanguard Total Stock Market ETF",
+    "code": "RDDT",
+    "name": "Reddit",
     "market": "美股",
     "heat": {
      "apewisdom_rank": 23,
-     "reddit_mentions": 26
+     "reddit_mentions": 27
     },
     "source": "ApeWisdom（Reddit 提及）",
-    "tv_symbol": "AMEX:VTI",
-    "tv_url": "https://www.tradingview.com/symbols/AMEX-VTI/"
+    "tv_symbol": "NYSE:RDDT",
+    "tv_url": "https://www.tradingview.com/symbols/NYSE-RDDT/"
    },
    {
     "code": "GLD",
@@ -2266,24 +2279,12 @@
     "tv_url": "https://www.tradingview.com/symbols/AMEX-GLD/"
    },
    {
-    "code": "META",
-    "name": "Meta Platforms (Facebook)",
-    "market": "美股",
-    "heat": {
-     "apewisdom_rank": 25,
-     "reddit_mentions": 24
-    },
-    "source": "ApeWisdom（Reddit 提及）",
-    "tv_symbol": "NASDAQ:META",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-META/"
-   },
-   {
     "code": "SMCI",
     "name": "Supermicro",
     "market": "美股",
     "heat": {
-     "apewisdom_rank": 26,
-     "reddit_mentions": 24
+     "apewisdom_rank": 25,
+     "reddit_mentions": 25
     },
     "source": "ApeWisdom（Reddit 提及）",
     "tv_symbol": "NASDAQ:SMCI",
@@ -2294,7 +2295,7 @@
     "name": "Apple",
     "market": "美股",
     "heat": {
-     "apewisdom_rank": 27,
+     "apewisdom_rank": 26,
      "reddit_mentions": 24
     },
     "source": "ApeWisdom（Reddit 提及）",
@@ -2302,40 +2303,52 @@
     "tv_url": "https://www.tradingview.com/symbols/NASDAQ-AAPL/"
    },
    {
-    "code": "NBIS",
-    "name": "Nebius Group",
-    "market": "美股",
-    "heat": {
-     "apewisdom_rank": 28,
-     "reddit_mentions": 21
-    },
-    "source": "ApeWisdom（Reddit 提及）",
-    "tv_symbol": "NASDAQ:NBIS",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-NBIS/"
-   },
-   {
     "code": "YOU",
     "name": "CLEAR Secure",
     "market": "美股",
     "heat": {
-     "apewisdom_rank": 29,
-     "reddit_mentions": 21
+     "apewisdom_rank": 27,
+     "reddit_mentions": 23
     },
     "source": "ApeWisdom（Reddit 提及）",
     "tv_symbol": "NYSE:YOU",
     "tv_url": "https://www.tradingview.com/symbols/NYSE-YOU/"
    },
    {
-    "code": "AMZN",
-    "name": "Amazon",
+    "code": "NOW",
+    "name": "ServiceNow",
+    "market": "美股",
+    "heat": {
+     "apewisdom_rank": 28,
+     "reddit_mentions": 22
+    },
+    "source": "ApeWisdom（Reddit 提及）",
+    "tv_symbol": "NYSE:NOW",
+    "tv_url": "https://www.tradingview.com/symbols/NYSE-NOW/"
+   },
+   {
+    "code": "DJT",
+    "name": "Trump Media &amp; Technology Group",
+    "market": "美股",
+    "heat": {
+     "apewisdom_rank": 29,
+     "reddit_mentions": 22
+    },
+    "source": "ApeWisdom（Reddit 提及）",
+    "tv_symbol": "NASDAQ:DJT",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-DJT/"
+   },
+   {
+    "code": "META",
+    "name": "Meta Platforms (Facebook)",
     "market": "美股",
     "heat": {
      "apewisdom_rank": 30,
      "reddit_mentions": 21
     },
     "source": "ApeWisdom（Reddit 提及）",
-    "tv_symbol": "NASDAQ:AMZN",
-    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-AMZN/"
+    "tv_symbol": "NASDAQ:META",
+    "tv_url": "https://www.tradingview.com/symbols/NASDAQ-META/"
    }
   ],
   "加密货币": [
@@ -2343,8 +2356,8 @@
     "code": "BTC",
     "name": "Bitcoin",
     "market": "加密货币",
-    "price": 44650.09514369394,
-    "change_pct": -14.73,
+    "price": 44400.19282407871,
+    "change_pct": -14.12,
     "heat": {
      "trending_rank": 1,
      "score": 0,
@@ -2358,8 +2371,8 @@
     "code": "SOL",
     "name": "Solana",
     "market": "加密货币",
-    "price": 56.533269090683014,
-    "change_pct": -17.53,
+    "price": 56.84927975565406,
+    "change_pct": -15.82,
     "heat": {
      "trending_rank": 2,
      "score": 1,
@@ -2373,12 +2386,12 @@
     "code": "QTC",
     "name": "Quantus",
     "market": "加密货币",
-    "price": 51.29129944728486,
-    "change_pct": 29.31,
+    "price": 49.77464931800405,
+    "change_pct": 18.55,
     "heat": {
      "trending_rank": 3,
      "score": 2,
-     "market_cap_rank": 696
+     "market_cap_rank": 709
     },
     "source": "CoinGecko Trending",
     "tv_symbol": null,
@@ -2386,14 +2399,29 @@
     "tv_note": "未在 Binance 找到该币种 USDT 交易对（或 TV 搜索未命中），TV 代码未核对"
    },
    {
-    "code": "NEAR",
-    "name": "NEAR Protocol",
+    "code": "HYPE",
+    "name": "Hyperliquid",
     "market": "加密货币",
-    "price": 2.771288144287686,
-    "change_pct": -19.27,
+    "price": 59.82380294478107,
+    "change_pct": -4.86,
     "heat": {
      "trending_rank": 4,
      "score": 3,
+     "market_cap_rank": 10
+    },
+    "source": "CoinGecko Trending",
+    "tv_symbol": "BINANCE:HYPEUSDT",
+    "tv_url": "https://www.tradingview.com/symbols/BINANCE-HYPEUSDT/"
+   },
+   {
+    "code": "NEAR",
+    "name": "NEAR Protocol",
+    "market": "加密货币",
+    "price": 2.7997564207825687,
+    "change_pct": -15.8,
+    "heat": {
+     "trending_rank": 5,
+     "score": 4,
      "market_cap_rank": 22
     },
     "source": "CoinGecko Trending",
@@ -2404,68 +2432,53 @@
     "code": "ZEC",
     "name": "Zcash",
     "market": "加密货币",
-    "price": 845.4645116931832,
-    "change_pct": -9.96,
+    "price": 824.6460046385616,
+    "change_pct": -9.71,
     "heat": {
-     "trending_rank": 5,
-     "score": 4,
-     "market_cap_rank": 10
+     "trending_rank": 6,
+     "score": 5,
+     "market_cap_rank": 11
     },
     "source": "CoinGecko Trending",
     "tv_symbol": "BINANCE:ZECUSDT",
     "tv_url": "https://www.tradingview.com/symbols/BINANCE-ZECUSDT/"
    },
    {
-    "code": "ETH",
-    "name": "Ethereum",
+    "code": "TAO",
+    "name": "Bittensor",
     "market": "加密货币",
-    "price": 1398.8507105008669,
-    "change_pct": -12.62,
-    "heat": {
-     "trending_rank": 6,
-     "score": 5,
-     "market_cap_rank": 3
-    },
-    "source": "CoinGecko Trending",
-    "tv_symbol": "BINANCE:ETHUSDT",
-    "tv_url": "https://www.tradingview.com/symbols/BINANCE-ETHUSDT/"
-   },
-   {
-    "code": "XPL",
-    "name": "Plasma",
-    "market": "加密货币",
-    "price": 0.027694944033927586,
-    "change_pct": -39.24,
+    "price": 144.80789681739014,
+    "change_pct": -15.55,
     "heat": {
      "trending_rank": 7,
      "score": 6,
-     "market_cap_rank": 176
+     "market_cap_rank": 41
     },
     "source": "CoinGecko Trending",
-    "tv_symbol": "BINANCE:XPLUSDT",
-    "tv_url": "https://www.tradingview.com/symbols/BINANCE-XPLUSDT/"
+    "tv_symbol": "BINANCE:TAOUSDT",
+    "tv_url": "https://www.tradingview.com/symbols/BINANCE-TAOUSDT/"
    },
    {
-    "code": "HYPE",
-    "name": "Hyperliquid",
+    "code": "STRK",
+    "name": "Starknet",
     "market": "加密货币",
-    "price": 58.712641871773954,
-    "change_pct": -8.76,
+    "price": 0.03919082887489768,
+    "change_pct": 21.96,
     "heat": {
      "trending_rank": 8,
      "score": 7,
-     "market_cap_rank": 11
+     "market_cap_rank": 116
     },
     "source": "CoinGecko Trending",
-    "tv_symbol": "BINANCE:HYPEUSDT",
-    "tv_url": "https://www.tradingview.com/symbols/BINANCE-HYPEUSDT/"
+    "tv_symbol": "BINANCE:STRKUSDT",
+    "tv_url": "https://www.tradingview.com/symbols/BINANCE-STRKUSDT/"
    },
    {
     "code": "ALGO",
     "name": "Algorand",
     "market": "加密货币",
-    "price": 0.10176311770953743,
-    "change_pct": 3.06,
+    "price": 0.10410601204240229,
+    "change_pct": 9.37,
     "heat": {
      "trending_rank": 9,
      "score": 8,
@@ -2479,41 +2492,56 @@
     "code": "SUI",
     "name": "Sui",
     "market": "加密货币",
-    "price": 0.5497655932138467,
-    "change_pct": -16.15,
+    "price": 0.5569208975170238,
+    "change_pct": -13.61,
     "heat": {
      "trending_rank": 10,
      "score": 9,
-     "market_cap_rank": 33
+     "market_cap_rank": 32
     },
     "source": "CoinGecko Trending",
     "tv_symbol": "BINANCE:SUIUSDT",
     "tv_url": "https://www.tradingview.com/symbols/BINANCE-SUIUSDT/"
    },
    {
-    "code": "TAO",
-    "name": "Bittensor",
+    "code": "XPL",
+    "name": "Plasma",
     "market": "加密货币",
-    "price": 142.1063092163643,
-    "change_pct": -18.9,
+    "price": 0.029654743247658356,
+    "change_pct": -34.37,
     "heat": {
      "trending_rank": 11,
      "score": 10,
-     "market_cap_rank": 43
+     "market_cap_rank": 173
     },
     "source": "CoinGecko Trending",
-    "tv_symbol": "BINANCE:TAOUSDT",
-    "tv_url": "https://www.tradingview.com/symbols/BINANCE-TAOUSDT/"
+    "tv_symbol": "BINANCE:XPLUSDT",
+    "tv_url": "https://www.tradingview.com/symbols/BINANCE-XPLUSDT/"
+   },
+   {
+    "code": "ETH",
+    "name": "Ethereum",
+    "market": "加密货币",
+    "price": 1399.916385775039,
+    "change_pct": -11.09,
+    "heat": {
+     "trending_rank": 12,
+     "score": 11,
+     "market_cap_rank": 3
+    },
+    "source": "CoinGecko Trending",
+    "tv_symbol": "BINANCE:ETHUSDT",
+    "tv_url": "https://www.tradingview.com/symbols/BINANCE-ETHUSDT/"
    },
    {
     "code": "XRP",
     "name": "XRP",
     "market": "加密货币",
-    "price": 0.7303284509341684,
-    "change_pct": -14.53,
+    "price": 0.7303037207412669,
+    "change_pct": -13.4,
     "heat": {
-     "trending_rank": 12,
-     "score": 11,
+     "trending_rank": 13,
+     "score": 12,
      "market_cap_rank": 6
     },
     "source": "CoinGecko Trending",
@@ -2521,45 +2549,31 @@
     "tv_url": "https://www.tradingview.com/symbols/BINANCE-XRPUSDT/"
    },
    {
-    "code": "COMP",
-    "name": "Compound",
+    "code": "BP",
+    "name": "Backpack",
     "market": "加密货币",
-    "price": 11.373026427401767,
-    "change_pct": -35.68,
-    "heat": {
-     "trending_rank": 13,
-     "score": 12,
-     "market_cap_rank": 207
-    },
-    "source": "CoinGecko Trending",
-    "tv_symbol": "BINANCE:COMPUSDT",
-    "tv_url": "https://www.tradingview.com/symbols/BINANCE-COMPUSDT/"
-   },
-   {
-    "code": "UNI",
-    "name": "Uniswap",
-    "market": "加密货币",
-    "price": 3.739091045385335,
-    "change_pct": -16.98,
+    "price": 0.6261785660502664,
+    "change_pct": -11.95,
     "heat": {
      "trending_rank": 14,
      "score": 13,
-     "market_cap_rank": 34
+     "market_cap_rank": 163
     },
     "source": "CoinGecko Trending",
-    "tv_symbol": "BINANCE:UNIUSDT",
-    "tv_url": "https://www.tradingview.com/symbols/BINANCE-UNIUSDT/"
+    "tv_symbol": null,
+    "tv_url": null,
+    "tv_note": "未在 Binance 找到该币种 USDT 交易对（或 TV 搜索未命中），TV 代码未核对"
    },
    {
-    "code": "QRL",
-    "name": "Quantum Resistant Ledger",
+    "code": "VVV",
+    "name": "Venice Token",
     "market": "加密货币",
-    "price": 1.4773934388638974,
-    "change_pct": -9.06,
+    "price": 21.888399138427673,
+    "change_pct": -0.92,
     "heat": {
      "trending_rank": 15,
      "score": 14,
-     "market_cap_rank": 201
+     "market_cap_rank": 58
     },
     "source": "CoinGecko Trending",
     "tv_symbol": null,
