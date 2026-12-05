@@ -117,6 +117,9 @@ SOURCES = [
     ("eia", "US EIA Today in Energy", "https://www.eia.gov/rss/todayinenergy.xml", "rss", "美国", "大宗商品", UA, 15),
     # ---- batch 2: Google News RSS (official Google aggregation, NOT original-site feeds) ----
     ("gn_ashares", "Google News A股", "https://news.google.com/rss/search?q=" + quote("A股") + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "中国", "金融市场", BROWSER_UA, 20),
+    ("cls_telegraph", "财联社电报", "https://rsshub.liumingye.cn/cls/telegraph", "rss", "中国", "金融市场", BROWSER_UA, 20),
+    ("yicai_latest", "第一财经", "https://rsshub.liumingye.cn/yicai/latest", "rss", "中国", "金融市场", BROWSER_UA, 30),
+    ("nbd_daily", "每日经济新闻", "https://rsshub.liumingye.cn/nbd/daily", "rss", "中国", "金融市场", BROWSER_UA, 20),
     ("gn_hkshares", "Google News 港股", "https://news.google.com/rss/search?q=" + quote("港股 恒生") + "&hl=zh-CN&gl=HK&ceid=HK:zh-Hant", "rss", "港台日韩", "金融市场", BROWSER_UA, 20),
     ("gn_usshares", "Google News 美股", "https://news.google.com/rss/search?q=" + quote("美股 纳斯达克") + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "美国", "金融市场", BROWSER_UA, 20),
     ("gn_commodities", "Google News 黄金原油", "https://news.google.com/rss/search?q=" + quote("黄金 原油 价格") + "&hl=zh-CN&gl=CN&ceid=CN:zh-Hans", "rss", "全球", "大宗商品", BROWSER_UA, 20),
