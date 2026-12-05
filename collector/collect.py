@@ -932,6 +932,84 @@ def collect_jin10():
         return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
 
 
+def collect_bilibili_trending():
+    key, name, t0 = "bilibili_trending", "B站热搜", time.time()
+    try:
+        d = fetch_json("https://app.bilibili.com/x/v2/search/trending/ranking", BROWSER_UA)
+        if d.get("code") != 0:
+            raise ValueError(f"bilibili code={d.get('code')}")
+        out = []
+        for i, e in enumerate((d.get("data") or {}).get("list", [])[:20]):
+            word = e.get("show_name") or e.get("keyword") or ""
+            kw = e.get("keyword") or word
+            if not word:
+                continue
+            out.append(mk(key, name, "中国", "热榜", word,
+                          "https://search.bilibili.com/all?keyword=" + quote(kw),
+                          "", "", rank=i + 1))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_trends24(slug, region):
+    key, name, t0 = f"trends24_{slug.replace('-', '_')}", f"X趋势 Trends24 {slug}", time.time()
+    try:
+        page = "https://trends24.in/" if slug == "worldwide" else f"https://trends24.in/{slug}/"
+        raw = fetch(page, BROWSER_UA).decode("utf-8", "replace")
+        block = re.search(r'<div class=list-container>(.*?)</ol>', raw, re.S)
+        if not block:
+            raise ValueError("trend list not found")
+        seg = block.group(1)
+        ts = re.search(r'data-timestamp=([\d.]+)', seg)
+        published = ts_to_iso(float(ts.group(1))) if ts else ""
+        out = []
+        for i, m in enumerate(re.finditer(
+                r'<a href="(https://twitter\.com/search\?q=[^"]+)" class=trend-link>(.*?)</a>'
+                r'(?:<span class=tweet-count data-count=(\d+)>)?', seg, re.S)):
+            title = clean(m.group(2))
+            if not title:
+                continue
+            heat = int(m.group(3)) if m.group(3) else None
+            out.append(mk(key, name, region, "热榜", title, m.group(1),
+                          "X（Twitter）趋势，Trends24 二手查看器口径", published,
+                          rank=i + 1, heat=heat))
+            if len(out) >= 20:
+                break
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_github_trending():
+    key, name, t0 = "github_trending", "GitHub Trending 开源榜", time.time()
+    try:
+        raw = fetch("https://github.com/trending?since=daily", BROWSER_UA).decode("utf-8", "replace")
+        out = []
+        for art in re.findall(r'<article class="Box-row">(.*?)</article>', raw, re.S):
+            m = re.search(r'lh-condensed[^>]*>\s*<a[^>]*href="/([^"/]+/[^"/]+)"', art)
+            if not m:
+                continue
+            repo = m.group(1)
+            desc = re.search(r'<p class="col-9[^"]*">(.*?)</p>', art, re.S)
+            lang = re.search(r'itemprop="programmingLanguage">(.*?)<', art)
+            stars = re.search(r'([\d,]+) stars today', art)
+            parts = []
+            if lang:
+                parts.append(f"语言 {clean(lang.group(1))}")
+            if stars:
+                parts.append(f"今日 +{stars.group(1)} stars")
+            out.append(mk(key, name, "全球", "科技/社区", repo,
+                          f"https://github.com/{repo}",
+                          (clean(desc.group(1)) if desc else "") + ("｜" + "｜".join(parts) if parts else ""),
+                          "", rank=len(out) + 1))
+            if len(out) >= 25:
+                break
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
 def collect_sina_roll():
     key, name, t0 = "sina_roll", "新浪财经滚动", time.time()
     try:
@@ -955,7 +1033,11 @@ CUSTOM = [collect_hn, collect_baidu, collect_weibo, collect_tieba, collect_touti
           collect_em_ann, collect_sse_ann, collect_cninfo, collect_szse_ann,
           collect_hkex_ann, collect_edgar_fts, collect_nasdaq_calendar,
           lambda: collect_wscn("a-stock-channel"), lambda: collect_wscn("us-stock-channel"),
-          collect_jin10, collect_sina_roll]
+          collect_jin10, collect_sina_roll, collect_bilibili_trending,
+          lambda: collect_trends24("united-states", "美国"),
+          lambda: collect_trends24("japan", "港台日韩"),
+          lambda: collect_trends24("worldwide", "全球"),
+          collect_github_trending]
 CUSTOM += [lambda g=g, r=r: collect_gtrends(g, r) for g, r in GT_GEOS]
 
 

@@ -197,6 +197,9 @@ TV 搜索核对主上市交易所，未核对者 tv_symbol=null + 图表页直�
 | 知乎热榜 | API api.zhihu.com/topstory/hot-lists/total | ✅ 30 | ✅ | 中国 | 带「万热度」文本（此前登录墙结论已过时，公开 API 现可跑） |
 | 百度贴吧热议 | API tieba.baidu.com/hottopic/browse/topicList | ✅ 30 | ✅ | 中国 | 带讨论数 |
 | B站热门 | API api.bilibili.com/x/web-interface/popular（需 Referer） | ✅ 50 | ✅ | 中国 | 带播放量 |
+| B站热搜 | API app.bilibili.com/x/v2/search/trending/ranking | ✅ 20（2026-12-05 本地实测） | 待 GitHub 环境验证 | 中国 | 搜索热词榜，与热门视频榜互补 |
+| X趋势（Trends24 美国/日本/全球） | HTML 解析 trends24.in | ✅ 各 20（2026-12-05 本地实测） | 待 GitHub 环境验证 | 美国/港台日韩/全球 | 二手查看器口径，带推文量；X 原站云端 403 的趋势平替 |
+| GitHub Trending 开源榜 | HTML 解析 github.com/trending?since=daily | ✅ 11（2026-12-05 本地实测，页面当日条数） | 待 GitHub 环境验证 | 全球 | 仓库名+简介+语言+今日新增 stars |
 | Google Trends（US/JP/TW/HK/GB/DE） | RSS trends.google.com/trending/rss | ✅ 各 10 | ✅ | 分地区 | 带搜索量级 |
 | Hacker News | API hacker-news.firebaseio.com | ✅ 30 | ✅ | 全球 | 带分数 |
 | Stocktwits / ApeWisdom | API | ✅ 30/30 | ✅ | 美国 | 投资者情绪 |
@@ -204,6 +207,8 @@ TV 搜索核对主上市交易所，未核对者 tv_symbol=null + 图表页直�
 | Mastodon Trending | API mastodon.social/api/v1/trends/tags | ✅ 20 | ✅ | 全球 | 带使用次数 |
 | 维基百科中文热文 | API wikimedia.org/api/rest_v1/metrics/pageviews/top/zh.wikipedia | ✅ 25 | ✅ | 中国 | 昨日浏览量排行（已过滤功能页） |
 | X（原站）/ Reddit 正文 | — | 云端 403 / 正文被拦 | ❌ | 全球 | **缺口：Muse 侧替代组合（TwStalker/ApeWisdom 等），不硬搬** |
+| 抖音热搜 | 官方接口需签名；DailyHotApi 公共实例断连；RSSHub 无该路由（2026-12-05 复测） | ❌ | ❌ | 中国 | 暂无可用公开口径，待新路线 |
+| 小红书热搜 / 微信热搜 | 官方均不公开热搜榜（仅付费数据商/不开放） | ❌ | ❌ | 中国 | 无免费公开口径，不接入 |
 | 抖音热榜 | API 需签名参数 | 放弃 | ❌ | 中国 | **缺口：Muse 侧实时浏览器** |
 
 ### 文化娱乐 / 体育 / 科学（低热度高价值雷达）
