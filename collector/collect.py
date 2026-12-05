@@ -875,13 +875,84 @@ def collect_nasdaq_calendar():
         return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
 
 
+def collect_wscn(channel):
+    conf = {
+        "a-stock-channel": ("wscn_astock", "华尔街见闻A股快讯", "中国", "金融市场"),
+        "us-stock-channel": ("wscn_usstock", "华尔街见闻美股快讯", "美国", "金融市场"),
+    }
+    key, name, region, category = conf[channel]
+    t0 = time.time()
+    try:
+        d = fetch_json(f"https://api-one-wscn.awtmt.com/apiv1/content/lives?channel={channel}&limit=20", BROWSER_UA)
+        out = []
+        for e in (d.get("data") or {}).get("items", [])[:20]:
+            body = clean(e.get("content_text") or "")
+            title = clean(e.get("title") or "").rstrip("#").strip()
+            if not title:
+                title = body[:80]
+            if not title or not e.get("uri"):
+                continue
+            out.append(mk(key, name, region, category, title, e["uri"], body,
+                          ts_to_iso(e.get("display_time"))))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_jin10():
+    key, name, t0 = "jin10", "金十数据快讯", time.time()
+    try:
+        raw = fetch("https://www.jin10.com/flash_newest.js", BROWSER_UA).decode("utf-8", "replace").strip()
+        raw = re.sub(r"^var newest =\s*", "", raw).rstrip(";")
+        arr = json.loads(raw)
+        bj = timezone(timedelta(hours=8))
+        out = []
+        for e in arr:
+            data = e.get("data") or {}
+            content = clean(data.get("content") or "")
+            if not content or not re.search(r"[\u4e00-\u9fff]", content):
+                continue  # skip English duplicate flashes
+            m = re.match(r"【(.+?)】", content)
+            title = m.group(1) if m else content[:60]
+            published = ""
+            try:
+                published = datetime.strptime(e.get("time", ""), "%Y-%m-%d %H:%M:%S").replace(tzinfo=bj).astimezone(timezone.utc).isoformat()
+            except Exception:
+                pass
+            out.append(mk(key, name, "全球", "政策宏观", title,
+                          data.get("source_link") or "https://www.jin10.com/",
+                          content, published))
+            if len(out) >= 25:
+                break
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
+def collect_sina_roll():
+    key, name, t0 = "sina_roll", "新浪财经滚动", time.time()
+    try:
+        d = fetch_json("https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2516&num=30&page=1", BROWSER_UA)
+        out = []
+        for e in (d.get("result") or {}).get("data", [])[:30]:
+            if not e.get("title") or not e.get("url"):
+                continue
+            out.append(mk(key, name, "全球", "金融市场", e["title"], e["url"],
+                          e.get("intro") or e.get("summary") or "", ts_to_iso(e.get("ctime"))))
+        return status(key, name, t0, out)
+    except Exception as e:
+        return status(key, name, t0, [], f"{type(e).__name__}: {e}"[:300])
+
+
 CUSTOM = [collect_hn, collect_baidu, collect_weibo, collect_tieba, collect_toutiao,
           collect_zhihu, lambda: collect_bilibili("popular"),
           collect_stocktwits, collect_apewisdom, collect_coingecko, collect_defillama,
           collect_ff_calendar, collect_fng, collect_bluesky, collect_mastodon, collect_wikimedia,
           lambda: collect_em_reports(0), lambda: collect_em_reports(1),
           collect_em_ann, collect_sse_ann, collect_cninfo, collect_szse_ann,
-          collect_hkex_ann, collect_edgar_fts, collect_nasdaq_calendar]
+          collect_hkex_ann, collect_edgar_fts, collect_nasdaq_calendar,
+          lambda: collect_wscn("a-stock-channel"), lambda: collect_wscn("us-stock-channel"),
+          collect_jin10, collect_sina_roll]
 CUSTOM += [lambda g=g, r=r: collect_gtrends(g, r) for g, r in GT_GEOS]
 
 

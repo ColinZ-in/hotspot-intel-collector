@@ -24,6 +24,10 @@
 | 上交所公告 API | API | query.sse.com.cn/security/stock/queryCompanyBulletin.do | ✅ 25 条 | ✅ | 中国 | 近 7 日沪市公告，链接为官方 PDF |
 | 深交所公告 API | API(POST) | szse.cn/api/disc/announcement/annList | ✅ 30 条（首测超时、复测跑通） | ✅ | 中国 | AKShare 同款官方接口 |
 | Google News A股 | RSS | news.google.com/rss/search?q=A股 | ✅ 20 条 | ✅ | 中国 | Google 聚合口径、非原站直供 |
+| 华尔街见闻A股快讯 | JSON API | api-one-wscn.awtmt.com/apiv1/content/lives?channel=a-stock-channel | ✅ 17 条（2026-12-05 本地实测） | 待 GitHub 环境验证 | 中国 | 金融市场直供快讯，与 GN A股并列 |
+| 华尔街见闻美股快讯 | JSON API | api-one-wscn.awtmt.com/apiv1/content/lives?channel=us-stock-channel | ✅ 20 条（2026-12-05 本地实测） | 待 GitHub 环境验证 | 美国 | 金融市场直供快讯 |
+| 金十数据快讯 | JS 数据文件 | jin10.com/flash_newest.js | ✅ 25 条（2026-12-05 本地实测，已滤英文重复条） | 待 GitHub 环境验证 | 全球 | 政策宏观快讯 |
+| 新浪财经滚动 | JSON API | feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2516 | ✅ 30 条（2026-12-05 本地实测） | 待 GitHub 环境验证 | 全球 | 股票滚动，含 A股/美股混合内容，按全球口径入池 |
 | 龙虎榜/两融/北向 | — | AKShare 需非标准库依赖且上游为东财接口 | 未纳入 | ❌ | 中国 | **缺口：Muse 侧（AKShare）**（公告缺口第二批已补上） |
 
 ### 股市 · 美股
@@ -238,6 +242,9 @@ TV 搜索核对主上市交易所，未核对者 tv_symbol=null + 图表页直�
 | RSSHub 公共实例 | rsshub.app（东财研报/财联社/华尔街见闻/雪球/知乎日报/36氪等 8 路由） | 本地全部 403 或断连，且此前有 X 路由 404 记录；第三方公共实例不稳定，不纳入（第二批实测） |
 | 投行官网直供 feed | goldmansachs.com / morganstanley.com / jpmorgan.com / blackrock.com / schwab.com 的 /feed、/insights/feed 等；fidelity.com、ubs.com 同类路径 | 前者全 404 且官网页面无 RSS link 标签，后者 403/返回网页——官网无公开 RSS；改由 Google News site: 查询覆盖（第二批实测） |
 | StockAnalysis RSS | stockanalysis.com/feed/ 与 /rss/ | 均 404，无公开 RSS/API（评级页维持 Muse 侧网页层） |
+| 财联社电报 | cls.cn/nodeapi/telegraphList、updateTelegraphList | 均 404，新版接口需签名参数（2026-12-05 实测），裸调不可用，排除 |
+| 东方财富快讯 | np-listapi.eastmoney.com getFastNewsList | 参数组合实测均返回 0 条（2026-12-05），不可用，排除（东财研报/公告接口不受影响） |
+| 网易财经/第一财经/每日经济新闻 RSS | money.163.com、yicai.com、nbd.com.cn 的 /rss 路径 | 均 404，无公开 RSS（2026-12-05 实测），排除 |
 | LSE RNS 监管公告 | londonstockexchange.com/news/rss 等；investegate.co.uk/Rss.aspx | LSE 路径 404、未找到公开 feed；Investegate 返回 HTML 首页冒充 feed，排除 |
 | 发现报告 fxbaogao | fxbaogao.com / api.fxbaogao.com 猜测接口 | 站点为 Next.js 应用、猜测接口 404，未找到公开列表接口；研报层由东财 API 覆盖 |
 | 同花顺研报页 | data.10jqka.com.cn/financial/yypp/ | 404；慧博 hibor 为登录制——国内研报聚合以东财 API 为准 |
