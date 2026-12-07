@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-07T10:05:49.617739+00:00",
- "generated_at_beijing": "2026-12-07T18:05:49.617739+08:00",
- "collector_seconds": 76.62,
+ "generated_at": "2026-12-07T11:05:38.714358+00:00",
+ "generated_at_beijing": "2026-12-07T19:05:38.714358+08:00",
+ "collector_seconds": 36.27,
  "source_status": {
   "em_sectors": {
    "name": "东方财富板块 clist",
-   "ok": false,
-   "count": 0,
-   "error": "RuntimeError: all EM mirrors failed after retries: HTTP Error 502: Bad Gateway",
-   "seconds": 72.2
+   "ok": true,
+   "count": 40,
+   "error": "",
+   "seconds": 32.62
   },
   "sina_us_sectors": {
    "name": "新浪 SPDR 板块 ETF",
    "ok": true,
    "count": 11,
    "error": "",
-   "seconds": 1.13
+   "seconds": 0.46
   },
   "jp_sectors_topix17": {
    "name": "日本 TOPIX-17 行业ETF（Yahoo）",
    "ok": true,
    "count": 17,
    "error": "",
-   "seconds": 0.18
+   "seconds": 0.35
   },
   "kr_sectors": {
    "name": "韩国行业板块（Naver 업종）",
@@ -36,23 +36,592 @@
    "ok": true,
    "count": 19,
    "error": "",
-   "seconds": 0.21
+   "seconds": 0.38
   },
   "coingecko_categories": {
    "name": "CoinGecko 板块分类",
    "ok": true,
    "count": 25,
    "error": "",
-   "seconds": 0.03
+   "seconds": 0.08
   }
  },
  "markets": {
   "A股": {
-   "source": "东方财富板块 clist",
-   "note": "failed: all EM mirrors failed after retries: HTTP Error 502: Bad Gateway",
-   "sectors": [],
-   "top1": null,
-   "ok": false
+   "source": "东方财富行业板块（push2.eastmoney.com）",
+   "note": "东财 BK 板块在 TradingView 无对应代码，板块条目 tv_symbol 为 null；领涨股已附 TV 链接（leader_tv_url）",
+   "sectors": [
+    {
+     "name": "人力资源服务",
+     "code": "BK1568",
+     "change_pct": 6.58,
+     "turnover": 336917385.0,
+     "main_net_inflow": 37596899.0,
+     "leader": "科锐国际",
+     "leader_code": "300662",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300662",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300662/",
+     "rank": 1
+    },
+    {
+     "name": "白酒Ⅲ",
+     "code": "BK1575",
+     "change_pct": 4.22,
+     "turnover": 23510178174.0,
+     "main_net_inflow": 1618097152.0,
+     "leader": "金徽酒",
+     "leader_code": "603919",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:603919",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-603919/",
+     "rank": 2
+    },
+    {
+     "name": "白酒Ⅱ",
+     "code": "BK1277",
+     "change_pct": 4.22,
+     "turnover": 23510178174.0,
+     "main_net_inflow": 1618097152.0,
+     "leader": "金徽酒",
+     "leader_code": "603919",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:603919",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-603919/",
+     "rank": 3
+    },
+    {
+     "name": "医美服务",
+     "code": "BK1499",
+     "change_pct": 4.09,
+     "turnover": 315465791.0,
+     "main_net_inflow": 53645493.0,
+     "leader": "朗姿股份",
+     "leader_code": "002612",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:002612",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-002612/",
+     "rank": 4
+    },
+    {
+     "name": "餐饮",
+     "code": "BK1559",
+     "change_pct": 3.79,
+     "turnover": 302805373.0,
+     "main_net_inflow": 87254425.0,
+     "leader": "西安饮食",
+     "leader_code": "000721",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:000721",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-000721/",
+     "rank": 5
+    },
+    {
+     "name": "冰洗",
+     "code": "BK1449",
+     "change_pct": 3.44,
+     "turnover": 2574994433.0,
+     "main_net_inflow": 122463696.0,
+     "leader": "长虹美菱",
+     "leader_code": "000521",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:000521",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-000521/",
+     "rank": 6
+    },
+    {
+     "name": "品牌化妆品",
+     "code": "BK1498",
+     "change_pct": 3.39,
+     "turnover": 1200799613.0,
+     "main_net_inflow": 54347734.0,
+     "leader": "丸美生物",
+     "leader_code": "603983",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:603983",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-603983/",
+     "rank": 7
+    },
+    {
+     "name": "酒店餐饮",
+     "code": "BK1271",
+     "change_pct": 3.04,
+     "turnover": 1350102993.0,
+     "main_net_inflow": 116427641.0,
+     "leader": "西安饮食",
+     "leader_code": "000721",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:000721",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-000721/",
+     "rank": 8
+    },
+    {
+     "name": "防水材料",
+     "code": "BK1465",
+     "change_pct": 3.03,
+     "turnover": 932805267.0,
+     "main_net_inflow": 83680092.0,
+     "leader": "东方雨虹",
+     "leader_code": "002271",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:002271",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-002271/",
+     "rank": 9
+    },
+    {
+     "name": "啤酒",
+     "code": "BK1577",
+     "change_pct": 2.98,
+     "turnover": 2651471825.0,
+     "main_net_inflow": -95522385.0,
+     "leader": "重庆啤酒",
+     "leader_code": "600132",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:600132",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-600132/",
+     "rank": 10
+    },
+    {
+     "name": "软饮料",
+     "code": "BK1586",
+     "change_pct": 2.95,
+     "turnover": 2775202483.0,
+     "main_net_inflow": 86774992.0,
+     "leader": "东鹏饮料",
+     "leader_code": "605499",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:605499",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-605499/",
+     "rank": 11
+    },
+    {
+     "name": "医院",
+     "code": "BK1601",
+     "change_pct": 2.93,
+     "turnover": 5622137436.0,
+     "main_net_inflow": 754752528.0,
+     "leader": "澳洋健康",
+     "leader_code": "002172",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:002172",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-002172/",
+     "rank": 12
+    },
+    {
+     "name": "非白酒",
+     "code": "BK1279",
+     "change_pct": 2.91,
+     "turnover": 4509440438.0,
+     "main_net_inflow": 116500608.0,
+     "leader": "会稽山",
+     "leader_code": "601579",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:601579",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-601579/",
+     "rank": 13
+    },
+    {
+     "name": "其他酒类",
+     "code": "BK1578",
+     "change_pct": 2.87,
+     "turnover": 1857968612.0,
+     "main_net_inflow": 212022972.0,
+     "leader": "会稽山",
+     "leader_code": "601579",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:601579",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-601579/",
+     "rank": 14
+    },
+    {
+     "name": "资产管理",
+     "code": "BK1364",
+     "change_pct": 2.65,
+     "turnover": 191585220.0,
+     "main_net_inflow": -3116637.0,
+     "leader": "四川双马",
+     "leader_code": "000935",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:000935",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-000935/",
+     "rank": 15
+    },
+    {
+     "name": "彩电",
+     "code": "BK1453",
+     "change_pct": 2.64,
+     "turnover": 9374667260.0,
+     "main_net_inflow": -638634640.0,
+     "leader": "四川长虹",
+     "leader_code": "600839",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:600839",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-600839/",
+     "rank": 16
+    },
+    {
+     "name": "饮料乳品",
+     "code": "BK1282",
+     "change_pct": 2.59,
+     "turnover": 9757415707.0,
+     "main_net_inflow": 528440800.0,
+     "leader": "贝因美",
+     "leader_code": "002570",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:002570",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-002570/",
+     "rank": 17
+    },
+    {
+     "name": "涂料",
+     "code": "BK1469",
+     "change_pct": 2.55,
+     "turnover": 273742443.0,
+     "main_net_inflow": 19726421.0,
+     "leader": "三棵树",
+     "leader_code": "603737",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:603737",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-603737/",
+     "rank": 18
+    },
+    {
+     "name": "酒店",
+     "code": "BK1560",
+     "change_pct": 2.53,
+     "turnover": 1047297619.0,
+     "main_net_inflow": 29173216.0,
+     "leader": "首旅酒店",
+     "leader_code": "600258",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:600258",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-600258/",
+     "rank": 19
+    },
+    {
+     "name": "线下药店",
+     "code": "BK1606",
+     "change_pct": 2.52,
+     "turnover": 2173661926.0,
+     "main_net_inflow": 46752252.0,
+     "leader": "老百姓",
+     "leader_code": "603883",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:603883",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-603883/",
+     "rank": 20
+    },
+    {
+     "name": "黄金",
+     "code": "BK1617",
+     "change_pct": 2.46,
+     "turnover": 9689899827.0,
+     "main_net_inflow": 379563840.0,
+     "leader": "晓程科技",
+     "leader_code": "300139",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300139",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300139/",
+     "rank": 21
+    },
+    {
+     "name": "乳品",
+     "code": "BK1585",
+     "change_pct": 2.45,
+     "turnover": 6982213223.0,
+     "main_net_inflow": 441665776.0,
+     "leader": "贝因美",
+     "leader_code": "002570",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:002570",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-002570/",
+     "rank": 22
+    },
+    {
+     "name": "化妆品",
+     "code": "BK1252",
+     "change_pct": 2.43,
+     "turnover": 1528440778.0,
+     "main_net_inflow": 44620562.0,
+     "leader": "丸美生物",
+     "leader_code": "603983",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:603983",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-603983/",
+     "rank": 23
+    },
+    {
+     "name": "超市",
+     "code": "BK1552",
+     "change_pct": 2.38,
+     "turnover": 1818840723.0,
+     "main_net_inflow": 82167110.0,
+     "leader": "家家悦",
+     "leader_code": "603708",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:603708",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-603708/",
+     "rank": 24
+    },
+    {
+     "name": "白色家电",
+     "code": "BK1239",
+     "change_pct": 2.34,
+     "turnover": 8127803287.0,
+     "main_net_inflow": 489392240.0,
+     "leader": "长虹美菱",
+     "leader_code": "000521",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:000521",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-000521/",
+     "rank": 25
+    },
+    {
+     "name": "保健品",
+     "code": "BK1579",
+     "change_pct": 2.32,
+     "turnover": 882538115.0,
+     "main_net_inflow": -22604715.0,
+     "leader": "青海春天",
+     "leader_code": "600381",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:600381",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-600381/",
+     "rank": 26
+    },
+    {
+     "name": "食品饮料",
+     "code": "BK0438",
+     "change_pct": 2.21,
+     "turnover": 49690424141.0,
+     "main_net_inflow": 2008878848.0,
+     "leader": "会稽山",
+     "leader_code": "601579",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:601579",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-601579/",
+     "rank": 27
+    },
+    {
+     "name": "贵金属",
+     "code": "BK0732",
+     "change_pct": 2.19,
+     "turnover": 13286836150.0,
+     "main_net_inflow": 478596464.0,
+     "leader": "晓程科技",
+     "leader_code": "300139",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300139",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300139/",
+     "rank": 28
+    },
+    {
+     "name": "成品家居",
+     "code": "BK1537",
+     "change_pct": 2.16,
+     "turnover": 1670996957.0,
+     "main_net_inflow": -10112021.0,
+     "leader": "麒盛科技",
+     "leader_code": "603610",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:603610",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-603610/",
+     "rank": 29
+    },
+    {
+     "name": "核力发电",
+     "code": "BK1376",
+     "change_pct": 2.13,
+     "turnover": 3283628938.0,
+     "main_net_inflow": 125397088.0,
+     "leader": "中国广核",
+     "leader_code": "003816",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:003816",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-003816/",
+     "rank": 30
+    },
+    {
+     "name": "元件",
+     "code": "BK0459",
+     "change_pct": -4.86,
+     "turnover": 78206941451.0,
+     "main_net_inflow": -7019001856.0,
+     "leader": "ST惠伦",
+     "leader_code": "300460",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300460",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300460/",
+     "rank": 31
+    },
+    {
+     "name": "航天装备Ⅱ",
+     "code": "BK1232",
+     "change_pct": -5.23,
+     "turnover": 3478097500.0,
+     "main_net_inflow": -241812640.0,
+     "leader": "中国卫通",
+     "leader_code": "601698",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:601698",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-601698/",
+     "rank": 32
+    },
+    {
+     "name": "航天装备Ⅲ",
+     "code": "BK1385",
+     "change_pct": -5.23,
+     "turnover": 3478097500.0,
+     "main_net_inflow": -241812640.0,
+     "leader": "中国卫通",
+     "leader_code": "601698",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:601698",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-601698/",
+     "rank": 33
+    },
+    {
+     "name": "印制电路板",
+     "code": "BK1340",
+     "change_pct": -5.37,
+     "turnover": 67554866021.0,
+     "main_net_inflow": -6322511360.0,
+     "leader": "协和电子",
+     "leader_code": "605258",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SSE:605258",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SSE-605258/",
+     "rank": 34
+    },
+    {
+     "name": "电子化学品Ⅱ",
+     "code": "BK1039",
+     "change_pct": -5.39,
+     "turnover": 19255252419.0,
+     "main_net_inflow": -811890800.0,
+     "leader": "濮阳惠成",
+     "leader_code": "300481",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300481",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300481/",
+     "rank": 35
+    },
+    {
+     "name": "电子化学品Ⅲ",
+     "code": "BK1332",
+     "change_pct": -5.39,
+     "turnover": 19255252419.0,
+     "main_net_inflow": -811890800.0,
+     "leader": "濮阳惠成",
+     "leader_code": "300481",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300481",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300481/",
+     "rank": 36
+    },
+    {
+     "name": "民爆制品",
+     "code": "BK1427",
+     "change_pct": -6.12,
+     "turnover": 4111808574.0,
+     "main_net_inflow": -241850400.0,
+     "leader": "广东宏大",
+     "leader_code": "002683",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:002683",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-002683/",
+     "rank": 37
+    },
+    {
+     "name": "光学元件",
+     "code": "BK1334",
+     "change_pct": -6.19,
+     "turnover": 14784287113.0,
+     "main_net_inflow": -636093696.0,
+     "leader": "光智科技",
+     "leader_code": "300489",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300489",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300489/",
+     "rank": 38
+    },
+    {
+     "name": "视频媒体",
+     "code": "BK1296",
+     "change_pct": -7.36,
+     "turnover": 2104652926.0,
+     "main_net_inflow": -182310241.0,
+     "leader": "芒果超媒",
+     "leader_code": "300413",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300413",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300413/",
+     "rank": 39
+    },
+    {
+     "name": "教育运营及其他",
+     "code": "BK1556",
+     "change_pct": -8.51,
+     "turnover": 269885312.0,
+     "main_net_inflow": -34113399.0,
+     "leader": "ST豆神",
+     "leader_code": "300010",
+     "tv_symbol": null,
+     "tv_url": null,
+     "leader_tv_symbol": "SZSE:300010",
+     "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300010/",
+     "rank": 40
+    }
+   ],
+   "top1": {
+    "name": "人力资源服务",
+    "change_pct": 6.58,
+    "leader": "科锐国际",
+    "leader_code": "300662",
+    "leader_tv_symbol": "SZSE:300662",
+    "leader_tv_url": "https://www.tradingview.com/symbols/SZSE-300662/"
+   },
+   "ok": true,
+   "concept_sectors": []
   },
   "美股": {
    "source": "新浪行情 SPDR 板块 ETF（Select Sector SPDR）",
@@ -462,69 +1031,69 @@
      "rank": 1
     },
     {
-     "name": "媒体",
-     "en_name": "Media",
-     "symbol": "EXH6",
-     "yahoo_symbol": "EXH6.DE",
-     "price": 35.525,
-     "change_pct": 0.47,
-     "tv_symbol": "XETR:EXH6",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH6/",
-     "rank": 2
-    },
-    {
-     "name": "个人与家庭用品",
-     "en_name": "Personal & Household Goods",
-     "symbol": "EXH7",
-     "yahoo_symbol": "EXH7.DE",
-     "price": 99.55,
-     "change_pct": 0.37,
-     "tv_symbol": "XETR:EXH7",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH7/",
-     "rank": 3
-    },
-    {
      "name": "保险",
      "en_name": "Insurance",
      "symbol": "EXH5",
      "yahoo_symbol": "EXH5.DE",
-     "price": 58.17,
-     "change_pct": 0.35,
+     "price": 58.28,
+     "change_pct": 0.53,
      "tv_symbol": "XETR:EXH5",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXH5/",
-     "rank": 4
-    },
-    {
-     "name": "食品饮料",
-     "en_name": "Food & Beverage",
-     "symbol": "EXH3",
-     "yahoo_symbol": "EXH3.DE",
-     "price": 72.57,
-     "change_pct": 0.35,
-     "tv_symbol": "XETR:EXH3",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH3/",
-     "rank": 5
+     "rank": 2
     },
     {
      "name": "石油天然气",
      "en_name": "Oil & Gas",
      "symbol": "EXH1",
      "yahoo_symbol": "EXH1.DE",
-     "price": 56.33,
-     "change_pct": 0.28,
+     "price": 56.4,
+     "change_pct": 0.41,
      "tv_symbol": "XETR:EXH1",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXH1/",
+     "rank": 3
+    },
+    {
+     "name": "旅游与休闲",
+     "en_name": "Travel & Leisure",
+     "symbol": "EXV9",
+     "yahoo_symbol": "EXV9.DE",
+     "price": 27.265,
+     "change_pct": 0.41,
+     "tv_symbol": "XETR:EXV9",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXV9/",
+     "rank": 4
+    },
+    {
+     "name": "个人与家庭用品",
+     "en_name": "Personal & Household Goods",
+     "symbol": "EXH7",
+     "yahoo_symbol": "EXH7.DE",
+     "price": 99.58,
+     "change_pct": 0.4,
+     "tv_symbol": "XETR:EXH7",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH7/",
+     "rank": 5
+    },
+    {
+     "name": "公用事业",
+     "en_name": "Utilities",
+     "symbol": "EXH9",
+     "yahoo_symbol": "EXH9.DE",
+     "price": 61.32,
+     "change_pct": 0.34,
+     "tv_symbol": "XETR:EXH9",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH9/",
      "rank": 6
     },
     {
-     "name": "银行",
-     "en_name": "Banks",
-     "symbol": "EXV1",
-     "yahoo_symbol": "EXV1.DE",
-     "price": 38.02,
-     "change_pct": 0.17,
-     "tv_symbol": "XETR:EXV1",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXV1/",
+     "name": "化工",
+     "en_name": "Chemicals",
+     "symbol": "EXV7",
+     "yahoo_symbol": "EXV7.DE",
+     "price": 139.64,
+     "change_pct": 0.32,
+     "tv_symbol": "XETR:EXV7",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXV7/",
      "rank": 7
     },
     {
@@ -532,76 +1101,76 @@
      "en_name": "Real Estate",
      "symbol": "EXI5",
      "yahoo_symbol": "EXI5.DE",
-     "price": 13.898,
-     "change_pct": 0.16,
+     "price": 13.92,
+     "change_pct": 0.32,
      "tv_symbol": "XETR:EXI5",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXI5/",
      "rank": 8
-    },
-    {
-     "name": "旅游与休闲",
-     "en_name": "Travel & Leisure",
-     "symbol": "EXV9",
-     "yahoo_symbol": "EXV9.DE",
-     "price": 27.19,
-     "change_pct": 0.13,
-     "tv_symbol": "XETR:EXV9",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXV9/",
-     "rank": 9
-    },
-    {
-     "name": "公用事业",
-     "en_name": "Utilities",
-     "symbol": "EXH9",
-     "yahoo_symbol": "EXH9.DE",
-     "price": 61.17,
-     "change_pct": 0.1,
-     "tv_symbol": "XETR:EXH9",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH9/",
-     "rank": 10
     },
     {
      "name": "零售",
      "en_name": "Retail",
      "symbol": "EXH8",
      "yahoo_symbol": "EXH8.DE",
-     "price": 49.445,
-     "change_pct": 0.06,
+     "price": 49.57,
+     "change_pct": 0.31,
      "tv_symbol": "XETR:EXH8",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXH8/",
+     "rank": 9
+    },
+    {
+     "name": "食品饮料",
+     "en_name": "Food & Beverage",
+     "symbol": "EXH3",
+     "yahoo_symbol": "EXH3.DE",
+     "price": 72.54,
+     "change_pct": 0.3,
+     "tv_symbol": "XETR:EXH3",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH3/",
+     "rank": 10
+    },
+    {
+     "name": "媒体",
+     "en_name": "Media",
+     "symbol": "EXH6",
+     "yahoo_symbol": "EXH6.DE",
+     "price": 35.45,
+     "change_pct": 0.25,
+     "tv_symbol": "XETR:EXH6",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH6/",
      "rank": 11
-    },
-    {
-     "name": "化工",
-     "en_name": "Chemicals",
-     "symbol": "EXV7",
-     "yahoo_symbol": "EXV7.DE",
-     "price": 139.26,
-     "change_pct": 0.04,
-     "tv_symbol": "XETR:EXV7",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXV7/",
-     "rank": 12
-    },
-    {
-     "name": "电信",
-     "en_name": "Telecommunications",
-     "symbol": "EXV2",
-     "yahoo_symbol": "EXV2.DE",
-     "price": 26.785,
-     "change_pct": 0.04,
-     "tv_symbol": "XETR:EXV2",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXV2/",
-     "rank": 13
     },
     {
      "name": "建筑与材料",
      "en_name": "Construction & Materials",
      "symbol": "EXV8",
      "yahoo_symbol": "EXV8.DE",
-     "price": 89.6,
-     "change_pct": 0.0,
+     "price": 89.68,
+     "change_pct": 0.09,
      "tv_symbol": "XETR:EXV8",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXV8/",
+     "rank": 12
+    },
+    {
+     "name": "银行",
+     "en_name": "Banks",
+     "symbol": "EXV1",
+     "yahoo_symbol": "EXV1.DE",
+     "price": 37.985,
+     "change_pct": 0.08,
+     "tv_symbol": "XETR:EXV1",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXV1/",
+     "rank": 13
+    },
+    {
+     "name": "金融服务",
+     "en_name": "Financial Services",
+     "symbol": "EXH2",
+     "yahoo_symbol": "EXH2.DE",
+     "price": 96.65,
+     "change_pct": 0.06,
+     "tv_symbol": "XETR:EXH2",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH2/",
      "rank": 14
     },
     {
@@ -609,32 +1178,32 @@
      "en_name": "Basic Resources",
      "symbol": "EXV6",
      "yahoo_symbol": "EXV6.DE",
-     "price": 73.08,
-     "change_pct": -0.01,
+     "price": 73.13,
+     "change_pct": 0.05,
      "tv_symbol": "XETR:EXV6",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXV6/",
      "rank": 15
+    },
+    {
+     "name": "电信",
+     "en_name": "Telecommunications",
+     "symbol": "EXV2",
+     "yahoo_symbol": "EXV2.DE",
+     "price": 26.78,
+     "change_pct": 0.02,
+     "tv_symbol": "XETR:EXV2",
+     "tv_url": "https://www.tradingview.com/symbols/XETR-EXV2/",
+     "rank": 16
     },
     {
      "name": "医疗健康",
      "en_name": "Health Care",
      "symbol": "EXV4",
      "yahoo_symbol": "EXV4.DE",
-     "price": 131.62,
-     "change_pct": -0.12,
+     "price": 131.7,
+     "change_pct": -0.06,
      "tv_symbol": "XETR:EXV4",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXV4/",
-     "rank": 16
-    },
-    {
-     "name": "金融服务",
-     "en_name": "Financial Services",
-     "symbol": "EXH2",
-     "yahoo_symbol": "EXH2.DE",
-     "price": 96.37,
-     "change_pct": -0.23,
-     "tv_symbol": "XETR:EXH2",
-     "tv_url": "https://www.tradingview.com/symbols/XETR-EXH2/",
      "rank": 17
     },
     {
@@ -642,8 +1211,8 @@
      "en_name": "Industrial Goods & Services",
      "symbol": "EXH4",
      "yahoo_symbol": "EXH4.DE",
-     "price": 115.26,
-     "change_pct": -0.28,
+     "price": 115.28,
+     "change_pct": -0.26,
      "tv_symbol": "XETR:EXH4",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXH4/",
      "rank": 18
@@ -653,8 +1222,8 @@
      "en_name": "Technology",
      "symbol": "EXV3",
      "yahoo_symbol": "EXV3.DE",
-     "price": 90.91,
-     "change_pct": -0.45,
+     "price": 90.89,
+     "change_pct": -0.47,
      "tv_symbol": "XETR:EXV3",
      "tv_url": "https://www.tradingview.com/symbols/XETR-EXV3/",
      "rank": 19
@@ -675,8 +1244,8 @@
     {
      "name": "Tokenized Assets",
      "id": "tokenized-products",
-     "change_pct": 131.89,
-     "market_cap": 50243476343.95431,
+     "change_pct": 131.61,
+     "market_cap": 50216237918.057205,
      "top_coins": [
       "figure-heloc",
       "tether-gold",
@@ -689,8 +1258,8 @@
     {
      "name": "Real World Assets (RWA)",
      "id": "real-world-assets-rwa",
-     "change_pct": 75.33,
-     "market_cap": 68200114868.51747,
+     "change_pct": 74.83,
+     "market_cap": 68115072718.4108,
      "top_coins": [
       "figure-heloc",
       "chainlink",
@@ -703,8 +1272,8 @@
     {
      "name": "Made in USA",
      "id": "made-in-usa",
-     "change_pct": 17.23,
-     "market_cap": 252764135161.4336,
+     "change_pct": 15.88,
+     "market_cap": 250918958077.4885,
      "top_coins": [
       "usd-coin",
       "ripple",
@@ -717,8 +1286,8 @@
     {
      "name": "Proof of Work (PoW)",
      "id": "proof-of-work-pow",
-     "change_pct": 7.88,
-     "market_cap": 1007111410975.7076,
+     "change_pct": 5.69,
+     "market_cap": 994198919972.1395,
      "top_coins": [
       "bitcoin",
       "zcash",
@@ -729,10 +1298,10 @@
      "rank": 4
     },
     {
-     "name": "Layer 1 (L1)",
-     "id": "layer-1",
-     "change_pct": 7.28,
-     "market_cap": 1413581403218.429,
+     "name": "Smart Contract Platform",
+     "id": "smart-contract-platform",
+     "change_pct": 5.23,
+     "market_cap": 1417091500128.8323,
      "top_coins": [
       "bitcoin",
       "ethereum",
@@ -743,10 +1312,10 @@
      "rank": 5
     },
     {
-     "name": "Smart Contract Platform",
-     "id": "smart-contract-platform",
-     "change_pct": 7.27,
-     "market_cap": 1435246308519.7097,
+     "name": "Layer 1 (L1)",
+     "id": "layer-1",
+     "change_pct": 5.23,
+     "market_cap": 1395570850426.2192,
      "top_coins": [
       "bitcoin",
       "ethereum",
@@ -759,8 +1328,8 @@
     {
      "name": "Proof of Stake (PoS)",
      "id": "proof-of-stake-pos",
-     "change_pct": 5.57,
-     "market_cap": 345880840103.5648,
+     "change_pct": 3.75,
+     "market_cap": 341378831362.8734,
      "top_coins": [
       "ethereum",
       "binancecoin",
@@ -773,8 +1342,8 @@
     {
      "name": "CoinList Launchpad",
      "id": "coinlist-launchpad",
-     "change_pct": 5.02,
-     "market_cap": 45746971887.26317,
+     "change_pct": 3.05,
+     "market_cap": 45236327408.030624,
      "top_coins": [
       "solana",
       "near",
@@ -787,8 +1356,8 @@
     {
      "name": "Centralized Exchange (CEX) Token",
      "id": "centralized-exchange-token-cex",
-     "change_pct": 4.58,
-     "market_cap": 83448887026.09834,
+     "change_pct": 2.93,
+     "market_cap": 82377361314.69243,
      "top_coins": [
       "binancecoin",
       "leo-token",
@@ -799,24 +1368,10 @@
      "rank": 9
     },
     {
-     "name": "Privacy",
-     "id": "privacy",
-     "change_pct": 4.18,
-     "market_cap": 35954317661.33001,
-     "top_coins": [
-      "zcash",
-      "monero",
-      "chainlink"
-     ],
-     "tv_symbol": null,
-     "tv_url": null,
-     "rank": 10
-    },
-    {
      "name": "Made in China",
      "id": "made-in-china",
-     "change_pct": 4.14,
-     "market_cap": 94819563354.34204,
+     "change_pct": 2.85,
+     "market_cap": 93851030976.85799,
      "top_coins": [
       "binancecoin",
       "tron",
@@ -824,17 +1379,31 @@
      ],
      "tv_symbol": null,
      "tv_url": null,
-     "rank": 11
+     "rank": 10
     },
     {
      "name": "Alleged SEC Securities",
      "id": "alleged-sec-securities",
-     "change_pct": 4.06,
-     "market_cap": 96086578293.11049,
+     "change_pct": 2.62,
+     "market_cap": 95055836852.77182,
      "top_coins": [
       "binancecoin",
       "tron",
       "near"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 11
+    },
+    {
+     "name": "World Liberty Financial Portfolio",
+     "id": "world-liberty-financial-portfolio",
+     "change_pct": 2.14,
+     "market_cap": 463462020954.18176,
+     "top_coins": [
+      "ethereum",
+      "tether",
+      "usd-coin"
      ],
      "tv_symbol": null,
      "tv_url": null,
@@ -843,8 +1412,8 @@
     {
      "name": "Exchange-based Tokens",
      "id": "exchange-based-tokens",
-     "change_pct": 3.88,
-     "market_cap": 105932058064.14005,
+     "change_pct": 2.07,
+     "market_cap": 104611747726.15515,
      "top_coins": [
       "binancecoin",
       "hyperliquid",
@@ -855,38 +1424,24 @@
      "rank": 13
     },
     {
-     "name": "World Liberty Financial Portfolio",
-     "id": "world-liberty-financial-portfolio",
-     "change_pct": 2.96,
-     "market_cap": 466420443931.02545,
+     "name": "Privacy",
+     "id": "privacy",
+     "change_pct": 1.13,
+     "market_cap": 35273179640.43662,
      "top_coins": [
-      "ethereum",
-      "tether",
-      "usd-coin"
+      "zcash",
+      "monero",
+      "chainlink"
      ],
      "tv_symbol": null,
      "tv_url": null,
      "rank": 14
     },
     {
-     "name": "Quantum-Resistant",
-     "id": "quantum-resistant",
-     "change_pct": 1.41,
-     "market_cap": 22439009051.469406,
-     "top_coins": [
-      "zcash",
-      "near",
-      "bittensor"
-     ],
-     "tv_symbol": null,
-     "tv_url": null,
-     "rank": 15
-    },
-    {
      "name": "Base Native",
      "id": "base-native",
-     "change_pct": 1.38,
-     "market_cap": 99298471928.95192,
+     "change_pct": 1.11,
+     "market_cap": 99187580327.63242,
      "top_coins": [
       "usd-coin",
       "usds",
@@ -894,41 +1449,13 @@
      ],
      "tv_symbol": null,
      "tv_url": null,
-     "rank": 16
-    },
-    {
-     "name": "Decentralized Exchange (DEX)",
-     "id": "decentralized-exchange",
-     "change_pct": 1.37,
-     "market_cap": 23532916164.00907,
-     "top_coins": [
-      "hyperliquid",
-      "uniswap",
-      "aster-2"
-     ],
-     "tv_symbol": null,
-     "tv_url": null,
-     "rank": 17
-    },
-    {
-     "name": "Decentralized Finance (DeFi)",
-     "id": "decentralized-finance-defi",
-     "change_pct": 0.37,
-     "market_cap": 49354809765.72446,
-     "top_coins": [
-      "hyperliquid",
-      "staked-ether",
-      "wrapped-steth"
-     ],
-     "tv_symbol": null,
-     "tv_url": null,
-     "rank": 18
+     "rank": 15
     },
     {
      "name": "GENIUS Act Compliant Stablecoin",
      "id": "genius-act-compliant-stablecoin",
      "change_pct": 0.33,
-     "market_cap": 71516622071.97818,
+     "market_cap": 71509671930.46272,
      "top_coins": [
       "usd-coin",
       "paypal-usd",
@@ -936,13 +1463,13 @@
      ],
      "tv_symbol": null,
      "tv_url": null,
-     "rank": 19
+     "rank": 16
     },
     {
      "name": "MiCA-Compliant Stablecoin",
      "id": "mica-compliant-stablecoin",
      "change_pct": 0.3,
-     "market_cap": 69733074794.18324,
+     "market_cap": 69727100226.58156,
      "top_coins": [
       "usd-coin",
       "euro-coin",
@@ -950,45 +1477,87 @@
      ],
      "tv_symbol": null,
      "tv_url": null,
-     "rank": 20
+     "rank": 17
     },
     {
      "name": "USD Stablecoin",
      "id": "usd-stablecoin",
      "change_pct": 0.22,
-     "market_cap": 274890088351.61346,
+     "market_cap": 274873794585.48157,
      "top_coins": [
       "tether",
       "usd-coin",
       "usds"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 18
+    },
+    {
+     "name": "Stablecoins",
+     "id": "stablecoins",
+     "change_pct": 0.06,
+     "market_cap": 277549041821.6017,
+     "top_coins": [
+      "tether",
+      "usd-coin",
+      "usds"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 19
+    },
+    {
+     "name": "Fiat-backed Stablecoin",
+     "id": "fiat-backed-stablecoin",
+     "change_pct": 0.06,
+     "market_cap": 266018923149.37378,
+     "top_coins": [
+      "tether",
+      "usd-coin",
+      "usds"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 20
+    },
+    {
+     "name": "Decentralized Exchange (DEX)",
+     "id": "decentralized-exchange",
+     "change_pct": -0.98,
+     "market_cap": 23277210460.312748,
+     "top_coins": [
+      "hyperliquid",
+      "uniswap",
+      "aster-2"
      ],
      "tv_symbol": null,
      "tv_url": null,
      "rank": 21
     },
     {
-     "name": "Stablecoins",
-     "id": "stablecoins",
-     "change_pct": 0.06,
-     "market_cap": 277567478754.90497,
+     "name": "Decentralized Finance (DeFi)",
+     "id": "decentralized-finance-defi",
+     "change_pct": -1.23,
+     "market_cap": 48948756874.58885,
      "top_coins": [
-      "tether",
-      "usd-coin",
-      "usds"
+      "hyperliquid",
+      "staked-ether",
+      "wrapped-steth"
      ],
      "tv_symbol": null,
      "tv_url": null,
      "rank": 22
     },
     {
-     "name": "Fiat-backed Stablecoin",
-     "id": "fiat-backed-stablecoin",
-     "change_pct": 0.06,
-     "market_cap": 266045957288.12103,
+     "name": "Quantum-Resistant",
+     "id": "quantum-resistant",
+     "change_pct": -1.71,
+     "market_cap": 21948065865.150936,
      "top_coins": [
-      "tether",
-      "usd-coin",
-      "usds"
+      "zcash",
+      "near",
+      "bittensor"
      ],
      "tv_symbol": null,
      "tv_url": null,
@@ -997,8 +1566,8 @@
     {
      "name": "Governance",
      "id": "governance",
-     "change_pct": -2.22,
-     "market_cap": 30164940113.10449,
+     "change_pct": -4.06,
+     "market_cap": 29879011741.76384,
      "top_coins": [
       "hyperliquid",
       "uniswap",
@@ -1011,7 +1580,7 @@
    ],
    "top1": {
     "name": "Made in USA",
-    "change_pct": 17.23,
+    "change_pct": 15.88,
     "note": "市值前10分类中涨幅第一（全分类原始榜见 sectors）"
    },
    "ok": true
@@ -1022,40 +1591,40 @@
    "sectors": [
     {
      "name": "WTI原油",
-     "change_pct": 1.04,
-     "price": 84.014,
+     "change_pct": 0.46,
+     "price": 83.532,
      "tv_symbol": "TVC:USOIL",
      "tv_url": "https://www.tradingview.com/symbols/TVC-USOIL/",
      "rank": 1
     },
     {
      "name": "黄金（COMEX）",
-     "change_pct": 0.45,
-     "price": 3800.23,
+     "change_pct": 0.25,
+     "price": 3792.685,
      "tv_symbol": "TVC:GOLD",
      "tv_url": "https://www.tradingview.com/symbols/TVC-GOLD/",
      "rank": 2
     },
     {
      "name": "白银（COMEX）",
-     "change_pct": -0.37,
-     "price": 45.953,
+     "change_pct": -0.72,
+     "price": 45.791,
      "tv_symbol": "TVC:SILVER",
      "tv_url": "https://www.tradingview.com/symbols/TVC-SILVER/",
      "rank": 3
     },
     {
      "name": "铜（COMEX）",
-     "change_pct": -0.75,
-     "price": 561.326,
+     "change_pct": -0.97,
+     "price": 560.052,
      "tv_symbol": "COMEX:HG1!",
      "tv_url": "https://www.tradingview.com/symbols/COMEX-HG1!/",
      "rank": 4
     },
     {
      "name": "天然气（NYMEX）",
-     "change_pct": -2.68,
-     "price": 3.488,
+     "change_pct": -2.73,
+     "price": 3.486,
      "tv_symbol": "NYMEX:NG1!",
      "tv_url": "https://www.tradingview.com/symbols/NYMEX-NG1!/",
      "rank": 5
@@ -1063,7 +1632,7 @@
    ],
    "top1": {
     "name": "WTI原油",
-    "change_pct": 1.04,
+    "change_pct": 0.46,
     "tv_symbol": "TVC:USOIL",
     "tv_url": "https://www.tradingview.com/symbols/TVC-USOIL/"
    },
