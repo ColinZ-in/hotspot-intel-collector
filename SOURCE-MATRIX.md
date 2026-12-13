@@ -258,3 +258,20 @@ TV 搜索核对主上市交易所，未核对者 tv_symbol=null + 图表页直�
 | 同花顺研报页 | data.10jqka.com.cn/financial/yypp/ | 404；慧博 hibor 为登录制——国内研报聚合以东财 API 为准 |
 | Stooq CSV 行情 | stooq.com/q/l/ 与 /q/d/l/ | 返回 JavaScript 浏览器校验页（PoW challenge），纯标准库 HTTP 客户端不可用；行情改走新浪/Yahoo/OKX（第三批实测） |
 | 腾讯行情 | qt.gtimg.cn/q= | 本地两批批量请求均返回空响应，未采用；同批标的由新浪行情覆盖（第三批实测） |
+
+## 增补（2026-12-13）：AI 专门源 8 个
+
+用户反馈 AI 新产品覆盖不足（科技板块 AI 条目以泛科技媒体与 Google News 聚合为主），新增以下源，全部归「科技」类，本地用 collect_feed 实测跑通，待 GitHub 环境轮次确认：
+
+| 源 | 类型 | 地址 | 本地实测 | 地区 | 备注 |
+|---|---|---|---|---|---|
+| 量子位 | RSS | qbitai.com/feed | ✅ 10 条 | 中国 | AI 专门媒体 |
+| 新智元 | RSS | aiera.com.cn/feed | ✅ 15 条 | 中国 | AI 专门媒体 |
+| 雷锋网 | RSS | leiphone.com/feed | ✅ 20 条 | 中国 | AI/科技媒体 |
+| OpenAI Blog | RSS | openai.com/blog/rss.xml | ✅ 15 条 | 美国 | 官方博客，新模型首发 |
+| Hugging Face Blog | RSS | huggingface.co/blog/feed.xml | ✅ 15 条 | 美国 | 官方博客，模型/产品发布 |
+| Google DeepMind Blog | RSS | deepmind.google/blog/rss.xml | ✅ 15 条（须 BROWSER_UA，普通 UA 返回非 XML） | 全球 | 官方博客 |
+| The Decoder | RSS | the-decoder.com/feed/ | ✅ 10 条 | 欧洲 | AI 新闻站 |
+| MarkTechPost | RSS | marktechpost.com/feed/ | ✅ 10 条 | 美国 | AI 发布资讯 |
+
+已排除：机器之心 RSS（jiqizhixin.com/rss 返回空壳页、0 条）、AIbase（404）、智东西（500）、Anthropic News（无 RSS，404）、VentureBeat AI（429）。
