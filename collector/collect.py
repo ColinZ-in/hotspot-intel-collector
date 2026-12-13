@@ -161,7 +161,13 @@ def fetch(url, ua, headers=None, timeout=TIMEOUT):
         h.update(headers)
     req = urllib.request.Request(url, headers=h)
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        raw = r.read()
+        # Some feeds (e.g. Google DeepMind Blog, verified 2026-12-13)
+        # intermittently return a gzip body even without Accept-Encoding;
+        # urllib does not decompress, so handle it explicitly.
+        if "gzip" in (r.headers.get("Content-Encoding") or "") or raw[:2] == b"\x1f\x8b":
+            raw = gzip.decompress(raw)
+        return raw
 
 
 def fetch_json(url, ua=UA, headers=None, timeout=TIMEOUT):
