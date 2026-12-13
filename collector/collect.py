@@ -90,6 +90,17 @@ SOURCES = [
     ("producthunt", "Product Hunt", "https://www.producthunt.com/feed", "rss", "美国", "科技", UA, 20),
     ("ithome", "IT之家", "https://www.ithome.com/rss/", "rss", "中国", "科技", UA, 25),
     ("sspai", "少数派", "https://sspai.com/feed", "rss", "中国", "科技", UA, 10),
+    # ---- AI dedicated (2026-12-13 user asked for more AI product coverage;
+    # feeds verified locally with collect_feed; DeepMind needs BROWSER_UA,
+    # plain UA gets a non-XML response; 机器之心 RSS is an empty shell, excluded) ----
+    ("qbitai", "量子位", "https://www.qbitai.com/feed", "rss", "中国", "科技", BROWSER_UA, 20),
+    ("aiera", "新智元", "https://www.aiera.com.cn/feed", "rss", "中国", "科技", BROWSER_UA, 20),
+    ("leiphone", "雷锋网", "https://www.leiphone.com/feed", "rss", "中国", "科技", BROWSER_UA, 20),
+    ("openai_blog", "OpenAI Blog", "https://openai.com/blog/rss.xml", "rss", "美国", "科技", BROWSER_UA, 15),
+    ("hf_blog", "Hugging Face Blog", "https://huggingface.co/blog/feed.xml", "rss", "美国", "科技", BROWSER_UA, 15),
+    ("deepmind_blog", "Google DeepMind Blog", "https://deepmind.google/blog/rss.xml", "rss", "全球", "科技", BROWSER_UA, 15),
+    ("the_decoder", "The Decoder", "https://the-decoder.com/feed/", "rss", "欧洲", "科技", UA, 15),
+    ("marktechpost", "MarkTechPost", "https://www.marktechpost.com/feed/", "rss", "美国", "科技", UA, 15),
     # ---- finance / crypto / policy ----
     ("decrypt", "Decrypt", "https://decrypt.co/feed", "rss", "全球", "加密货币", UA, 25),
     ("theblock", "The Block", "https://www.theblock.co/rss.xml", "rss", "全球", "加密货币", UA, 20),
