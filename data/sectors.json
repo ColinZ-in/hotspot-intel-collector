@@ -1,28 +1,28 @@
 {
- "generated_at": "2026-12-25T21:06:05.762011+00:00",
- "generated_at_beijing": "2026-12-26T05:06:05.762011+08:00",
- "collector_seconds": 55.53,
+ "generated_at": "2026-12-25T22:05:51.618686+00:00",
+ "generated_at_beijing": "2026-12-26T06:05:51.618686+08:00",
+ "collector_seconds": 60.08,
  "source_status": {
   "em_sectors": {
    "name": "东方财富板块 clist",
    "ok": false,
    "count": 0,
    "error": "RuntimeError: all EM mirrors failed after retries: Remote end closed connection without response",
-   "seconds": 52.01
+   "seconds": 52.07
   },
   "sina_us_sectors": {
    "name": "新浪 SPDR 板块 ETF",
    "ok": true,
    "count": 11,
    "error": "",
-   "seconds": 0.53
+   "seconds": 0.54
   },
   "jp_sectors_topix17": {
    "name": "日本 TOPIX-17 行业ETF（Yahoo）",
    "ok": true,
    "count": 17,
    "error": "",
-   "seconds": 0.21
+   "seconds": 0.55
   },
   "kr_sectors": {
    "name": "韩国行业板块（Naver 업종）",
@@ -36,14 +36,14 @@
    "ok": true,
    "count": 19,
    "error": "",
-   "seconds": 0.21
+   "seconds": 0.56
   },
   "coingecko_categories": {
    "name": "CoinGecko 板块分类",
-   "ok": false,
-   "count": 0,
-   "error": "HTTPError: HTTP Error 429: Too Many Requests",
-   "seconds": 0.03
+   "ok": true,
+   "count": 25,
+   "error": "",
+   "seconds": 0.1
   }
  },
  "markets": {
@@ -253,17 +253,6 @@
      "rank": 2
     },
     {
-     "name": "信息通信·服务",
-     "jp_name": "情報通信・サービスその他",
-     "code": "1626",
-     "yahoo_symbol": "1626.T",
-     "price": 49590.0,
-     "change_pct": 0.71,
-     "tv_symbol": "TSE:1626",
-     "tv_url": "https://www.tradingview.com/symbols/TSE-1626/",
-     "rank": 3
-    },
-    {
      "name": "电力·燃气",
      "jp_name": "電力・ガス",
      "code": "1627",
@@ -272,7 +261,7 @@
      "change_pct": 0.39,
      "tv_symbol": "TSE:1627",
      "tv_url": "https://www.tradingview.com/symbols/TSE-1627/",
-     "rank": 4
+     "rank": 3
     },
     {
      "name": "金融（除银行）",
@@ -283,18 +272,7 @@
      "change_pct": 0.35,
      "tv_symbol": "TSE:1632",
      "tv_url": "https://www.tradingview.com/symbols/TSE-1632/",
-     "rank": 5
-    },
-    {
-     "name": "房地产",
-     "jp_name": "不動産",
-     "code": "1633",
-     "yahoo_symbol": "1633.T",
-     "price": 52730.0,
-     "change_pct": 0.32,
-     "tv_symbol": "TSE:1633",
-     "tv_url": "https://www.tradingview.com/symbols/TSE-1633/",
-     "rank": 6
+     "rank": 4
     },
     {
      "name": "零售",
@@ -305,7 +283,7 @@
      "change_pct": 0.31,
      "tv_symbol": "TSE:1630",
      "tv_url": "https://www.tradingview.com/symbols/TSE-1630/",
-     "rank": 7
+     "rank": 5
     },
     {
      "name": "运输·物流",
@@ -316,7 +294,7 @@
      "change_pct": 0.17,
      "tv_symbol": "TSE:1628",
      "tv_url": "https://www.tradingview.com/symbols/TSE-1628/",
-     "rank": 8
+     "rank": 6
     },
     {
      "name": "素材·化学",
@@ -327,6 +305,28 @@
      "change_pct": 0.11,
      "tv_symbol": "TSE:1620",
      "tv_url": "https://www.tradingview.com/symbols/TSE-1620/",
+     "rank": 7
+    },
+    {
+     "name": "信息通信·服务",
+     "jp_name": "情報通信・サービスその他",
+     "code": "1626",
+     "yahoo_symbol": "1626.T",
+     "price": 49590.0,
+     "change_pct": 0.08,
+     "tv_symbol": "TSE:1626",
+     "tv_url": "https://www.tradingview.com/symbols/TSE-1626/",
+     "rank": 8
+    },
+    {
+     "name": "房地产",
+     "jp_name": "不動産",
+     "code": "1633",
+     "yahoo_symbol": "1633.T",
+     "price": 52730.0,
+     "change_pct": -0.09,
+     "tv_symbol": "TSE:1633",
+     "tv_url": "https://www.tradingview.com/symbols/TSE-1633/",
      "rank": 9
     },
     {
@@ -671,11 +671,365 @@
    "ok": true
   },
   "加密货币": {
-   "source": "CoinGecko /coins/categories",
-   "note": "failed: HTTP Error 429: Too Many Requests",
-   "sectors": [],
-   "top1": null,
-   "ok": false
+   "source": "CoinGecko /coins/categories（市值前25分类，24h市值涨跌）",
+   "note": "",
+   "sectors": [
+    {
+     "name": "Privacy Coins",
+     "id": "privacy-coins",
+     "change_pct": 6.72,
+     "market_cap": 22200829800.927322,
+     "top_coins": [
+      "zcash",
+      "monero",
+      "decred"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 1
+    },
+    {
+     "name": "Tokenized Private Credit",
+     "id": "tokenized-private-credit",
+     "change_pct": 4.47,
+     "market_cap": 30646783947.731426,
+     "top_coins": [
+      "figure-heloc",
+      "pareto-aa-tranche-falconx-usdc"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 2
+    },
+    {
+     "name": "Privacy",
+     "id": "privacy",
+     "change_pct": 4.21,
+     "market_cap": 37298564029.64986,
+     "top_coins": [
+      "zcash",
+      "monero",
+      "chainlink"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 3
+    },
+    {
+     "name": "Proof of Work (PoW)",
+     "id": "proof-of-work-pow",
+     "change_pct": 2.52,
+     "market_cap": 1042660129488.1064,
+     "top_coins": [
+      "bitcoin",
+      "zcash",
+      "dogecoin"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 4
+    },
+    {
+     "name": "Layer 1 (L1)",
+     "id": "layer-1",
+     "change_pct": 2.34,
+     "market_cap": 1462271630794.8484,
+     "top_coins": [
+      "bitcoin",
+      "ethereum",
+      "binancecoin"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 5
+    },
+    {
+     "name": "Smart Contract Platform",
+     "id": "smart-contract-platform",
+     "change_pct": 2.31,
+     "market_cap": 1483903395011.246,
+     "top_coins": [
+      "bitcoin",
+      "ethereum",
+      "binancecoin"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 6
+    },
+    {
+     "name": "Tokenized Assets",
+     "id": "tokenized-products",
+     "change_pct": 2.3,
+     "market_cap": 53981147183.48267,
+     "top_coins": [
+      "figure-heloc",
+      "tether-gold",
+      "hashnote-usyc"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 7
+    },
+    {
+     "name": "Real World Assets (RWA)",
+     "id": "real-world-assets-rwa",
+     "change_pct": 1.81,
+     "market_cap": 71674759772.1706,
+     "top_coins": [
+      "figure-heloc",
+      "chainlink",
+      "stellar"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 8
+    },
+    {
+     "name": "Proof of Stake (PoS)",
+     "id": "proof-of-stake-pos",
+     "change_pct": 1.8,
+     "market_cap": 358057334778.18463,
+     "top_coins": [
+      "ethereum",
+      "binancecoin",
+      "solana"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 9
+    },
+    {
+     "name": "Made in USA",
+     "id": "made-in-usa",
+     "change_pct": 1.75,
+     "market_cap": 255496390082.31067,
+     "top_coins": [
+      "usd-coin",
+      "ripple",
+      "solana"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 10
+    },
+    {
+     "name": "Decentralized Exchange (DEX)",
+     "id": "decentralized-exchange",
+     "change_pct": 1.44,
+     "market_cap": 26083407131.806225,
+     "top_coins": [
+      "hyperliquid",
+      "uniswap",
+      "pump-fun"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 11
+    },
+    {
+     "name": "Centralized Exchange (CEX) Token",
+     "id": "centralized-exchange-token-cex",
+     "change_pct": 1.39,
+     "market_cap": 83533873207.62204,
+     "top_coins": [
+      "binancecoin",
+      "leo-token",
+      "whitebit"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 12
+    },
+    {
+     "name": "CoinList Launchpad",
+     "id": "coinlist-launchpad",
+     "change_pct": 1.36,
+     "market_cap": 43909649099.70259,
+     "top_coins": [
+      "solana",
+      "near",
+      "pump-fun"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 13
+    },
+    {
+     "name": "Exchange-based Tokens",
+     "id": "exchange-based-tokens",
+     "change_pct": 1.35,
+     "market_cap": 108463515083.00238,
+     "top_coins": [
+      "binancecoin",
+      "hyperliquid",
+      "leo-token"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 14
+    },
+    {
+     "name": "Alleged SEC Securities",
+     "id": "alleged-sec-securities",
+     "change_pct": 1.19,
+     "market_cap": 97352431974.29681,
+     "top_coins": [
+      "binancecoin",
+      "tron",
+      "near"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 15
+    },
+    {
+     "name": "Made in China",
+     "id": "made-in-china",
+     "change_pct": 1.03,
+     "market_cap": 96792769989.13472,
+     "top_coins": [
+      "binancecoin",
+      "tron",
+      "okb"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 16
+    },
+    {
+     "name": "World Liberty Financial Portfolio",
+     "id": "world-liberty-financial-portfolio",
+     "change_pct": 1.01,
+     "market_cap": 476089558369.87335,
+     "top_coins": [
+      "ethereum",
+      "tether",
+      "usd-coin"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 17
+    },
+    {
+     "name": "Decentralized Finance (DeFi)",
+     "id": "decentralized-finance-defi",
+     "change_pct": 0.95,
+     "market_cap": 51858769936.11782,
+     "top_coins": [
+      "hyperliquid",
+      "staked-ether",
+      "wrapped-steth"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 18
+    },
+    {
+     "name": "Governance",
+     "id": "governance",
+     "change_pct": 0.59,
+     "market_cap": 32060690129.670933,
+     "top_coins": [
+      "hyperliquid",
+      "uniswap",
+      "ethena"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 19
+    },
+    {
+     "name": "Base Native",
+     "id": "base-native",
+     "change_pct": 0.48,
+     "market_cap": 101149146830.5058,
+     "top_coins": [
+      "usd-coin",
+      "usds",
+      "chainlink"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 20
+    },
+    {
+     "name": "GENIUS Act Compliant Stablecoin",
+     "id": "genius-act-compliant-stablecoin",
+     "change_pct": 0.22,
+     "market_cap": 71963926016.7899,
+     "top_coins": [
+      "usd-coin",
+      "paypal-usd",
+      "usa"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 21
+    },
+    {
+     "name": "MiCA-Compliant Stablecoin",
+     "id": "mica-compliant-stablecoin",
+     "change_pct": 0.18,
+     "market_cap": 70567888366.32443,
+     "top_coins": [
+      "usd-coin",
+      "societe-generale-forge-eurcv",
+      "euro-coin"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 22
+    },
+    {
+     "name": "Stablecoins",
+     "id": "stablecoins",
+     "change_pct": 0.13,
+     "market_cap": 277529883874.93805,
+     "top_coins": [
+      "tether",
+      "usd-coin",
+      "usds"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 23
+    },
+    {
+     "name": "Fiat-backed Stablecoin",
+     "id": "fiat-backed-stablecoin",
+     "change_pct": 0.13,
+     "market_cap": 265203063842.5285,
+     "top_coins": [
+      "tether",
+      "usd-coin",
+      "usds"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 24
+    },
+    {
+     "name": "USD Stablecoin",
+     "id": "usd-stablecoin",
+     "change_pct": 0.1,
+     "market_cap": 274513538976.70734,
+     "top_coins": [
+      "tether",
+      "usd-coin",
+      "usds"
+     ],
+     "tv_symbol": null,
+     "tv_url": null,
+     "rank": 25
+    }
+   ],
+   "top1": {
+    "name": "Proof of Work (PoW)",
+    "change_pct": 2.52,
+    "note": "市值前10分类中涨幅第一（全分类原始榜见 sectors）"
+   },
+   "ok": true
   },
   "大宗商品": {
    "source": "新浪期货行情/Yahoo（分品种涨跌）",
